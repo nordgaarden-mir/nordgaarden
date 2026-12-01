@@ -103,6 +103,7 @@ flowchart TD
 npm install
 npm run dev
 ```
+
 Åbn http://localhost:4321
 
 ## Hvad er sat op
@@ -131,5 +132,3 @@ git push -u origin feature/navn
 ```
 
 Opret pull request på GitHub → en anden gennemgår → merge.
-
-
