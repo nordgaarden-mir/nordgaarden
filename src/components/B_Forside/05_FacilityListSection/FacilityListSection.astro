@@ -1,0 +1,17 @@
+---
+// FacilityListSection – "Faciliteter på Nordgården" (B05)
+import WavyBox from '@/components/J_Global/Komponenter/Bokse/WavyBox.astro'
+import FacilityItem from './FacilityItem.astro'
+
+const facilities = [
+  { icon: '/icons/elcykel.svg', label: 'El-cykler' },
+  { icon: '/icons/wifi.svg', label: 'Wi-fi' },
+  { icon: '/icons/natur.svg', label: 'Smuk natur' },
+  { icon: '/icons/shelter.svg', label: 'Shelter overnatning' },
+  { icon: '/icons/fiske.svg', label: 'Fiske områder' },
+  { icon: '/icons/pony.svg', label: 'Pony ture' },
+  { icon: '/icons/baal.svg', label: 'Bålsted' },
+]
+---
+
+<section class="facility-list-section"></section>
