@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap');
+
+/************************** FONTS *************************/
+:root {
+  --font-raleway: 'Raleway', sans-serif;
+  --font-heebo: 'Heebo', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+}
+body {
+  font-family: var(--font-raleway);
+}
+
+/* ---------- Instrument Serif ---------- */
+.text-display {
+  font-family: var(--font-serif);
+  font-size: 82px;
+  font-weight: 400;
+}
+
+.text-display-sm {
+  font-family: var(--font-serif);
+  font-size: 45px;
+  font-weight: 400;
+}
+
+.text-link {
+  font-family: var(--font-serif);
+  font-size: 35px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.text-number {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 400;
+}
+
+/* ---------- Heebo ---------- */
+.text-eyebrow {
+  font-family: var(--font-heebo);
+  font-size: 23px;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+.text-body-sm {
+  font-family: var(--font-heebo);
+  font-size: 18px;
+  font-weight: 300;
+}
+
+/* ---------- Raleway ---------- */
+.text-heading-lg-wh {
+  font-family: var(--font-raleway);
+  font-size: 50px;
+  font-weight: 300;
+}
+
+.text-heading-lg-re {
+  font-family: var(--font-raleway);
+  font-size: 50px;
+  font-weight: 300;
+}
+
+.text-heading-md {
+  font-family: var(--font-raleway);
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.text-heading-sm {
+  font-family: var(--font-raleway);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.text-lead {
+  font-family: var(--font-raleway);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.text-body {
+  font-family: var(--font-raleway);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.text-stats {
+  font-family: var(--font-raleway);
+  font-size: 32px;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.text-quote {
+  font-family: var(--font-raleway);
+  font-size: 22px;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.text-caption-footer {
+  font-family: var(--font-raleway);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.text-caption {
+  font-family: var(--font-raleway);
+  font-size: 16px;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.text-star {
+  font-family: var(--font-raleway);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Versaler – sættes ved siden af en tekst-klasse: class="text-heading-md caps" */
+.caps {
+  text-transform: uppercase;
+}
+
+/************************** FARVER *************************/
+
+:root {
+  /* Hovedfarver */
+  --color-main-brown: #302424;
+  --color-main-green: #9ba383;
+  --color-main-blue: #b3bcc0;
+  --color-main-sand: #e3dccd;
+
+  /* Kontraster */
+  --color-contrast-green: #434930; /* kontrast til grøn */
+  --color-contrast-blue: #5a7581; /* kontrast til blå */
+  --color-contrast-red: #71241c; /* primær kontrast */
+  --color-booking: #370f0b; /* booking */
+
+  /* Grå */
+  --color-grey: #837e77;
+  --color-grey-50: rgb(131 126 119 / 0.5); /* 50% opacity */
+}
