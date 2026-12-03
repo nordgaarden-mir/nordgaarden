@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string
+  size?: 'md' | 'sm'
+}
+
+const { title, size = 'md' } = Astro.props
+---
+
+<!-- der er gjort klar til at man kan sætte det tekst ind man vil, men det har style med -->
+<div class="info-block">
+  <h3 class={`text-heading-${size} caps`}>{title}</h3>
+  <slot />
+</div>
+<style>
+  .info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  /*   det her fjerner det style som browser propper på*/
+  h3 {
+    margin: 0 0 0.5rem;
+  }
+</style>
