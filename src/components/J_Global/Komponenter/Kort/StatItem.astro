@@ -1,17 +1,77 @@
 ---
-// Ét tal med en forklaring under, f.eks. "20 – Bondegårdsdyr"
+// Ét tal med en forklaring under, f.eks. "20 – Bondegårdsdyr".
+// Tallet tæller op fra 0, når det kommer ind på skærmen.
 interface Props {
-  value: string
+  value: string // f.eks. "20" eller "2,5" (dansk komma)
   label: string
 }
 
 const { value, label } = Astro.props
+
+// "2,5" → 2.5 (JavaScript bruger punktum), og hvor mange decimaler der er
+const target = Number(value.replace(',', '.'))
+const decimals = value.includes(',') ? value.split(',')[1].length : 0
 ---
 
 <div class="stat">
   <dt class="stat__label text-quote">{label}</dt>
-  <dd class="stat__value">{value}</dd>
+  <dd class="stat__value">
+    <!-- Det animerede tal er skjult for skærmlæsere, så de ikke hører 0, 1, 2, 3 … -->
+    <span aria-hidden="true" data-count-to={target} data-decimals={decimals}>{value}</span>
+    <span class="visually-hidden">{value}</span>
+  </dd>
 </div>
+
+<script>
+  // Scriptet kommer kun med én gang, selvom der er fire StatItems på siden
+  const DURATION = 1600 // millisekunder
+
+  const numbers = document.querySelectorAll<HTMLElement>('[data-count-to]')
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // Dansk talformat, så 2.5 vises som "2,5"
+  function format(number: number, decimals: number) {
+    return number.toLocaleString('da-DK', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })
+  }
+
+  function countUp(element: HTMLElement) {
+    const target = Number(element.dataset.countTo)
+    const decimals = Number(element.dataset.decimals)
+    const start = performance.now()
+
+    function tick(now: number) {
+      const progress = Math.min((now - start) / DURATION, 1)
+      const eased = 1 - Math.pow(1 - progress, 3) // starter hurtigt, bremser blødt op
+      element.textContent = format(target * eased, decimals)
+      if (progress < 1) requestAnimationFrame(tick)
+    }
+
+    requestAnimationFrame(tick)
+  }
+
+  // Brugere, der har slået animationer fra i deres system, ser bare tallene
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    // IntersectionObserver siger til, når et element kommer ind på skærmen
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          countUp(entry.target as HTMLElement)
+          observer.unobserve(entry.target) // kun første gang
+        })
+      },
+      { threshold: 0.6 } // når 60 % af tallet er synligt
+    )
+
+    numbers.forEach((element) => {
+      element.textContent = format(0, Number(element.dataset.decimals))
+      observer.observe(element)
+    })
+  }
+</script>
 
 <style>
   .stat {
@@ -28,5 +88,6 @@ const { value, label } = Astro.props
     font-family: var(--font-serif);
     font-size: clamp(40px, 5vw, 56px);
     line-height: 1;
+    font-variant-numeric: tabular-nums; /* alle cifre lige brede, så tallet ikke "hopper" */
   }
 </style>
