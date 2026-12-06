@@ -1,10 +1,29 @@
 ---
 import Layout from '@/layouts/Layout.astro'
+
+import Hero from '@/components/B_Forside/01_Hero/Hero.astro'
+import IntroSection from '@/components/B_Forside/02_IntroSection/IntroSection.astro'
+import StaySection from '@/components/B_Forside/03_StaySection/StaySection.astro'
+import ExperienceSection from '@/components/B_Forside/04_ExperienceSection/ExperienceSection.astro'
+import FacilityListSection from '@/components/B_Forside/05_FacilityListSection/FacilityListSection.astro'
+import InfoSection from '@/components/J_Global/Sektioner/InfoSection.astro'
+import MapSection from '@/components/B_Forside/07_MapSection/MapSection.astro'
+import HostSection from '@/components/J_Global/Sektioner/HostSection.astro'
+import StatsSection from '@/components/J_Global/Sektioner/StatsSection.astro'
+import ReviewSection from '@/components/B_Forside/10_ReviewSection/ReviewSection.astro'
+
+import { stats } from '@/data/forside.js'
 ---
 
-<Layout>
-  <h1>Hero</h1>
-  <h1>Din feriegård på landet</h1>
-  <h1>skræddersyget ophold</h1>
-  <h1>oplev mere af landet</h1>
+<Layout title="Nordgården – ferie på landet" headerOverlay>
+  <Hero />
+  <IntroSection />
+  <StaySection />
+  <ExperienceSection />
+  <FacilityListSection />
+  <InfoSection divider />
+  <MapSection />
+  <HostSection variant="green" />
+  <StatsSection title="Book din weekend getaway" stats={stats} />
+  <ReviewSection />
 </Layout>

@@ -1,0 +1,55 @@
+---
+// 07 – Find vej: blå boks med tekst til venstre og kort til højre
+import Map from './Map.astro'
+---
+
+<section class="map-section section">
+  <div class="container map-section__box">
+    <div class="map-section__text">
+      <h2 class="text-display-sm">Find vej</h2>
+      <p class="text-body-sm">Du finder Nordgården nord for Skibby.</p>
+      <ul class="text-body-sm map-section__list">
+        <li>15 min. fra Frederiksund</li>
+        <li>35 min. fra Roskilde</li>
+        <li>55 min. fra København</li>
+      </ul>
+      <p class="text-body-sm">
+        Du kan komme til Nordgården i bil eller med offentlig transport.
+      </p>
+      <p class="text-body-sm">Nordgården har gratis parkering og handicapparkering.</p>
+    </div>
+
+    <Map address="Strandvejen 3, 4050 Skibby" />
+  </div>
+</section>
+
+<style>
+  .map-section {
+    padding-top: 0;
+  }
+
+  .map-section__box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--color-main-blue);
+    color: var(--color-contrast-red);
+  }
+
+  .map-section__text {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .map-section__list {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  @media (max-width: 800px) {
+    .map-section__box {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

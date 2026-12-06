@@ -1,0 +1,61 @@
+---
+// Højt billedkort med titel, tekst og link i bunden
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+
+interface Props {
+  title: string
+  text: string
+  image: string
+  imageAlt: string
+  href: string
+}
+
+const { title, text, image, imageAlt, href } = Astro.props
+---
+
+<article class="tall-card">
+  <img class="tall-card__image" src={image} alt={imageAlt} loading="lazy" />
+
+  <div class="tall-card__content">
+    <h3 class="text-heading-sm caps">{title}</h3>
+    <p class="text-body-sm">{text}</p>
+    <TextLink href={href} srText={`om ${title.toLowerCase()}`}>Læs mere her</TextLink>
+  </div>
+</article>
+
+<style>
+  .tall-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--color-grey);
+  }
+
+  .tall-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Mørkere i bunden, hvor teksten står */
+  .tall-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 35%, rgb(48 36 36 / 0.8));
+  }
+
+  .tall-card__content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+</style>

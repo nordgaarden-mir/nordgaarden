@@ -1,0 +1,59 @@
+---
+// Række af tal med lodrette streger imellem
+import StatItem from '@/components/J_Global/Komponenter/Kort/StatItem.astro'
+
+interface Props {
+  title?: string
+  stats: { value: string; label: string }[]
+}
+
+const { title, stats } = Astro.props
+---
+
+<section class="stats section">
+  <div class="container">
+    {title && <h2 class="text-display-sm stats__title">{title}</h2>}
+
+    <!-- dl = "description list": par af navn (dt) og værdi (dd) -->
+    <dl class="stats__list">
+      {stats.map((stat) => <StatItem {...stat} />)}
+    </dl>
+
+    <hr class="stats__divider" />
+  </div>
+</section>
+
+<style>
+  .stats__title {
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .stats__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    margin: 0;
+  }
+
+  /* Streg til venstre for alle undtagen den første */
+  .stats__list > :global(*:not(:first-child)) {
+    border-left: 1px solid var(--color-main-sand);
+  }
+
+  .stats__divider {
+    margin: 3rem 0 0;
+    border: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 700px) {
+    .stats__list {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 2rem;
+    }
+    .stats__list > :global(*) {
+      border-left: 0 !important;
+    }
+  }
+</style>

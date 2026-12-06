@@ -1,0 +1,32 @@
+---
+// Ét tal med en forklaring under, f.eks. "20 – Bondegårdsdyr"
+interface Props {
+  value: string
+  label: string
+}
+
+const { value, label } = Astro.props
+---
+
+<div class="stat">
+  <dt class="stat__label text-quote">{label}</dt>
+  <dd class="stat__value">{value}</dd>
+</div>
+
+<style>
+  .stat {
+    display: flex;
+    flex-direction: column-reverse; /* tallet vises over teksten, men læses efter */
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    text-align: center;
+  }
+
+  .stat__value {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1;
+  }
+</style>

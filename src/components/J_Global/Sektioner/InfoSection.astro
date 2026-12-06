@@ -1,0 +1,143 @@
+---
+// Praktisk information – bruges på forsiden (mørk) og lejlighedssiden (blå)
+import InfoBlock from '@/components/J_Global/Komponenter/Kort/InfoBlock.astro'
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+import { contact } from '@/data/forside.js'
+
+interface Props {
+  variant?: 'dark' | 'blue'
+  divider?: boolean // streg over overskriften
+}
+
+const { variant = 'dark', divider = false } = Astro.props
+
+const steps = [
+  'Vælg første type af ophold, f.eks. Bondegårdsferie eller ferielejlighed med eget program.',
+  'Vælg type af lejlighed, der passer til dit/jeres behov.',
+  'Vælg aktiviteter eller tilkøb – ikke nødvendigt for at færdiggøre en booking – og hvor mange der overnatter.',
+  'Færdiggør din booking ved at betale halvdelen af beløbet.',
+]
+---
+
+<section class:list={['info section', `info--${variant}`]}>
+  <div class="container">
+    {divider && <hr class="info__divider" />}
+    <h2 class="text-display info__title">Praktisk information</h2>
+
+    <div class="info__grid">
+      <InfoBlock title="Hvordan booker man?" size="sm">
+        <ol class="info__steps">
+          {
+            steps.map((step, index) => (
+              <li>
+                <span class="info__number">{String(index + 1).padStart(2, '0')}</span>
+                <span class="text-body-sm">{step}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <TextLink href="/booking" color={variant === 'dark' ? 'light' : 'dark'}>
+          Gå til booking
+        </TextLink>
+      </InfoBlock>
+
+      <div class="info__column">
+        <InfoBlock title="Før booking" size="sm">
+          <p class="text-body-sm">
+            Læs om de forskellige typer ophold. Du kan også tjekke vores
+            ferielejligheder ud under "Se lejligheder" for at finde den helt rette
+            lejlighed.
+          </p>
+        </InfoBlock>
+        <InfoBlock title="Helligdage og ferier" size="sm">
+          <p class="text-body-sm">Sommerferien er forbeholdt bondegårdsferie.</p>
+        </InfoBlock>
+        <InfoBlock title="Har du spørgsmål?" size="sm">
+          <p class="text-body-sm">
+            Se under <a href="/faq">FAQ</a> eller skriv en mail direkte til
+            bondekonen <a href={`mailto:${contact.email}`}>her</a>.
+          </p>
+        </InfoBlock>
+      </div>
+
+      <div class="info__column">
+        <InfoBlock title="Priser" size="sm">
+          <p class="text-body-sm">Vores side viser vejledende priser.</p>
+          <p class="text-body-sm">
+            Derfor kan du, når du booker, følge med i din totalpris, hvis du
+            tilføjer ekstra til dit ophold.
+          </p>
+          <p class="text-body-sm">
+            Har du spørgsmål til priser, så kontakt bondekonen direkte
+            <a href={`mailto:${contact.email}`}>her</a>.
+          </p>
+        </InfoBlock>
+        <InfoBlock title="Ankomst & udtjekning" size="sm">
+          <p class="text-body-sm">Indtjekning er fra kl. 15.00.</p>
+          <p class="text-body-sm">
+            Udtjekning er kl. 10.00 på hverdage og kl. 11.00 i weekender.
+          </p>
+          <p class="text-body-sm">
+            Du er velkommen til at blive i fællesområdet eller haven indtil kl. 12.00.
+          </p>
+        </InfoBlock>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .info--blue {
+    background: var(--color-main-blue);
+    color: var(--color-main-brown);
+  }
+
+  .info__divider {
+    margin: 0 0 3rem;
+    border: 0;
+    border-top: 1px solid currentColor;
+    opacity: 0.5;
+  }
+
+  .info__title {
+    margin-bottom: 2.5rem;
+    line-height: 1;
+  }
+
+  .info__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .info__column {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  .info__steps {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none; /* vi laver selv tallene i serif-font */
+  }
+
+  .info__steps li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: baseline;
+  }
+
+  .info__number {
+    font-family: var(--font-serif);
+    font-size: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .info__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

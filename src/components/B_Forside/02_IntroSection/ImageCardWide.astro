@@ -1,0 +1,53 @@
+---
+// Bredt billedkort hvor hele kortet er et link, med titel ovenpå billedet
+interface Props {
+  href: string
+  title: string
+  image: string
+  imageAlt: string
+}
+
+const { href, title, image, imageAlt } = Astro.props
+---
+
+<a class="card" href={href}>
+  <img class="card__image" src={image} alt={imageAlt} loading="lazy" />
+  <h3 class="card__title text-heading-sm caps">{title}</h3>
+</a>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    place-items: center; /* titlen i midten */
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+    text-decoration: none;
+    background: var(--color-grey);
+  }
+
+  .card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(48 36 36 / 0.45);
+  }
+
+  .card__title {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card:hover .card__image {
+    transform: scale(1.04);
+  }
+</style>

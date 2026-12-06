@@ -1,0 +1,50 @@
+---
+// Ét ikon + tekst. Ikonerne er simple SVG-streger (stroke = currentColor,
+// så de får samme farve som teksten).
+// TODO: Udskift med de rigtige ikoner eksporteret fra Figma.
+interface Props {
+  icon: 'bike' | 'wifi' | 'nature' | 'shelter' | 'fishing' | 'pony' | 'fire'
+  label: string
+}
+
+const { icon, label } = Astro.props
+
+const icons = {
+  bike: '<circle cx="7" cy="21" r="5"/><circle cx="25" cy="21" r="5"/><path d="M7 21l5-9h9l4 9M12 12l4 9 5-9M10 8h4M19 8h3l-1 4"/>',
+  wifi: '<path d="M4 13a17 17 0 0 1 24 0M8 17.5a11 11 0 0 1 16 0M12 22a5 5 0 0 1 8 0"/><circle cx="16" cy="26" r="1.2" fill="currentColor"/>',
+  nature: '<path d="M11 4l-6 10h3l-4 7h14l-4-7h3zM11 21v6M22 10l-4 7h2l-3 5h10l-3-5h2zM22 22v5"/>',
+  shelter: '<path d="M3 27L16 6l13 21zM16 6v21M11 27l5-8 5 8"/>',
+  fishing: '<path d="M5 27L23 5"/><path d="M23 5c3 6 3 12 1 17"/><path d="M24 22a2.5 2.5 0 1 1-3 3"/>',
+  pony: '<path d="M9 28v-8c0-6 4-11 9-13l1-3 2 3c3 1 5 4 6 7l-2.5 2.5-4-1.5-3 3v10M14 10l-4 4"/>',
+  fire: '<path d="M16 4c4 5 6 8 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-8zM6 25l20 4M26 25L6 29"/>',
+}
+---
+
+<li class="facility">
+  <svg
+    class="facility__icon"
+    viewBox="0 0 32 32"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    set:html={icons[icon]}
+  ></svg>
+  <span class="text-caption">{label}</span>
+</li>
+
+<style>
+  .facility {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .facility__icon {
+    width: 40px;
+    height: 40px;
+  }
+</style>

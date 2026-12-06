@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,600;1,300&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
 /************************** FONTS *************************/
 :root {
@@ -57,12 +57,14 @@ body {
   font-family: var(--font-raleway);
   font-size: 50px;
   font-weight: 300;
+  color: var(--color-main-sand);
 }
 
 .text-heading-lg-re {
   font-family: var(--font-raleway);
   font-size: 50px;
   font-weight: 300;
+  color: var(--color-contrast-red);
 }
 
 .text-heading-md {
@@ -145,4 +147,98 @@ body {
   /* Grå */
   --color-grey: #837e77;
   --color-grey-50: rgb(131 126 119 / 0.5); /* 50% opacity */
+}
+
+/************************** BASE *************************/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-main-brown);
+  color: var(--color-main-sand);
+  line-height: 1.4;
+}
+
+/* Browseren giver overskrifter og afsnit margin – vi styrer afstande selv med gap */
+h1,
+h2,
+h3,
+h4,
+p,
+blockquote,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Skjult for øjet, men læses op af skærmlæsere */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/************************** LAYOUT *************************/
+
+:root {
+  --gutter: clamp(1rem, 4vw, 2.5rem); /* luft i siderne */
+  --max-width: 1240px; /* maks bredde på indhold */
+  --section-space: clamp(3rem, 7vw, 6rem); /* luft over/under sektioner */
+}
+
+/* Centrerer indholdet med max-bredde og luft i siderne */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+/************************** MOBIL TYPOGRAFI *************************/
+
+@media (max-width: 800px) {
+  .text-display {
+    font-size: 52px;
+  }
+  .text-display-sm {
+    font-size: 34px;
+  }
+  .text-heading-lg-wh,
+  .text-heading-lg-re {
+    font-size: 32px;
+  }
+  .text-link {
+    font-size: 26px;
+  }
+  .text-eyebrow {
+    font-size: 16px;
+  }
+  .text-body,
+  .text-lead,
+  .text-body-sm {
+    font-size: 16px;
+  }
 }
