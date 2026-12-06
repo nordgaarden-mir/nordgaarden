@@ -1,0 +1,82 @@
+---
+// Billede på den ene side, tekst på den anden.
+// Teksten sendes ind via <slot />, så siden selv bestemmer indholdet.
+// reverse = billedet til højre. decor = ternet mønster bag billedet.
+interface Props {
+  image: string
+  imageAlt: string
+  reverse?: boolean
+  decor?: boolean
+}
+
+const { image, imageAlt, reverse = false, decor = false } = Astro.props
+---
+
+<section class="split section">
+  <div class:list={['container', 'split__inner', { 'split__inner--reverse': reverse }]}>
+    <div class:list={['split__media', { 'split__media--decor': decor }]}>
+      <img src={image} alt={imageAlt} loading="lazy" />
+    </div>
+
+    <div class="split__text">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .split__inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  /* Billedet til højre: tekst-kolonnen flyttes først */
+  .split__inner--reverse .split__media {
+    order: 2;
+  }
+
+  .split__media {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .split__media img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--color-grey);
+  }
+
+  /* Ternet "plaid" lavet med to gentagne striber – ingen billedfil */
+  .split__media--decor {
+    padding: 2rem 0 0 2.5rem;
+  }
+
+  .split__media--decor::before {
+    content: '';
+    position: absolute;
+    inset: 0 30% 10% 0;
+    z-index: -1;
+    background:
+      repeating-linear-gradient(90deg, rgb(113 36 28 / 0.45) 0 2px, transparent 2px 24px),
+      repeating-linear-gradient(0deg, rgb(113 36 28 / 0.45) 0 2px, transparent 2px 24px),
+      #4a3633;
+  }
+
+  .split__text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .split__inner {
+      grid-template-columns: 1fr;
+    }
+    .split__inner--reverse .split__media {
+      order: 0;
+    }
+  }
+</style>

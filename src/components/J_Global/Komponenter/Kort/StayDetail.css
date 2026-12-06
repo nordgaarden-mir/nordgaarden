@@ -1,0 +1,37 @@
+/* Styles til StayDetail – ligger ved siden af komponenten, så de kommer
+   med, uanset hvor StayDetail bruges (forsiden eller opholdssiden) */
+
+.stay-detail {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.stay-detail__title {
+  font-family: var(--font-raleway);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.stay-detail__note {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.stay-detail__link {
+  margin-top: 0.5rem;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+/* tone="red": rød titel og link (på lys baggrund, forsiden) */
+.stay-detail--red .stay-detail__title,
+.stay-detail--red .stay-detail__link {
+  color: var(--color-contrast-red);
+}
+
+/* tone="light": sandfarvet link (på mørk baggrund, opholdssiden) */
+.stay-detail--light .stay-detail__link {
+  color: var(--color-main-sand);
+}

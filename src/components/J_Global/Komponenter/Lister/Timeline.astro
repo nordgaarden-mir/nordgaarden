@@ -1,0 +1,56 @@
+---
+// Lodret tidslinje med en prik ud for hvert punkt.
+// Selve stregen er listens venstre kant, prikkerne er ::before på hvert punkt.
+interface Props {
+  items: { title: string; text: string }[]
+}
+
+const { items } = Astro.props
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li class="timeline__item">
+        <h3 class="timeline__title">{item.title}</h3>
+        <p class="text-body">{item.text}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--color-contrast-red);
+    list-style: none;
+  }
+
+  .timeline__item {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  /* Prikken sidder ovenpå stregen */
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.5rem - 5px); /* padding + halvdelen af prikken + stregen */
+    top: 0.5em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-contrast-red);
+  }
+
+  .timeline__title {
+    font-family: var(--font-raleway);
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--color-contrast-red);
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+// Række af billeder. På mobil kan man swipe sidelæns igennem dem.
+// TODO: variant="grid" (til lejlighedssiden) er ikke lavet endnu
+interface Props {
+  images: { src: string; alt: string }[]
+  variant?: 'row'
+}
+
+const { images, variant = 'row' } = Astro.props
+---
+
+<div class:list={['gallery', `gallery--${variant}`]}>
+  {images.map((image) => <img src={image.src} alt={image.alt} loading="lazy" />)}
+</div>
+
+<style>
+  .gallery--row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+  }
+
+  .gallery img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--color-grey);
+  }
+
+  /* Mobil: én række man kan swipe igennem */
+  @media (max-width: 700px) {
+    .gallery--row {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 75%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    .gallery img {
+      scroll-snap-align: start;
+    }
+  }
+</style>

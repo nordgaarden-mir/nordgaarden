@@ -4,16 +4,16 @@
 // (feTurbulence + feDisplacementMap), som skubber kanten lidt rundt.
 // Indholdet ligger ovenpå og bliver derfor IKKE forvrænget.
 interface Props {
-  color?: 'green' | 'blue'
+  tone?: 'green' | 'sky'
 }
 
-const { color = 'green' } = Astro.props
+const { tone = 'green' } = Astro.props
 
 // Unikt id, så flere bokse på samme side ikke deler filter-id
 const filterId = `wavy-${Math.random().toString(36).slice(2, 8)}`
 ---
 
-<div class:list={['wavy', `wavy--${color}`]} style={`--wavy-filter: url(#${filterId})`}>
+<div class:list={['wavy', `wavy--${tone}`]} style={`--wavy-filter: url(#${filterId})`}>
   <slot />
 </div>
 
@@ -48,10 +48,10 @@ const filterId = `wavy-${Math.random().toString(36).slice(2, 8)}`
     border-color: var(--color-contrast-green);
   }
 
-  .wavy--blue {
+  .wavy--sky {
     color: var(--color-main-brown);
   }
-  .wavy--blue::before {
+  .wavy--sky::before {
     background: var(--color-main-blue);
     border-color: var(--color-contrast-blue);
   }

@@ -1,0 +1,116 @@
+---
+// "Pille"-knap.
+// variant="tab":      bruges som fane (aktiv = rød, inaktiv = grøn). Den aktive
+//                     styres af aria-selected, som et script skifter.
+// variant="dropdown": en pille, der folder en liste ud. Bygget med
+//                     <details>/<summary>, så den virker helt uden JavaScript.
+// Ekstra attributter (role, id, data-…) sendes videre til knappen via ...rest.
+interface Props {
+  variant?: 'tab' | 'dropdown'
+  label?: string // kun til dropdown
+  [key: string]: unknown
+}
+
+const { variant = 'tab', label, ...rest } = Astro.props
+---
+
+{
+  variant === 'dropdown' ? (
+    <details class="chip-dropdown">
+      <summary class="chip chip--outline caps">
+        {label}
+        <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </summary>
+      <div class="chip-dropdown__panel">
+        <slot />
+      </div>
+    </details>
+  ) : (
+    <button type="button" class="chip chip--tab" {...rest}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    font-family: var(--font-raleway);
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .chip:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Fane ---------- */
+  .chip--tab {
+    border: 0;
+    background: var(--color-main-green);
+    color: var(--color-main-sand);
+  }
+
+  .chip--tab[aria-selected='true'] {
+    background: var(--color-contrast-red);
+  }
+
+  /* ---------- Dropdown ---------- */
+  .chip-dropdown {
+    position: relative; /* så panelet kan lægge sig lige under pillen */
+  }
+
+  .chip--outline {
+    border: 1px solid currentColor;
+    list-style: none; /* fjerner browserens trekant */
+  }
+
+  .chip--outline::-webkit-details-marker {
+    display: none;
+  }
+
+  .chip-dropdown svg {
+    transition: transform 0.2s ease;
+  }
+
+  .chip-dropdown[open] svg {
+    transform: rotate(180deg);
+  }
+
+  .chip-dropdown__panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 5;
+    min-width: 100%;
+    padding: 0.75rem 1.25rem;
+    border-radius: 1rem;
+    background: var(--color-main-sand);
+    color: var(--color-main-brown);
+  }
+
+  /* Indholdet kommer fra forælderen via <slot>, derfor :global */
+  .chip-dropdown__panel :global(ul) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip-dropdown__panel :global(a) {
+    text-decoration: none;
+  }
+
+  .chip-dropdown__panel :global(a:hover) {
+    text-decoration: underline;
+  }
+</style>

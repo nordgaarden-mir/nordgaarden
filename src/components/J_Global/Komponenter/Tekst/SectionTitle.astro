@@ -1,0 +1,40 @@
+---
+// Overskrift til sektioner.
+// "as" bestemmer HTML-tagget (h1/h2/h3) – det er vigtigt for skærmlæsere
+// og SEO. "variant" bestemmer, hvordan den ser ud. De to er adskilt, så en
+// h2 godt kan se stor ud, og en h1 godt kan se lille ud.
+interface Props {
+  as?: 'h1' | 'h2' | 'h3'
+  variant?: 'display' | 'display-sm' | 'heading'
+  tone?: 'inherit' | 'light' | 'red'
+  class?: string
+}
+
+const { as: Tag = 'h2', variant = 'display', tone = 'inherit', class: className } = Astro.props
+
+const variantClass = {
+  display: 'text-display',
+  'display-sm': 'text-display-sm',
+  heading: tone === 'red' ? 'text-heading-lg-re' : 'text-heading-lg-wh',
+}[variant]
+
+// "heading"-klasserne har allerede farve (-wh/-re), så de får ingen ekstra farveklasse
+const toneClass = variant !== 'heading' && tone !== 'inherit' ? `section-title--${tone}` : null
+---
+
+<Tag class:list={['section-title', variantClass, toneClass, className]}>
+  <slot />
+</Tag>
+
+<style>
+  .section-title {
+    line-height: 1.05;
+  }
+
+  .section-title--light {
+    color: var(--color-main-sand);
+  }
+  .section-title--red {
+    color: var(--color-contrast-red);
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+// To billeder der overlapper, evt. med et citat øverst.
+// Lavet med CSS Grid: alle tre elementer placeres i det samme gitter
+// og må gerne dele celler – så ligger de ovenpå hinanden.
+interface Image {
+  src: string
+  alt: string
+}
+
+interface Props {
+  back: Image // det store billede til højre
+  front: Image // det mindre billede, der ligger ovenpå til venstre
+  quote?: string
+}
+
+const { back, front, quote } = Astro.props
+---
+
+<div class="stack">
+  {quote && <p class="stack__quote text-quote">{quote}</p>}
+  <img class="stack__back" src={back.src} alt={back.alt} loading="lazy" />
+  <img class="stack__front" src={front.src} alt={front.alt} loading="lazy" />
+</div>
+
+<style>
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .stack__quote {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    z-index: 2;
+    max-width: 22ch;
+  }
+
+  .stack__back {
+    grid-column: 5 / 13;
+    grid-row: 1 / 4;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    margin-top: 2rem;
+    background: var(--color-grey);
+  }
+
+  .stack__front {
+    grid-column: 2 / 8;
+    grid-row: 2;
+    align-self: center;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--color-grey-50);
+  }
+</style>

@@ -15,33 +15,6 @@
   background: var(--color-grey);
 }
 
-/* ---------- Detaljer ---------- */
-.stay-detail {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-}
-
-.stay-detail__title {
-  font-family: var(--font-raleway);
-  font-size: 18px;
-  font-weight: 400;
-  color: var(--color-contrast-red);
-}
-
-.stay-detail__note {
-  display: block;
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.stay-detail__link {
-  margin-top: 0.5rem;
-  color: var(--color-contrast-red);
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: 1px;
-}
-
 /* ---------- Nummereret liste ---------- */
 .number-list__label {
   margin-bottom: 1rem;
