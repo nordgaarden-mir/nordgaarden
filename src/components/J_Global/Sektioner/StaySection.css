@@ -87,19 +87,91 @@
   outline-offset: 4px;
 }
 
-/* ---------- Mobil: listen øverst, så man kan vælge først ---------- */
-@media (max-width: 900px) {
-  .stay-picker {
-    grid-template-columns: 1fr 1fr;
-  }
-  .number-list {
-    grid-column: 1 / -1;
-    grid-row: 1;
+/* ---------- Dropdown (kun mobil + tablet) ---------- */
+/* Styles så den ligner den valgte række i NumberList */
+
+.stay-select {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stay-select__label {
+  font-size: 20px;
+  color: var(--color-contrast-red);
+}
+
+.stay-select__field {
+  position: relative; /* så pilen kan placeres i forhold til feltet */
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 2px solid var(--color-contrast-red);
+  color: var(--color-contrast-red);
+}
+
+/* Pil ned – lavet af to kanter på en lille drejet firkant */
+.stay-select__field::after {
+  content: '';
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none; /* klik går igennem pilen til selecten */
+}
+
+.stay-select__select {
+  flex: 1;
+  appearance: none; /* fjerner browserens egen grå boks og pil */
+  padding: 0.5rem 2rem 0.5rem 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-family: var(--font-raleway);
+  font-size: 16px;
+  text-align: right;
+  text-align-last: right;
+  cursor: pointer;
+}
+
+.stay-select__select:focus-visible {
+  outline: 2px solid var(--color-contrast-red);
+  outline-offset: 4px;
+}
+
+/* Selve listen der folder sig ud styres af telefonens/browserens system,
+   så her kan vi kun sætte farven */
+.stay-select__select option {
+  color: var(--color-main-brown);
+}
+
+/* ---------- Desktop: kun listen ---------- */
+@media (min-width: 1024px) {
+  .stay-select {
+    display: none;
   }
 }
 
-@media (max-width: 600px) {
+/* ---------- Mobil + tablet: billede væg til væg → dropdown → tekst ---------- */
+@media (max-width: 1023px) {
   .stay-picker {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .number-list {
+    display: none;
+  }
+
+  /* Billedet bryder ud af .container ved at gå "gutter" ud i hver side */
+  .stay-picker__image {
+    width: calc(100% + 2 * var(--gutter));
+    max-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    aspect-ratio: 4 / 3;
+    border: 0;
   }
 }
