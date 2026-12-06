@@ -112,6 +112,9 @@ const links = [
   .menu {
     width: min(100%, 730px);
     height: 100%;
+    /* Browseren giver <dialog> en max-bredde/-højde med luft omkring –
+       den fjerner vi, så panelet kan gå helt ud til kanten på mobil */
+    max-width: 100%;
     max-height: none;
     margin: 0 0 0 auto; /* lægger panelet i højre side */
     padding: 0;
