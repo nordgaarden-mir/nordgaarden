@@ -1,0 +1,155 @@
+// Data til aktivitetssiden (/aktiviteter).
+//
+// weeks: én post pr. weekend med aktiviteter, i kronologisk rækkefølge.
+// Siden finder selv ud af, hvilke uger der er afholdt, og hvilke der kommer –
+// så værten skal bare tilføje nye uger her, og fjerne de helt gamle.
+// "year" + "week" er ISO-ugenummeret (det, der står i kalenderen).
+//
+// TODO: Uge 48–2 er pladsholdere – skal skrives af værten.
+
+const weekend = (friday, saturday, sunday = 'Tjek ud senest kl. 12, med en afsked fra bondekonen.') => [
+  { title: 'Fredag: Ankomst', text: friday },
+  ...saturday,
+  { title: 'Søndag: Afrejse', text: sunday },
+]
+
+const image = (name, alt) => ({ src: `/images/aktiviteter/${name}.jpg`, alt })
+
+export const weeks = [
+  {
+    year: 2026,
+    week: 47,
+    items: weekend('Kaffe og kage kl. 16 i gården.', [
+      {
+        title: 'Lørdag: Fodring af dyr',
+        text: 'Kl. 10 bliver bondegårdsdyrene fodret. Kom med ud, fodre dyrene og hils på gårdens mange pelsede beboere.',
+      },
+      {
+        title: 'Lørdag: Workshop',
+        text: 'Fra "jord til bord" – en workshop om, hvordan man kan gro sin egen have og bruge den i hverdagens madretter.',
+        note: 'Kl. 16 – tilmelding påkrævet ved booking',
+      },
+      {
+        title: 'Lørdag: Bogklub',
+        text: 'Kom ned i selskabslokalet med et glas vin og din yndlingsbog, og del din hobby.',
+        note: 'Kl. 20 – tilmelding ikke påkrævet',
+      },
+    ]),
+    back: image('uge-47-1', 'Strikket sjal over en stol ved et spisebord med kaffe'),
+    front: image('uge-47-2', 'Opslået bog og en kop kaffe på et træbord'),
+  },
+  {
+    year: 2026,
+    week: 48,
+    items: weekend('Kaffe og kage kl. 16 i gården.', [
+      {
+        title: 'Lørdag: Fodring af dyr',
+        text: 'Kl. 10 bliver bondegårdsdyrene fodret. Kom med ud og hils på gårdens beboere.',
+      },
+      {
+        title: 'Lørdag: Strikkeværksted',
+        text: 'Tag dit strikketøj med, eller lær det fra bunden over en kop te.',
+        note: 'Kl. 14 – tilmelding påkrævet ved booking',
+      },
+    ]),
+    back: image('uge-48-1', ''),
+    front: image('uge-48-2', ''),
+  },
+  {
+    year: 2026,
+    week: 49,
+    items: weekend('Gløgg og æbleskiver kl. 16 i gården.', [
+      {
+        title: 'Lørdag: Juledekorationer',
+        text: 'Vi samler gran, kogler og mos på gården og laver dekorationer i laden.',
+        note: 'Kl. 13 – tilmelding påkrævet ved booking',
+      },
+      {
+        title: 'Lørdag: Bål og fortællinger',
+        text: 'Saml dig om bålet med varm kakao og historier fra gårdens 200 år.',
+        note: 'Kl. 19 – tilmelding ikke påkrævet',
+      },
+    ]),
+    back: image('uge-49-1', ''),
+    front: image('uge-49-2', ''),
+  },
+  {
+    year: 2026,
+    week: 50,
+    items: weekend('Gløgg og æbleskiver kl. 16 i gården.', [
+      {
+        title: 'Lørdag: Fodring af dyr',
+        text: 'Kl. 10 bliver bondegårdsdyrene fodret. Kom med ud og hils på gårdens beboere.',
+      },
+      {
+        title: 'Lørdag: Julebag',
+        text: 'Vi bager brunkager og pebernødder i gårdens store køkken.',
+        note: 'Kl. 14 – tilmelding påkrævet ved booking',
+      },
+    ]),
+    back: image('uge-50-1', ''),
+    front: image('uge-50-2', ''),
+  },
+  {
+    year: 2026,
+    week: 51,
+    items: weekend('Gløgg og æbleskiver kl. 16 i gården.', [
+      {
+        title: 'Lørdag: Gåtur langs fjorden',
+        text: 'En rolig vintertur langs vandet, med termokande og hjemmebag.',
+        note: 'Kl. 11 – tilmelding ikke påkrævet',
+      },
+      {
+        title: 'Lørdag: Bogklub',
+        text: 'Kom ned i selskabslokalet med et glas vin og din yndlingsbog, og del din hobby.',
+        note: 'Kl. 20 – tilmelding ikke påkrævet',
+      },
+    ]),
+    back: image('uge-51-1', ''),
+    front: image('uge-51-2', ''),
+  },
+  {
+    year: 2026,
+    week: 52,
+    items: weekend('Juleaften i gården fra kl. 16.', [
+      {
+        title: 'Lørdag: Fodring af dyr',
+        text: 'Dyrene skal også have julemad. Kom med ud kl. 10.',
+      },
+    ]),
+    back: image('uge-52-1', ''),
+    front: image('uge-52-2', ''),
+  },
+  {
+    year: 2027,
+    week: 2,
+    items: weekend('Kaffe og kage kl. 16 i gården.', [
+      {
+        title: 'Lørdag: Workshop',
+        text: 'Fra "jord til bord" – vi planlægger årets køkkenhave sammen.',
+        note: 'Kl. 13 – tilmelding påkrævet ved booking',
+      },
+    ]),
+    back: image('uge-2-1', ''),
+    front: image('uge-2-2', ''),
+  },
+]
+
+// Billeder til collagen "Billeder fra tidligere aktiviteter".
+// Collagen er tegnet til 8 billeder – flere billeder fortsætter mønstret nedad.
+export const collageImages = [
+  image('collage-1', 'Gummistøvler foran en tændt pejs'),
+  image('collage-2', 'Strikketøj i lys uld'),
+  image('collage-3', 'Et glas hvidvin og gummistøvler på en terrasse'),
+  image('collage-4', 'Et sort, krøllet får bliver fodret'),
+  image('collage-5', 'Strikket sweater med mønster'),
+  image('collage-6', 'Opslået bog og en kop kaffe på et træbord'),
+  image('collage-7', 'Gårdens sorte labrador ligger på ryggen og griner'),
+  image('collage-8', 'Fyrfadslys og kopper på et bord ved aftenhygge'),
+]
+
+// TODO: Rigtige links til Nordgårdens profiler
+export const socials = [
+  { label: 'Instagram', href: 'https://www.instagram.com/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/' },
+]

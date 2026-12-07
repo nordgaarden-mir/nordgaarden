@@ -1,0 +1,27 @@
+---
+// "Billeder fra tidligere aktiviteter": overskrift + collage.
+import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
+import PhotoCollage from './PhotoCollage.astro'
+
+interface Props {
+  title?: string
+  images: { src: string; alt: string }[]
+  id?: string // så aktivitetsplanen kan linke herned
+}
+
+const { title = 'Billeder fra tidligere aktiviteter', images, id = 'tidligere-aktiviteter' } = Astro.props
+---
+
+<section class="gallery section" id={id}>
+  <div class="container gallery__inner">
+    <SectionTitle variant="heading">{title}</SectionTitle>
+    <PhotoCollage images={images} />
+  </div>
+</section>
+
+<style>
+  .gallery__inner {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+</style>

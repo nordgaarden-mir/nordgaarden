@@ -38,6 +38,14 @@ body {
   font-weight: 400;
 }
 
+/* Det store ugenummer på aktivitetssiden */
+.text-number-xl {
+  font-family: var(--font-serif);
+  font-size: 250px;
+  font-weight: 400;
+  line-height: 0.8;
+}
+
 /* ---------- Heebo ---------- */
 .text-eyebrow {
   font-family: var(--font-heebo);
@@ -237,6 +245,9 @@ button {
   .text-heading-lg-wh,
   .text-heading-lg-re {
     font-size: 32px;
+  }
+  .text-number-xl {
+    font-size: 140px;
   }
   .text-link {
     font-size: 26px;

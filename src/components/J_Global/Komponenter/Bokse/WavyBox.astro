@@ -4,7 +4,7 @@
 // (feTurbulence + feDisplacementMap), som skubber kanten lidt rundt.
 // Indholdet ligger ovenpå og bliver derfor IKKE forvrænget.
 interface Props {
-  tone?: 'green' | 'sky'
+  tone?: 'green' | 'sky' | 'sage'
 }
 
 const { tone = 'green' } = Astro.props
@@ -54,6 +54,15 @@ const filterId = `wavy-${Math.random().toString(36).slice(2, 8)}`
   .wavy--sky::before {
     background: var(--color-main-blue);
     border-color: var(--color-contrast-blue);
+  }
+
+  /* Sage: grøn baggrund med brun tekst (aktivitetssiden) */
+  .wavy--sage {
+    color: var(--color-main-brown);
+  }
+  .wavy--sage::before {
+    background: var(--color-main-green);
+    border-color: var(--color-contrast-green);
   }
 
   .wavy__defs {
