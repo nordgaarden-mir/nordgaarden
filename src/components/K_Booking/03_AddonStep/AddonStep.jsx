@@ -46,7 +46,7 @@ export default function AddonStep({
 
   const activities = activitiesFor(booking)
   const allAddons = [...addons, ...activities.list]
-  const isIncluded = (addon) => Boolean(stay && addon.includedName && stay.included.includes(addon.includedName))
+  const isIncluded = (addon) => Boolean(stay && addon.includedName && stay.included.some((item) => item.label === addon.includedName))
 
   // Hver ændring rydder op: tilkøb, der ikke findes længere (fx aktiviteter fra
   // en anden uge), fjernes, og antal holdes under max

@@ -4,13 +4,19 @@
 // fordi den skal reagere på klik. client:visible = JavaScript hentes
 // først, når sektionen kommer ind på skærmen.
 import StayPicker from '@/components/J_Global/Sektioner/StaySection.jsx'
-import { stays } from '@/data/forside.js'
+import { themeStays } from '@/data/ophold.js'
+
+// Kun de felter, vælgeren bruger – resten (programmer, galleri …) skal ikke
+// sendes med ud til browseren
+const stays = themeStays.map(({ id, title, image, imageAlt, lead, body, priceText, priceNote, href }) => ({
+  id, title, image, imageAlt, lead, body, priceText, priceNote, href,
+}))
 ---
 
 <section class="stay section" id="ophold">
   <div class="container stay__inner">
     <h2 class="text-display stay__title">Skræddersyet ophold</h2>
-    <StayPicker client:visible stays={stays} initialIndex={1} />
+    <StayPicker client:visible stays={stays} initialIndex={0} />
   </div>
 </section>
 

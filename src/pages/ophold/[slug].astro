@@ -1,5 +1,6 @@
 ---
-// Én skabelon → én side pr. ophold (/ophold/venneophold, /ophold/familieophold …)
+// Én skabelon → én side pr. ophold med "page" i src/data/ophold.js
+// (/ophold/venneophold, /ophold/bondegaardsferie …)
 import Layout from '@/layouts/Layout.astro'
 import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
 import StaySection from '@/components/C_Ophold/02_StaySection/StaySection.astro'
@@ -16,13 +17,14 @@ import { stayPages } from '@/data/ophold.js'
 // "props" sendes med til siden, så vi ikke skal finde opholdet igen.
 export function getStaticPaths() {
   return stayPages.map((stay) => ({
-    params: { slug: stay.slug },
+    params: { slug: stay.id },
     props: { stay },
   }))
 }
 
 const { stay } = Astro.props
-const otherStays = stayPages.filter((other) => other.slug !== stay.slug)
+const page = stay.page
+const otherStays = stayPages.filter((other) => other.id !== stay.id)
 ---
 
 <Layout title={`${stay.title} – Nordgården`} headerOverlay>
@@ -55,18 +57,18 @@ const otherStays = stayPages.filter((other) => other.slug !== stay.slug)
     </div>
   </section>
 
-  <SplitSection image={stay.booking.image} imageAlt={stay.booking.imageAlt} decor>
-    <SectionTitle variant="heading">{stay.booking.title}</SectionTitle>
-    <p class="text-lead">{stay.booking.lead}</p>
-    {stay.booking.body.map((paragraph) => <p class="text-body">{paragraph}</p>)}
+  <SplitSection image={page.booking.image} imageAlt={page.booking.imageAlt} decor>
+    <SectionTitle variant="heading">{page.booking.title}</SectionTitle>
+    <p class="text-lead">{page.booking.lead}</p>
+    {page.booking.body.map((paragraph) => <p class="text-body">{paragraph}</p>)}
     <TextLink href="/booking">Book ophold</TextLink>
   </SplitSection>
 
-  <ActivityPlanSection plans={stay.plans} />
+  <ActivityPlanSection plans={page.plans} />
 
   <section class="section">
     <div class="container">
-      <ImageGallery images={stay.gallery} />
+      <ImageGallery images={page.gallery} />
     </div>
   </section>
 </Layout>

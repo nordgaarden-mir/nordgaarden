@@ -24,9 +24,9 @@ export default function StayDetail({
         </p>
       ))}
 
-      {stay.price && (
+      {stay.priceText && (
         <p className="text-lead">
-          {stay.price}
+          {stay.priceText}
           {stay.priceNote && (
             <small className="stay-detail__note">{stay.priceNote}</small>
           )}

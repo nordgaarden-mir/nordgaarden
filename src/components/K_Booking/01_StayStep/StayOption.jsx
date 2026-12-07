@@ -15,16 +15,16 @@ export default function StayOption({ stay, number, selected, onSelect }) {
         <h3 id={titleId} className="stay-option__title caps">
           {stay.title}
         </h3>
-        <p className="stay-option__text">{stay.text}</p>
+        <p className="stay-option__text">{stay.summary}</p>
 
         <p className="stay-option__label caps">Inkluderer:</p>
         <ul className="stay-option__included">
           {stay.included.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item.label}>{item.label}</li>
           ))}
         </ul>
 
-        <p className="stay-option__price">{stay.priceLabel}</p>
+        <p className="stay-option__price">{stay.priceText}</p>
         {stay.priceNote && <p className="stay-option__note">{stay.priceNote}</p>}
 
         <button type="button" className="booking-choice" aria-pressed={selected} onClick={onSelect}>

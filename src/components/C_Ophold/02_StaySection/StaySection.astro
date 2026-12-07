@@ -11,17 +11,20 @@ import ShowMore from '@/components/B_Forside/02_IntroSection/ShowMore.astro'
 interface Props {
   stay: {
     title: string
-    quote: string
-    images: { back: { src: string; alt: string }; front: { src: string; alt: string } }
-    lead: string
-    body: string[]
-    price: string
+    priceText: string
     priceNote: string
+    page: {
+      quote: string
+      images: { back: { src: string; alt: string }; front: { src: string; alt: string } }
+      lead: string
+      body: string[]
+    }
   }
-  otherStays: { slug: string; title: string }[]
+  otherStays: { id: string; title: string }[]
 }
 
 const { stay, otherStays } = Astro.props
+const { page } = stay
 ---
 
 <section class="stay-page section">
@@ -35,7 +38,7 @@ const { stay, otherStays } = Astro.props
             <ul>
               {otherStays.map((other) => (
                 <li>
-                  <a href={`/ophold/${other.slug}`}>{other.title}</a>
+                  <a href={`/ophold/${other.id}`}>{other.title}</a>
                 </li>
               ))}
             </ul>
@@ -45,10 +48,10 @@ const { stay, otherStays } = Astro.props
     </div>
 
     <div class="stay-page__grid">
-      <ImageStack back={stay.images.back} front={stay.images.front} quote={stay.quote} />
+      <ImageStack back={page.images.back} front={page.images.front} quote={page.quote} />
 
       <StayDetail
-        stay={{ ...stay, href: '/lejligheder' }}
+        stay={{ ...stay, lead: page.lead, body: page.body, href: '/lejligheder' }}
         showTitle={false}
         linkLabel="Find lejlighed her"
         linkSrText={`til ${stay.title.toLowerCase()}`}
