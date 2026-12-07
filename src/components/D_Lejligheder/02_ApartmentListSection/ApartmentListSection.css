@@ -1,0 +1,60 @@
+.apartments__inner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.apartments__filter {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.apartments__filter-label {
+  font-family: var(--font-heebo);
+  font-weight: 300;
+  font-size: 18px;
+}
+
+.apartments__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Kortene skiftevis bredt/smalt: [bred smal] [smal bred] [bred smal] …
+   3 kolonner, og hvert 1. og 4. kort i en gruppe på 4 fylder 2 kolonner */
+.apartments__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: clamp(260px, 30vw, 420px);
+  gap: 1rem;
+}
+
+.apartments__grid > :nth-child(4n + 1),
+.apartments__grid > :nth-child(4n + 4) {
+  grid-column: span 2;
+}
+
+.apartments__empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: 2rem;
+}
+
+@media (max-width: 800px) {
+  .apartments__grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 320px;
+  }
+
+  .apartments__grid > :nth-child(n) {
+    grid-column: auto;
+  }
+
+  /* Filtrene i én række man kan swipe, i stedet for mange linjer */
+  .apartments__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+}

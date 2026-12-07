@@ -1,9 +1,10 @@
 ---
 // Skriv med bondekonen – bruges på flere sider.
 // variant="green": grøn baggrund, rød overskrift (forsiden)
-// variant="dark":  brun baggrund, grøn overskrift (FAQ, lejligheder)
+// variant="dark":  brun baggrund, grøn overskrift og pille-knap (FAQ, lejligheder)
 import HostImage from '@/components/J_Global/Komponenter/Billeder/HostImage.astro'
 import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+import Button from '@/components/J_Global/Komponenter/Knapper/Button.astro'
 import { contact } from '@/data/forside.js'
 
 interface Props {
@@ -30,12 +31,17 @@ const { variant = 'green' } = Astro.props
         hjælpe dig til en tryg booking og et perfekt ophold.
       </p>
 
-      <TextLink
-        href={`mailto:${contact.email}`}
-        color={variant === 'green' ? 'red' : 'light'}
-      >
-        Send email
-      </TextLink>
+      {
+        variant === 'green' ? (
+          <TextLink href={`mailto:${contact.email}`} color="red">
+            Send email
+          </TextLink>
+        ) : (
+          <Button href={`mailto:${contact.email}`} variant="outline">
+            Send email
+          </Button>
+        )
+      }
     </div>
 
     <HostImage src="/images/bondekonen.jpg" alt="Bondekonen Sarah smiler mellem buskene" />

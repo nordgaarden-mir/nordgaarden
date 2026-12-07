@@ -5,6 +5,9 @@
 // variant="dropdown": en pille, der folder en liste ud. Bygget med
 //                     <details>/<summary>, så den virker helt uden JavaScript.
 // Ekstra attributter (role, id, data-…) sendes videre til knappen via ...rest.
+// Selve pille-stylingen deles med Chip.jsx via Chip.css.
+import './Chip.css'
+
 interface Props {
   variant?: 'tab' | 'dropdown'
   label?: string // kun til dropdown
@@ -35,45 +38,16 @@ const { variant = 'tab', label, ...rest } = Astro.props
 }
 
 <style>
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 1.25rem;
-    border-radius: 999px;
-    font-family: var(--font-raleway);
-    font-size: 15px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .chip:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  /* ---------- Fane ---------- */
-  .chip--tab {
-    border: 0;
-    background: var(--color-main-green);
-    color: var(--color-main-sand);
-  }
-
-  .chip--tab[aria-selected='true'] {
-    background: var(--color-contrast-red);
-  }
-
-  /* ---------- Dropdown ---------- */
+  /* ---------- Dropdown (resten af stylingen ligger i Chip.css) ---------- */
   .chip-dropdown {
     position: relative; /* så panelet kan lægge sig lige under pillen */
   }
 
-  .chip--outline {
-    border: 1px solid currentColor;
+  .chip-dropdown summary {
     list-style: none; /* fjerner browserens trekant */
   }
 
-  .chip--outline::-webkit-details-marker {
+  .chip-dropdown summary::-webkit-details-marker {
     display: none;
   }
 

@@ -1,0 +1,29 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
+import ApartmentListSection from '@/components/D_Lejligheder/02_ApartmentListSection/ApartmentListSection.jsx'
+import InfoSection from '@/components/J_Global/Sektioner/InfoSection.astro'
+import HostSection from '@/components/J_Global/Sektioner/HostSection.astro'
+import { apartments, filters, stayTypes } from '@/data/lejligheder.js'
+---
+
+<Layout title="Lejligheder – Nordgården" headerOverlay>
+  <PageHero
+    title="Vælg den rette lejlighed"
+    text="Vælg imellem 6 unikke lejligheder, med hver sin charme. Find herunder en oversigt over lejlighederne, så du præcis kan finde den, der passer til dine behov."
+    image="/images/lejligheder-hero.jpg"
+    imageAlt="Køkken og spisebord i en af lejlighederne"
+    link={{ href: '/booking', label: 'Book ophold' }}
+  />
+
+  <!-- client:load: filtrene skal virke med det samme, da de er højt oppe på siden -->
+  <ApartmentListSection
+    client:load
+    apartments={apartments}
+    filters={filters}
+    stayTypes={stayTypes}
+  />
+
+  <InfoSection tone="sky" />
+  <HostSection variant="dark" />
+</Layout>

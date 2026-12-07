@@ -1,0 +1,53 @@
+/* Fælles styles til "pille"-knapper.
+   Bruges af både Chip.astro (faner, dropdown) og Chip.jsx (filtre i React),
+   så de altid ser ens ud. */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--font-raleway);
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Fane: aktiv = rød, inaktiv = grøn ---------- */
+.chip--tab {
+  border: 0;
+  background: var(--color-main-green);
+  color: var(--color-main-sand);
+}
+
+.chip--tab[aria-selected='true'] {
+  background: var(--color-contrast-red);
+}
+
+/* ---------- Filter: valgt = rød, ikke valgt = kant ---------- */
+.chip--filter {
+  border: 1px solid var(--color-main-sand);
+  background: none;
+  color: var(--color-main-sand);
+  font-size: 18px;
+}
+
+.chip--filter:hover {
+  background: rgb(227 220 205 / 0.1);
+}
+
+.chip--filter[aria-pressed='true'] {
+  border-color: var(--color-contrast-red);
+  background: var(--color-contrast-red);
+}
+
+/* ---------- Kant (bruges af dropdown) ---------- */
+.chip--outline {
+  border: 1px solid currentColor;
+}

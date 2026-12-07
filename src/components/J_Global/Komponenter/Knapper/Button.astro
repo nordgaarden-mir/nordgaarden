@@ -1,0 +1,56 @@
+---
+// Pille-knap. Med href bliver den et link (<a>), ellers en rigtig <button>.
+// Reglen er: fører den et andet sted hen → link. Gør den noget på siden → button.
+interface Props {
+  href?: string
+  variant?: 'outline'
+  type?: 'button' | 'submit'
+}
+
+const { href, variant = 'outline', type = 'button' } = Astro.props
+---
+
+{
+  href ? (
+    <a href={href} class:list={['button', `button--${variant}`]}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={['button', `button--${variant}`]}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-raleway);
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .button--outline {
+    border: 1px solid currentColor;
+    background: none;
+    color: inherit;
+  }
+
+  .button--outline:hover {
+    background: var(--color-main-sand);
+    color: var(--color-main-brown);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
