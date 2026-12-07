@@ -136,6 +136,17 @@ export function bookingLines(stay, booking, apartment = null, addons = []) {
   return lines
 }
 
+// Aktiviteterne i den uge, man ankommer – kan tilkøbes (max = antal gæster)
+export function weekActivities(activityWeeks, booking) {
+  if (!booking.arrival) return { week: null, list: [] }
+  const { year, week } = isoWeek(booking.arrival)
+  const found = activityWeeks.find((w) => w.year === year && w.week === week)
+  return {
+    week,
+    list: (found?.activities ?? []).map((a) => ({ ...a, max: booking.guests, perPerson: true })),
+  }
+}
+
 /* ---------------- Lejligheder ---------------- */
 
 // Er lejligheden ledig alle nætter i perioden – og er der plads til alle?
@@ -170,5 +181,34 @@ export function saveBooking(booking) {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(booking))
   } catch {
     // Kan ikke gemmes – bookingen virker stadig på denne side
+  }
+}
+
+// Når bookingen er gennemført, starter næste booking forfra
+export function clearBooking() {
+  try {
+    sessionStorage.removeItem(STORAGE_KEY)
+  } catch {
+    // ignorer
+  }
+}
+
+// Kvitteringen gemmes, så "Tak for din booking" stadig vises, hvis man
+// genindlæser siden
+const RECEIPT_KEY = 'nordgaarden-kvittering'
+
+export function saveReceipt(receipt) {
+  try {
+    sessionStorage.setItem(RECEIPT_KEY, JSON.stringify(receipt))
+  } catch {
+    // ignorer
+  }
+}
+
+export function loadReceipt() {
+  try {
+    return JSON.parse(sessionStorage.getItem(RECEIPT_KEY))
+  } catch {
+    return null
   }
 }

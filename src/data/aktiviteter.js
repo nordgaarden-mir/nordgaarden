@@ -161,3 +161,18 @@ export const socials = [
   { label: 'Instagram', href: 'https://www.instagram.com/' },
   { label: 'Facebook', href: 'https://www.facebook.com/' },
 ]
+
+// Aktiviteter med en pris kan tilkøbes i bookingen – én liste pr. uge
+export const activityWeeks = weeks.map((week) => ({
+  year: week.year,
+  week: week.week,
+  activities: week.items
+    .filter((item) => item.price)
+    .map((item, index) => ({
+      id: `aktivitet-${week.year}-${week.week}-${index}`,
+      title: item.title.replace(/^[^:]+: /, ''), // "Lørdag: Workshop" → "Workshop"
+      text: item.text,
+      note: item.note,
+      price: item.price,
+    })),
+}))

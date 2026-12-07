@@ -6,24 +6,9 @@ import AddonStep from '@/components/K_Booking/03_AddonStep/AddonStep.jsx'
 import { bookingStays } from '@/data/ophold.js'
 import { bookedDates, specialDates, guestLimits, apartmentBookings, addons } from '@/data/booking.js'
 import { apartments } from '@/data/lejligheder.js'
-import { weeks } from '@/data/aktiviteter.js'
+import { activityWeeks } from '@/data/aktiviteter.js'
 
 const apartmentInfo = apartments.map(({ slug, title, capacity }) => ({ slug, title, capacity }))
-
-// Aktiviteter med en pris kan tilkøbes – én liste pr. uge
-const activityWeeks = weeks.map((week) => ({
-  year: week.year,
-  week: week.week,
-  activities: week.items
-    .filter((item) => item.price)
-    .map((item, index) => ({
-      id: `aktivitet-${week.year}-${week.week}-${index}`,
-      title: item.title.replace(/^[^:]+: /, ''), // "Lørdag: Workshop" → "Workshop"
-      text: item.text,
-      note: item.note,
-      price: item.price,
-    })),
-}))
 ---
 
 <Layout title="Tilkøb – Book dit ophold – Nordgården" back={{ href: '/booking/lejlighed', label: 'Forrige trin' }}>

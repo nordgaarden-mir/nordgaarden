@@ -8,7 +8,7 @@ import { useMemo, useState } from 'react'
 import AddonOption from './AddonOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
-import { apartmentProblem, bookingLines, isoWeek, pickDate, saveBooking } from '@/lib/booking.js'
+import { apartmentProblem, bookingLines, pickDate, saveBooking, weekActivities } from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
 import './AddonStep.css'
 
@@ -33,16 +33,7 @@ export default function AddonStep({
   const stay = stays.find((s) => s.id === booking.stayId) ?? null
   const apartment = apartments.find((a) => a.slug === booking.apartment) ?? null
 
-  // Ugens aktiviteter for en booking (max = antal gæster)
-  function activitiesFor(b) {
-    if (!b.arrival) return { week: null, list: [] }
-    const { year, week } = isoWeek(b.arrival)
-    const found = activityWeeks.find((w) => w.year === year && w.week === week)
-    return {
-      week,
-      list: (found?.activities ?? []).map((a) => ({ ...a, max: b.guests, perPerson: true })),
-    }
-  }
+  const activitiesFor = (b) => weekActivities(activityWeeks, b)
 
   const activities = activitiesFor(booking)
   const allAddons = [...addons, ...activities.list]
