@@ -1,22 +1,26 @@
 ---
 // Pille-knap. Med href bliver den et link (<a>), ellers en rigtig <button>.
 // Reglen er: fører den et andet sted hen → link. Gør den noget på siden → button.
+// size="lg" + full: den store "Book … her"-knap på lejlighedssiden.
 interface Props {
   href?: string
   variant?: 'outline'
+  size?: 'md' | 'lg'
+  full?: boolean // fylder hele bredden
   type?: 'button' | 'submit'
 }
 
-const { href, variant = 'outline', type = 'button' } = Astro.props
+const { href, variant = 'outline', size = 'md', full = false, type = 'button' } = Astro.props
+const classes = ['button', `button--${variant}`, `button--${size}`, { 'button--full': full }]
 ---
 
 {
   href ? (
-    <a href={href} class:list={['button', `button--${variant}`]}>
+    <a href={href} class:list={classes}>
       <slot />
     </a>
   ) : (
-    <button type={type} class:list={['button', `button--${variant}`]}>
+    <button type={type} class:list={classes}>
       <slot />
     </button>
   )
@@ -27,15 +31,25 @@ const { href, variant = 'outline', type = 'button' } = Astro.props
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.6rem 1.5rem;
     border-radius: 999px;
     font-family: var(--font-raleway);
-    font-size: 18px;
     text-decoration: none;
     cursor: pointer;
-    transition:
-      background 0.2s ease,
-      color 0.2s ease;
+    transition: background 0.2s ease;
+  }
+
+  .button--md {
+    padding: 0.6rem 1.5rem;
+    font-size: 18px;
+  }
+
+  .button--lg {
+    padding: 0.75rem 2rem;
+    font-size: clamp(20px, 2vw, 25px);
+  }
+
+  .button--full {
+    width: 100%;
   }
 
   .button--outline {
@@ -44,9 +58,9 @@ const { href, variant = 'outline', type = 'button' } = Astro.props
     color: inherit;
   }
 
+  /* Svag baggrund i samme farve som teksten – virker på både lys og mørk baggrund */
   .button--outline:hover {
-    background: var(--color-main-sand);
-    color: var(--color-main-brown);
+    background: color-mix(in srgb, currentColor 12%, transparent);
   }
 
   .button:focus-visible {

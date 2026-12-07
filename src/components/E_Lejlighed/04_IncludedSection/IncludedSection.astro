@@ -1,0 +1,140 @@
+---
+// "Hvad er inkluderet?" på en lejligheds side.
+// Tre kolonner: lejlighedens ting | info om booking | tema-ophold og tilkøb.
+// Linjerne mellem kolonnerne er border-left på kolonnerne.
+import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
+import InfoBlock from '@/components/J_Global/Komponenter/Kort/InfoBlock.astro'
+import Button from '@/components/J_Global/Komponenter/Knapper/Button.astro'
+import FeatureList from './FeatureList.astro'
+
+type Feature = { icon: string; title: string; text: string }
+
+interface Props {
+  apartmentTitle: string
+  features: Feature[]
+  themeIncluded: Feature[]
+  addons: Feature[]
+  tone?: 'sand'
+}
+
+const { apartmentTitle, features, themeIncluded, addons, tone = 'sand' } = Astro.props
+---
+
+<section class:list={['included section', `included--${tone}`]}>
+  <div class="container included__grid">
+    <div class="included__main">
+      <SectionTitle variant="heading" class="included__title">Hvad er inkluderet?</SectionTitle>
+
+      <div class="included__columns">
+        <FeatureList title="Inkluderet i lejligheden" items={features} />
+
+        <div class="included__info">
+          <InfoBlock title="Før booking" size="sm">
+            <p class="text-body-sm">
+              Læs om de forskellige typer ophold for flere detaljer, og se hvornår de kan
+              bookes.
+            </p>
+            <p class="text-body-sm">I weekender er minimumsopholdet 2 nætter.</p>
+            <p class="text-body-sm">
+              I lavsæsonen fra 1. november til 31. marts kan ophold på 1 nat dog også
+              bookes i weekender – dog ikke i skoleferier.
+            </p>
+          </InfoBlock>
+
+          <InfoBlock title="Ankomst & udtjekning" size="sm">
+            <p class="text-body-sm">Indtjekning er fra kl. 15.00.</p>
+            <p class="text-body-sm">
+              Udtjekning er kl. 10.00 på hverdage og kl. 11.00 i weekender.
+            </p>
+            <p class="text-body-sm">
+              Du er velkommen til at blive i fællesområdet eller haven indtil kl. 12.00.
+            </p>
+          </InfoBlock>
+        </div>
+      </div>
+
+      <Button href="/booking" size="lg" full>Book {apartmentTitle} her</Button>
+    </div>
+
+    <div class="included__side">
+      <FeatureList title="Inkluderet i et tema-ophold" items={themeIncluded} />
+      <FeatureList title="Kan tilkøbes" items={addons} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .included--sand {
+    background: var(--color-main-sand);
+    color: var(--color-main-brown);
+  }
+
+  .included__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .included__main {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+    padding-right: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .included__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .included__columns > :global(*:first-child) {
+    padding-right: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .included__info {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+    border-left: 1px solid currentColor;
+  }
+
+  .included__side {
+    display: grid;
+    gap: 3rem;
+    align-content: start;
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+    border-left: 1px solid currentColor;
+  }
+
+  /* Tablet: tema/tilkøb under resten */
+  @media (max-width: 1000px) {
+    .included__grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .included__main {
+      padding-right: 0;
+    }
+    .included__side {
+      grid-template-columns: 1fr 1fr;
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+
+  /* Mobil: alt i én kolonne, ingen lodrette streger */
+  @media (max-width: 700px) {
+    .included__columns,
+    .included__side {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .included__columns > :global(*:first-child) {
+      padding-right: 0;
+    }
+    .included__info {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

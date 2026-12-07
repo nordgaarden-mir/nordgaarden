@@ -1,0 +1,70 @@
+---
+// Liste med ikon + titel + kort tekst, f.eks. "Køkken – Fuldt udstyret …"
+import Icon from '@/components/J_Global/Komponenter/Ikoner/Icon.astro'
+
+interface Props {
+  title: string
+  items: { icon: string; title: string; text: string }[]
+}
+
+const { title, items } = Astro.props
+---
+
+<div class="feature-list">
+  <h3 class="caps feature-list__heading">{title}</h3>
+  <ul class="feature-list__items">
+    {
+      items.map((item) => (
+        <li class="feature-list__item">
+          <Icon name={item.icon as any} size={32} />
+          <div>
+            <p class="feature-list__title">{item.title}</p>
+            <p class="feature-list__text">{item.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .feature-list {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .feature-list__heading {
+    font-family: var(--font-raleway);
+    font-weight: 400;
+    font-size: 18px;
+  }
+
+  .feature-list__items {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-list__item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .feature-list__item :global(svg) {
+    color: var(--color-grey);
+  }
+
+  .feature-list__title {
+    font-size: 18px;
+  }
+
+  .feature-list__text {
+    font-size: 14px;
+    font-weight: 300;
+  }
+</style>

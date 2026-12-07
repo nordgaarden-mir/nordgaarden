@@ -58,7 +58,11 @@ export default function ApartmentListSection({ apartments, filters, stayTypes })
               <ImageCard
                 key={apartment.slug}
                 href={`/lejligheder/${apartment.slug}`}
-                {...apartment}
+                title={apartment.title}
+                image={apartment.image}
+                imageAlt={apartment.imageAlt}
+                capacity={apartment.capacity}
+                facts={apartment.facts}
               />
             ))}
           </div>

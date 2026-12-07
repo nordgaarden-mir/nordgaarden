@@ -5,9 +5,10 @@ import StatItem from '@/components/J_Global/Komponenter/Kort/StatItem.astro'
 interface Props {
   title?: string
   stats: { value: string; label: string }[]
+  divider?: boolean // streg under tallene (forsiden)
 }
 
-const { title, stats } = Astro.props
+const { title, stats, divider = true } = Astro.props
 ---
 
 <section class="stats section">
@@ -19,7 +20,7 @@ const { title, stats } = Astro.props
       {stats.map((stat) => <StatItem {...stat} />)}
     </dl>
 
-    <hr class="stats__divider" />
+    {divider && <hr class="stats__divider" />}
   </div>
 </section>
 

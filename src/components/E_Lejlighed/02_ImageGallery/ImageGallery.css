@@ -1,0 +1,153 @@
+/* Desktop: stort billede til venstre, miniaturer i en kolonne til højre */
+.gallery-viewer {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+
+.gallery-viewer__main {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-grey);
+}
+
+.gallery-viewer__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: gallery-fade 0.35s ease;
+}
+
+@keyframes gallery-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-viewer__image {
+    animation: none;
+  }
+}
+
+/* ---------- Pile og tæller ---------- */
+.gallery-viewer__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(48 36 36 / 0.6);
+  color: var(--color-main-sand);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gallery-viewer__arrow:hover {
+  background: rgb(48 36 36 / 0.85);
+}
+
+.gallery-viewer__arrow--prev {
+  left: 1rem;
+}
+
+.gallery-viewer__arrow--next {
+  right: 1rem;
+}
+
+.gallery-viewer__counter {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(48 36 36 / 0.6);
+  font-size: 14px;
+}
+
+/* ---------- Miniaturer ---------- */
+/* Listen er lige så høj som det store billede (grid-rækken) og scroller,
+   hvis der er flere billeder, end der er plads til */
+.gallery-viewer__thumbs {
+  position: relative; /* så offsetTop i JS måles fra listen */
+  display: grid;
+  grid-auto-rows: calc((100% - 1rem) / 2.4); /* ca. 2½ synlige – viser at der er flere */
+  gap: 1rem;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scroll-snap-type: y proximity;
+}
+
+/* Trick: grid-rækken skal kun følge det store billede, ikke listen */
+.gallery-viewer__thumbs {
+  contain: size;
+}
+
+.gallery-viewer__thumbs li {
+  scroll-snap-align: start;
+}
+
+.gallery-viewer__thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--color-grey);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.gallery-viewer__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-viewer__thumb:hover,
+.gallery-viewer__thumb[aria-current='true'] {
+  opacity: 1;
+}
+
+.gallery-viewer__thumb[aria-current='true'] {
+  outline: 2px solid var(--color-main-sand);
+  outline-offset: -2px;
+}
+
+.gallery-viewer__arrow:focus-visible,
+.gallery-viewer__thumb:focus-visible {
+  outline: 2px solid var(--color-main-sand);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobil: miniaturer i en vandret række under billedet ---------- */
+@media (max-width: 800px) {
+  .gallery-viewer {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-viewer__thumbs {
+    contain: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 28%;
+    grid-auto-rows: auto;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+  }
+
+  .gallery-viewer__thumb {
+    aspect-ratio: 4 / 3;
+  }
+}

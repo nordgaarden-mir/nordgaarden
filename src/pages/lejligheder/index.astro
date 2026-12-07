@@ -5,6 +5,18 @@ import ApartmentListSection from '@/components/D_Lejligheder/02_ApartmentListSec
 import InfoSection from '@/components/J_Global/Sektioner/InfoSection.astro'
 import HostSection from '@/components/J_Global/Sektioner/HostSection.astro'
 import { apartments, filters, stayTypes } from '@/data/lejligheder.js'
+
+// Props til en React-ø bliver sendt med ud til browseren, så vi sender
+// kun de felter, kortene faktisk bruger – ikke alle billeder og tekster
+const cards = apartments.map(({ slug, title, image, imageAlt, capacity, facts, tags }) => ({
+  slug,
+  title,
+  image,
+  imageAlt,
+  capacity,
+  facts,
+  tags,
+}))
 ---
 
 <Layout title="Lejligheder – Nordgården" headerOverlay>
@@ -19,7 +31,7 @@ import { apartments, filters, stayTypes } from '@/data/lejligheder.js'
   <!-- client:load: filtrene skal virke med det samme, da de er højt oppe på siden -->
   <ApartmentListSection
     client:load
-    apartments={apartments}
+    apartments={cards}
     filters={filters}
     stayTypes={stayTypes}
   />

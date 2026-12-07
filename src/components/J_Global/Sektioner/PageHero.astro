@@ -1,5 +1,7 @@
 ---
-// Hero til undersider: billede i fuld bredde, centreret titel, tekst og link.
+// Hero til undersider: centreret titel, tekst og link.
+// Med image: billede i fuld bredde bag teksten. Uden image: bare tekst på
+// den brune baggrund (bruges på den enkelte lejligheds side).
 // (Forsiden har sin egen Hero med teksten nede i venstre hjørne.)
 import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
 import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
@@ -7,7 +9,7 @@ import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
 interface Props {
   title: string
   text?: string
-  image: string
+  image?: string
   imageAlt?: string
   link?: { href: string; label: string }
 }
@@ -15,8 +17,8 @@ interface Props {
 const { title, text, image, imageAlt = '', link } = Astro.props
 ---
 
-<section class="page-hero">
-  <img class="page-hero__image" src={image} alt={imageAlt} />
+<section class:list={['page-hero', { 'page-hero--plain': !image }]}>
+  {image && <img class="page-hero__image" src={image} alt={imageAlt} />}
 
   <div class="container page-hero__content">
     <SectionTitle as="h1">{title}</SectionTitle>
@@ -42,6 +44,17 @@ const { title, text, image, imageAlt = '', link } = Astro.props
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Uden billede: ingen grå baggrund, ingen overlay og mindre højde */
+  .page-hero--plain {
+    min-height: 0;
+    padding-block: 7rem 2rem;
+    background: none;
+  }
+
+  .page-hero--plain::after {
+    display: none;
   }
 
   .page-hero::after {

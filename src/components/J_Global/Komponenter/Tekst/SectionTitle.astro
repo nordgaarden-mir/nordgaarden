@@ -15,11 +15,11 @@ const { as: Tag = 'h2', variant = 'display', tone = 'inherit', class: className 
 const variantClass = {
   display: 'text-display',
   'display-sm': 'text-display-sm',
-  heading: tone === 'red' ? 'text-heading-lg-re' : 'text-heading-lg-wh',
+  heading: 'text-heading-lg',
 }[variant]
 
-// "heading"-klasserne har allerede farve (-wh/-re), så de får ingen ekstra farveklasse
-const toneClass = variant !== 'heading' && tone !== 'inherit' ? `section-title--${tone}` : null
+// Farven styres separat: "inherit" = samme farve som sektionen omkring den
+const toneClass = tone !== 'inherit' ? `section-title--${tone}` : null
 ---
 
 <Tag class:list={['section-title', variantClass, toneClass, className]}>

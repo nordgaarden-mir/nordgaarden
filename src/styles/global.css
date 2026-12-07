@@ -53,6 +53,13 @@ body {
 }
 
 /* ---------- Raleway ---------- */
+/* Uden farve – arver farven fra sektionen (bruges af SectionTitle) */
+.text-heading-lg {
+  font-family: var(--font-raleway);
+  font-size: 50px;
+  font-weight: 300;
+}
+
 .text-heading-lg-wh {
   font-family: var(--font-raleway);
   font-size: 50px;
@@ -226,6 +233,7 @@ button {
   .text-display-sm {
     font-size: 34px;
   }
+  .text-heading-lg,
   .text-heading-lg-wh,
   .text-heading-lg-re {
     font-size: 32px;
