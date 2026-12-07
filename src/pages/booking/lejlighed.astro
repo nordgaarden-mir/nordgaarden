@@ -1,0 +1,42 @@
+---
+// Trin 2 af bookingen: vælg lejlighed.
+import Layout from '@/layouts/Layout.astro'
+import BookingIntro from '@/components/K_Booking/BookingIntro.astro'
+import ApartmentStep from '@/components/K_Booking/02_ApartmentStep/ApartmentStep.jsx'
+import { bookingStays, bookedDates, specialDates, guestLimits, apartmentBookings } from '@/data/booking.js'
+import { apartments } from '@/data/lejligheder.js'
+
+// Kun de felter, kortene bruger – resten skal ikke sendes med til browseren
+const cards = apartments.map(({ slug, title, image, imageAlt, capacity, facts }) => ({
+  slug,
+  title,
+  image,
+  imageAlt,
+  capacity,
+  facts,
+}))
+---
+
+<Layout title="Vælg lejlighed – Book dit ophold – Nordgården" back={{ href: '/booking', label: 'Forrige trin' }}>
+  <div class="container booking">
+    <BookingIntro step={2} />
+
+    <ApartmentStep
+      client:load
+      stays={bookingStays}
+      apartments={cards}
+      apartmentBookings={apartmentBookings}
+      bookedDates={bookedDates}
+      specialDates={specialDates}
+      guestLimits={guestLimits}
+      prevHref="/booking"
+      nextHref="/booking/tilkob"
+    />
+  </div>
+</Layout>
+
+<style>
+  .booking {
+    padding-bottom: var(--section-space);
+  }
+</style>

@@ -115,3 +115,11 @@ export const specialDates = [
 ]
 
 export const guestLimits = { min: 1, max: 8 }
+
+// Nætter, hvor den enkelte lejlighed er optaget (ud over bookedDates ovenfor)
+// TODO: kommer fra databasen
+export const apartmentBookings = {
+  'holoftet-syd-vest': ['2026-12-18', '2026-12-19'],
+  'lejlighed-2': ['2027-01-08', '2027-01-09'],
+  'lejlighed-3': ['2026-12-18', '2026-12-19', '2026-12-20'],
+}

@@ -97,14 +97,40 @@ export function formatPrice(amount) {
 }
 
 // Linjerne i opsummeringen: { qty, label, price }
-// (trin 2 og 3 lægger lejlighed og tilkøb til her)
-export function summaryLines(stay, dates) {
+// Hvert trin lægger sin del til: ophold → lejlighed → tilkøb (trin 3)
+export function bookingLines(stay, booking, apartment = null) {
   if (!stay) return []
-  if (stay.nights) return [{ qty: 1, label: stay.title, price: stay.price }]
+  const lines = []
 
-  const nights = dates.arrival && dates.departure ? nightsBetween(dates.arrival, dates.departure) : 0
-  if (nights === 0) return [{ qty: 1, label: stay.title, price: null }] // pris kommer, når datoerne er valgt
-  return [{ qty: nights, label: `${stay.title} (nætter)`, price: nights * stay.pricePerNight }]
+  if (stay.nights) {
+    lines.push({ qty: 1, label: stay.title, price: stay.price })
+  } else {
+    const { arrival, departure } = booking
+    const nights = arrival && departure ? nightsBetween(arrival, departure) : 0
+    lines.push(
+      nights === 0
+        ? { qty: 1, label: stay.title, price: null } // pris kommer, når datoerne er valgt
+        : { qty: nights, label: `${stay.title} (nætter)`, price: nights * stay.pricePerNight }
+    )
+  }
+
+  // Lejligheden er med i opholdets pris (TODO: forskellige priser pr. lejlighed?)
+  if (apartment) lines.push({ qty: 1, label: apartment.title, price: 0 })
+
+  return lines
+}
+
+/* ---------------- Lejligheder ---------------- */
+
+// Er lejligheden ledig alle nætter i perioden – og er der plads til alle?
+// Returnerer null, hvis den kan vælges, ellers en forklaring.
+export function apartmentProblem(apartment, booking, apartmentBookings) {
+  if (apartment.capacity < booking.guests) return `Plads til maks ${apartment.capacity} personer`
+  const taken = new Set(apartmentBookings[apartment.slug] ?? [])
+  if (booking.arrival && booking.departure && !nightsAreFree(booking.arrival, booking.departure, taken)) {
+    return 'Optaget i de valgte datoer'
+  }
+  return null
 }
 
 /* ---------------- Gem mellem trinene ---------------- */
@@ -113,7 +139,7 @@ export function summaryLines(stay, dates) {
 // Lukker man fanen, starter bookingen forfra.
 const STORAGE_KEY = 'nordgaarden-booking'
 
-export const emptyBooking = { stayId: null, arrival: null, departure: null, guests: 2 }
+export const emptyBooking = { stayId: null, arrival: null, departure: null, guests: 2, apartment: null }
 
 export function loadBooking() {
   try {

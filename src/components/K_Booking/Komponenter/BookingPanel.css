@@ -1,0 +1,109 @@
+/* Fælles layout for trin 1–3: farvet boks med valg til venstre,
+   den mørkerøde boks (BookingSidebar) til højre. */
+.booking-panel {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: start;
+}
+
+.booking-step {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  align-self: stretch; /* mindst lige så høj som den røde boks */
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  color: var(--color-main-brown);
+}
+
+.booking-step--blue {
+  background: var(--color-main-blue);
+}
+.booking-step--sand {
+  background: var(--color-main-sand);
+}
+.booking-step--green {
+  background: var(--color-main-green);
+}
+
+.booking-step__title {
+  font-family: var(--font-raleway);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--color-contrast-red);
+}
+
+.booking-step__list {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* Den røde boks følger med ned, mens man scroller i listen */
+.booking-panel .sidebar {
+  position: sticky;
+  top: 1rem;
+}
+
+/* Hvis man mangler et tidligere trin */
+.booking-missing {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--color-main-sand);
+  color: var(--color-main-brown);
+}
+
+.booking-missing a {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  color: var(--color-contrast-red);
+}
+
+@media (max-width: 1000px) {
+  .booking-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-panel .sidebar {
+    position: static;
+  }
+}
+
+/* "Vælg ophold"/"Vælg lejlighed": understreget serif-tekst.
+   Når den er valgt (aria-pressed="true"), bliver den en rød "pille". */
+.booking-choice {
+  justify-self: start;
+  margin-top: 0.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--color-contrast-red);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.booking-choice:hover {
+  text-decoration-thickness: 2px;
+}
+
+.booking-choice:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.booking-choice[aria-pressed='true'] {
+  padding: 0.2rem 1rem;
+  border-radius: 999px;
+  background: var(--color-contrast-red);
+  color: var(--color-main-sand);
+  text-decoration: none;
+}
+
+.booking-choice:disabled {
+  color: var(--color-grey);
+  text-decoration: line-through;
+  cursor: default;
+}

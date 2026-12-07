@@ -27,7 +27,7 @@ export default function StayOption({ stay, number, selected, onSelect }) {
         <p className="stay-option__price">{stay.priceLabel}</p>
         {stay.priceNote && <p className="stay-option__note">{stay.priceNote}</p>}
 
-        <button type="button" className="stay-option__button" aria-pressed={selected} onClick={onSelect}>
+        <button type="button" className="booking-choice" aria-pressed={selected} onClick={onSelect}>
           {selected ? 'Valgt ✓' : 'Vælg ophold'}
           <span className="visually-hidden">: {stay.title}</span>
         </button>

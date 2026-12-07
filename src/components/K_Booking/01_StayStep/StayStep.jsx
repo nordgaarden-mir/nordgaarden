@@ -1,33 +1,22 @@
 // Trin 1: vælg ophold (venstre) + datoer og antal gæster (højre).
 //
-// Alt, man vælger, ligger i én state: "booking". Den gemmes i sessionStorage
-// hver gang den ændres, så trin 2–4 kan læse den igen.
-import { useEffect, useMemo, useState } from 'react'
+// useBooking henter og gemmer valgene i sessionStorage, så trin 2–4 kan
+// læse dem igen.
+import { useMemo, useState } from 'react'
 import StayOption from './StayOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
-import { addDays, canArrive, canDepart, emptyBooking, loadBooking, pickDate, saveBooking, summaryLines, toKey } from '@/lib/booking.js'
+import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
+import { addDays, bookingLines, canArrive, canDepart, pickDate, saveBooking } from '@/lib/booking.js'
+import '@/components/K_Booking/Komponenter/BookingPanel.css'
 import './StayStep.css'
 
 export default function StayStep({ stays, bookedDates, specialDates, guestLimits, nextHref }) {
-  const [booking, setBooking] = useState(emptyBooking)
-  const [today, setToday] = useState(null)
+  const { booking, setBooking, today } = useBooking()
   const [hint, setHint] = useState('')
 
   // Lister → Set/Map, så det er hurtigt at slå en dato op
   const booked = useMemo(() => new Set(bookedDates), [bookedDates])
   const special = useMemo(() => new Map(specialDates.map((d) => [d.date, d.label])), [specialDates])
-
-  // Kun i browseren: dags dato og det, man evt. har valgt før.
-  // (Siden bygges på forhånd – så "i dag" ville ellers være den dag, den blev bygget)
-  useEffect(() => {
-    setToday(toKey(new Date()))
-    setBooking(loadBooking())
-  }, [])
-
-  // Gem, hver gang bookingen ændres (men først når vi har læst den gemte)
-  useEffect(() => {
-    if (today) saveBooking(booking)
-  }, [booking, today])
 
   const stay = stays.find((s) => s.id === booking.stayId) ?? null
 
@@ -61,12 +50,12 @@ export default function StayStep({ stays, bookedDates, specialDates, guestLimits
 
   return (
     <div className="booking-panel">
-      <section className="stay-step" aria-labelledby="stay-step-title">
-        <h2 id="stay-step-title" className="stay-step__title caps">
+      <section className="booking-step booking-step--blue" aria-labelledby="step-title">
+        <h2 id="step-title" className="booking-step__title caps">
           Vælg ophold
         </h2>
 
-        <div className="stay-step__list">
+        <div className="booking-step__list">
           {stays.map((s, index) => (
             <StayOption
               key={s.id}
@@ -86,7 +75,7 @@ export default function StayStep({ stays, bookedDates, specialDates, guestLimits
         booked={booked}
         special={special}
         guestLimits={guestLimits}
-        lines={summaryLines(stay, booking)}
+        lines={bookingLines(stay, booking)}
         hint={hint}
         onPick={(key) => update(pickDate(stay, booking, key, today, booked))}
         onGuestsChange={(guests) => update({ guests })}
