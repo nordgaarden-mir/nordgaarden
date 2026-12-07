@@ -5,6 +5,9 @@
 // så værten skal bare tilføje nye uger her, og fjerne de helt gamle.
 // "year" + "week" er ISO-ugenummeret (det, der står i kalenderen).
 //
+// price: aktiviteter med pris kan tilkøbes i bookingens trin 3 (Tilkøb),
+// hvis man har booket den weekend.
+//
 // TODO: Uge 48–2 er pladsholdere – skal skrives af værten.
 
 const weekend = (friday, saturday, sunday = 'Tjek ud senest kl. 12, med en afsked fra bondekonen.') => [
@@ -28,6 +31,7 @@ export const weeks = [
         title: 'Lørdag: Workshop',
         text: 'Fra "jord til bord" – en workshop om, hvordan man kan gro sin egen have og bruge den i hverdagens madretter.',
         note: 'Kl. 16 – tilmelding påkrævet ved booking',
+        price: 200, // pr. person – TODO: rigtig pris
       },
       {
         title: 'Lørdag: Bogklub',
@@ -50,6 +54,7 @@ export const weeks = [
         title: 'Lørdag: Strikkeværksted',
         text: 'Tag dit strikketøj med, eller lær det fra bunden over en kop te.',
         note: 'Kl. 14 – tilmelding påkrævet ved booking',
+        price: 200, // pr. person – TODO: rigtig pris
       },
     ]),
     back: image('uge-48-1', ''),
@@ -63,6 +68,7 @@ export const weeks = [
         title: 'Lørdag: Juledekorationer',
         text: 'Vi samler gran, kogler og mos på gården og laver dekorationer i laden.',
         note: 'Kl. 13 – tilmelding påkrævet ved booking',
+        price: 200, // pr. person – TODO: rigtig pris
       },
       {
         title: 'Lørdag: Bål og fortællinger',
@@ -85,6 +91,7 @@ export const weeks = [
         title: 'Lørdag: Julebag',
         text: 'Vi bager brunkager og pebernødder i gårdens store køkken.',
         note: 'Kl. 14 – tilmelding påkrævet ved booking',
+        price: 200, // pr. person – TODO: rigtig pris
       },
     ]),
     back: image('uge-50-1', ''),
@@ -128,6 +135,7 @@ export const weeks = [
         title: 'Lørdag: Workshop',
         text: 'Fra "jord til bord" – vi planlægger årets køkkenhave sammen.',
         note: 'Kl. 13 – tilmelding påkrævet ved booking',
+        price: 200, // pr. person – TODO: rigtig pris
       },
     ]),
     back: image('uge-2-1', ''),

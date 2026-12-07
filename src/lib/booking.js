@@ -40,6 +40,16 @@ export function longDate(key) {
   return `${date.getDate()}. ${MONTHS[date.getMonth()]} ${date.getFullYear()}`
 }
 
+// ISO-ugenummer (det i kalenderen) for en dato: { year, week }.
+// Tricket: torsdagen i samme uge ligger altid i det rigtige år.
+export function isoWeek(key) {
+  const thursday = fromKey(key)
+  thursday.setDate(thursday.getDate() - ((thursday.getDay() + 6) % 7) + 3)
+  const jan1 = new Date(thursday.getFullYear(), 0, 1)
+  const dayOfYear = Math.round((thursday - jan1) / (24 * 60 * 60 * 1000))
+  return { year: thursday.getFullYear(), week: Math.floor(dayOfYear / 7) + 1 }
+}
+
 /* ---------------- Regler ---------------- */
 
 // Ligger datoen i opholdets sæson? Sæsonen kan gå hen over nytår (11-01 → 03-31)
@@ -98,7 +108,7 @@ export function formatPrice(amount) {
 
 // Linjerne i opsummeringen: { qty, label, price }
 // Hvert trin lægger sin del til: ophold → lejlighed → tilkøb (trin 3)
-export function bookingLines(stay, booking, apartment = null) {
+export function bookingLines(stay, booking, apartment = null, addons = []) {
   if (!stay) return []
   const lines = []
 
@@ -116,6 +126,12 @@ export function bookingLines(stay, booking, apartment = null) {
 
   // Lejligheden er med i opholdets pris (TODO: forskellige priser pr. lejlighed?)
   if (apartment) lines.push({ qty: 1, label: apartment.title, price: 0 })
+
+  // Tilkøb: booking.addons er { id: antal }, f.eks. { 'velkomstkurv-roed': 1 }
+  for (const addon of addons) {
+    const qty = booking.addons?.[addon.id] ?? 0
+    if (qty > 0) lines.push({ qty, label: addon.title, price: qty * addon.price })
+  }
 
   return lines
 }
@@ -139,7 +155,7 @@ export function apartmentProblem(apartment, booking, apartmentBookings) {
 // Lukker man fanen, starter bookingen forfra.
 const STORAGE_KEY = 'nordgaarden-booking'
 
-export const emptyBooking = { stayId: null, arrival: null, departure: null, guests: 2, apartment: null }
+export const emptyBooking = { stayId: null, arrival: null, departure: null, guests: 2, apartment: null, addons: {} }
 
 export function loadBooking() {
   try {
