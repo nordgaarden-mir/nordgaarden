@@ -7,9 +7,11 @@ interface Props {
   title?: string
   // true = headeren ligger gennemsigtig ovenpå et hero-billede
   headerOverlay?: boolean
+  // Tilbage-link i headeren (bookingsiderne): { href: '/', label: 'Til forsiden' }
+  back?: { href: string; label: string }
 }
 
-const { title = 'Nordgården', headerOverlay = false } = Astro.props
+const { title = 'Nordgården', headerOverlay = false, back } = Astro.props
 ---
 
 <!doctype html>
@@ -20,7 +22,7 @@ const { title = 'Nordgården', headerOverlay = false } = Astro.props
     <title>{title}</title>
   </head>
   <body>
-    <Header overlay={headerOverlay} />
+    <Header overlay={headerOverlay} back={back} />
     <main>
       <slot />
     </main>

@@ -1,0 +1,29 @@
+---
+// Trin 1 af bookingen: vælg ophold, datoer og antal gæster.
+import Layout from '@/layouts/Layout.astro'
+import BookingIntro from '@/components/K_Booking/BookingIntro.astro'
+import StayStep from '@/components/K_Booking/01_StayStep/StayStep.jsx'
+import { bookingStays, bookedDates, specialDates, guestLimits } from '@/data/booking.js'
+---
+
+<Layout title="Book dit ophold – Nordgården" back={{ href: '/', label: 'Til forsiden' }}>
+  <div class="container booking">
+    <BookingIntro step={1} />
+
+    <!-- client:load: hele siden er en formular, så den skal virke med det samme -->
+    <StayStep
+      client:load
+      stays={bookingStays}
+      bookedDates={bookedDates}
+      specialDates={specialDates}
+      guestLimits={guestLimits}
+      nextHref="/booking/lejlighed"
+    />
+  </div>
+</Layout>
+
+<style>
+  .booking {
+    padding-bottom: var(--section-space);
+  }
+</style>

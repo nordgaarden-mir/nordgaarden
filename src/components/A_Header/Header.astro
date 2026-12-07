@@ -3,9 +3,11 @@
 // Menuen er et <dialog>: browseren klarer selv Esc-tast, fokus og baggrund.
 interface Props {
   overlay?: boolean
+  // Med back: tilbage-link til venstre og logoet i midten (bookingsiderne)
+  back?: { href: string; label: string }
 }
 
-const { overlay = false } = Astro.props
+const { overlay = false, back } = Astro.props
 
 const links = [
   { href: '/', label: 'Forside' },
@@ -18,7 +20,8 @@ const links = [
 ]
 ---
 
-<header class:list={['header', { 'header--overlay': overlay }]}>
+<header class:list={['header', { 'header--overlay': overlay, 'header--back': back }]}>
+  {back && <a href={back.href} class="header__back">← {back.label}</a>}
   <a href="/" class="header__logo">Nordgården</a>
 
   <button class="header__burger" type="button" data-menu-open>
@@ -81,6 +84,27 @@ const links = [
     position: absolute;
     inset: 0 0 auto 0;
     z-index: 10;
+  }
+
+  /* Tre kolonner: tilbage-link | logo i midten | burger */
+  .header--back {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .header--back .header__burger {
+    justify-self: end;
+  }
+
+  .header__back {
+    font-family: var(--font-heebo);
+    font-weight: 300;
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .header__back:hover {
+    text-decoration: underline;
   }
 
   .header__logo {
