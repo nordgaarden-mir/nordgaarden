@@ -2,14 +2,15 @@
 interface Props {
   title: string
   size?: 'md' | 'sm'
+  as?: 'h2' | 'h3' // overskriftens niveau (footeren bruger h2)
 }
 
-const { title, size = 'md' } = Astro.props
+const { title, size = 'md', as: Heading = 'h3' } = Astro.props
 ---
 
 <!-- der er gjort klar til at man kan sætte det tekst ind man vil, men det har style med -->
 <div class="info-block">
-  <h3 class={`text-heading-${size} caps`}>{title}</h3>
+  <Heading class={`info-block__title text-heading-${size} caps`}>{title}</Heading>
   <slot />
 </div>
 <style>
@@ -19,7 +20,7 @@ const { title, size = 'md' } = Astro.props
     gap: 0.5rem;
   }
   /*   det her fjerner det style som browser propper på*/
-  h3 {
+  .info-block__title {
     margin: 0 0 0.5rem;
   }
 </style>

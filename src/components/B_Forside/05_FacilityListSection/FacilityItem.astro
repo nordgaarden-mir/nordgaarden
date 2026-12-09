@@ -1,0 +1,25 @@
+---
+// Ét ikon + tekst i facilitetslisten
+import Icon from '@/components/J_Global/Komponenter/Ikoner/Icon.astro'
+
+interface Props {
+  icon: string // navnet på et ikon i Icon.astro, f.eks. "wifi"
+  label: string
+}
+
+const { icon, label } = Astro.props
+---
+
+<li class="facility">
+  <Icon name={icon as any} />
+  <span class="text-caption">{label}</span>
+</li>
+
+<style>
+  .facility {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+</style>

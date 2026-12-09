@@ -1,0 +1,112 @@
+/* To kolonner med tilkøb, som i designet */
+.addon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.addon-group-title {
+  margin-top: 1.5rem;
+}
+
+.addon {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  font-size: 14px;
+}
+
+.addon__number {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--color-contrast-red);
+}
+
+.addon__image {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  background: var(--color-grey);
+}
+
+.addon__title {
+  font-family: var(--font-raleway);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.15;
+  color: var(--color-contrast-red);
+}
+
+.addon__note {
+  font-size: 11px;
+}
+
+.addon__price {
+  font-family: var(--font-serif);
+  font-size: 20px;
+}
+
+/* "Tilføj til ophold" – i designet er teksten lys, men lys tekst på den
+   grønne baggrund er svær at læse (kontrast under 2:1), så den er brun her */
+.addon__add {
+  justify-self: start;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 20px;
+  color: var(--color-main-brown);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.addon__add:hover {
+  text-decoration-thickness: 2px;
+}
+
+.addon__add:focus-visible,
+.addon__stepper button:focus-visible {
+  outline: 2px solid var(--color-main-brown);
+  outline-offset: 3px;
+}
+
+.addon__stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 20px;
+}
+
+.addon__stepper button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-contrast-red);
+  border-radius: 50%;
+  background: none;
+  color: var(--color-contrast-red);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.addon__stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.addon--added .addon__image {
+  outline: 3px solid var(--color-contrast-red);
+  outline-offset: 4px;
+}
+
+.addon__included {
+  font-style: italic;
+  color: var(--color-contrast-green);
+}
+
+@media (max-width: 480px) {
+  .addon-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,92 @@
+---
+// "‹ Uge 47 ›" – vælger hvilken uges aktiviteter der vises.
+// Komponenten laver kun knapperne og tallet. Scriptet i ActivityPlanSection
+// styrer, hvad der sker, når man klikker (det skal jo også skifte indholdet).
+interface Props {
+  week: number // ugen der vises, før JavaScript har kørt
+}
+
+const { week } = Astro.props
+---
+
+<div class="week-picker">
+  <button type="button" class="week-picker__arrow" aria-label="Forrige uge" data-week-prev>
+    <svg viewBox="0 0 16 32" aria-hidden="true"><path d="M14 2 2 16l12 14" /></svg>
+  </button>
+
+  <h2 class="week-picker__title">
+    <span class="visually-hidden">Aktivitetsplan for</span>
+    <span class="text-heading-lg">Uge</span>
+    <span class="text-number-xl" data-week-number>{week}</span>
+  </h2>
+
+  <button type="button" class="week-picker__arrow" aria-label="Næste uge" data-week-next>
+    <svg viewBox="0 0 16 32" aria-hidden="true"><path d="m2 2 12 14L2 30" /></svg>
+  </button>
+</div>
+
+<style>
+  .week-picker {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .week-picker__title {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    font-weight: inherit;
+  }
+
+  .week-picker__title .text-heading-lg {
+    font-family: var(--font-heebo);
+    font-size: 32px;
+    line-height: 1;
+    padding-bottom: 0.4em;
+  }
+
+  .week-picker__title .text-number-xl {
+    color: var(--color-main-green);
+    min-width: 2ch; /* så pilene ikke hopper, når tallet skifter fra 9 til 10 */
+    text-align: center;
+  }
+
+  .week-picker__arrow {
+    display: grid;
+    place-items: center;
+    width: 44px; /* stort nok klikområde, selvom pilen er smal */
+    height: 44px;
+    margin-bottom: 0.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--color-contrast-red);
+    cursor: pointer;
+  }
+
+  .week-picker__arrow svg {
+    width: 14px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .week-picker__arrow:hover:not([aria-disabled='true']) {
+    color: var(--color-main-sand);
+  }
+
+  .week-picker__arrow:focus-visible {
+    outline: 2px solid var(--color-main-sand);
+    outline-offset: 2px;
+  }
+
+  /* aria-disabled i stedet for disabled: så mister man ikke fokus på knappen,
+     når man når første/sidste uge med tastaturet */
+  .week-picker__arrow[aria-disabled='true'] {
+    opacity: 0.3;
+    cursor: default;
+  }
+</style>

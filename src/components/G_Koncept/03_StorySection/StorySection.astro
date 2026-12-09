@@ -1,0 +1,146 @@
+---
+// Tidslinjen "Nordgårdens historie", som man scroller sidelæns igennem.
+//
+// Det er en almindelig vandret scroll-boks (overflow-x) med scroll-snap,
+// så den stopper pænt ved hvert kapitel. Den virker derfor med swipe på
+// mobil, trackpad og Shift + musehjul – uden JavaScript.
+// Scriptet tilføjer bare pile-knapperne for dem med en almindelig mus.
+import StoryStep from './StoryStep.astro'
+
+interface Props {
+  title?: string
+  steps: { title: string; body: string[] }[]
+}
+
+const { title = 'Nordgårdens historie', steps } = Astro.props
+---
+
+<section class="story section" aria-labelledby="story-title" data-story>
+  <div class="container story__top">
+    <h2 id="story-title" class="visually-hidden">{title}</h2>
+
+    <div class="story__controls">
+      <button type="button" class="story__arrow" aria-label="Forrige kapitel" data-story-prev>
+        <svg viewBox="0 0 16 32" aria-hidden="true"><path d="M14 2 2 16l12 14" /></svg>
+      </button>
+      <button type="button" class="story__arrow" aria-label="Næste kapitel" data-story-next>
+        <svg viewBox="0 0 16 32" aria-hidden="true"><path d="m2 2 12 14L2 30" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- tabindex="0": så man kan sætte fokus på boksen og scrolle med piletasterne -->
+  <ol class="story__track" tabindex="0" aria-label={`${title} – scroll sidelæns`} data-story-track>
+    {
+      steps.map((step, index) => (
+        <StoryStep number={index + 1} title={step.title} body={step.body} last={index === steps.length - 1} />
+      ))
+    }
+  </ol>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-story]').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('[data-story-track]')!
+    const prev = section.querySelector<HTMLButtonElement>('[data-story-prev]')!
+    const next = section.querySelector<HTMLButtonElement>('[data-story-next]')!
+
+    // Ét kapitels bredde (inkl. mellemrum) = afstanden mellem to kapitler
+    function stepWidth() {
+      const [first, second] = track.children as HTMLCollectionOf<HTMLElement>
+      return second ? second.offsetLeft - first.offsetLeft : track.clientWidth
+    }
+
+    function scrollByStep(direction: number) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      track.scrollBy({ left: direction * stepWidth(), behavior: smooth ? 'smooth' : 'auto' })
+    }
+
+    // Slå pilene fra i hver ende
+    function updateArrows() {
+      const max = track.scrollWidth - track.clientWidth
+      prev.disabled = track.scrollLeft <= 1
+      next.disabled = track.scrollLeft >= max - 1
+    }
+
+    prev.addEventListener('click', () => scrollByStep(-1))
+    next.addEventListener('click', () => scrollByStep(1))
+    track.addEventListener('scroll', updateArrows, { passive: true })
+    window.addEventListener('resize', updateArrows)
+    updateArrows()
+  })
+</script>
+
+<style>
+  .story {
+    background: var(--color-main-sand);
+    color: var(--color-main-brown);
+  }
+
+  .story__top {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .story__controls {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .story__arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--color-contrast-red);
+    cursor: pointer;
+  }
+
+  .story__arrow svg {
+    width: 14px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .story__arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .story__arrow:focus-visible,
+  .story__track:focus-visible {
+    outline: 2px solid var(--color-contrast-red);
+    outline-offset: 4px;
+  }
+
+  /* Boksen går fra kant til kant, men det første kapitel starter ud for
+     indholdet ovenover (samme venstrekant som .container) */
+  .story__track {
+    --story-gap: clamp(1.5rem, 4vw, 3rem);
+    --story-inset: calc((100% - min(100% - 2 * var(--gutter), var(--max-width))) / 2);
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 40rem);
+    gap: var(--story-gap);
+    margin: 0;
+    padding: 1rem var(--story-inset) 2rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--story-inset);
+    scrollbar-color: var(--color-contrast-red) transparent;
+    scrollbar-width: thin;
+  }
+
+  @media (max-width: 800px) {
+    .story__track :global(.text-number-xl) {
+      font-size: 110px;
+    }
+  }
+</style>

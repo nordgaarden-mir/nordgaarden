@@ -1,0 +1,75 @@
+---
+// Lodret tidslinje med en prik ud for hvert punkt.
+// Selve stregen er listens venstre kant, prikkerne er ::before på hvert punkt.
+//
+// tone: "red" på lys baggrund (opholdssiden), "light" på den brune (aktivitetssiden).
+// note: valgfri fremhævet linje under teksten, f.eks. "Kl. 16 – tilmelding påkrævet".
+interface Props {
+  items: { title: string; text: string; note?: string }[]
+  tone?: 'red' | 'light'
+}
+
+const { items, tone = 'red' } = Astro.props
+---
+
+<ol class:list={['timeline', `timeline--${tone}`]}>
+  {
+    items.map((item) => (
+      <li class="timeline__item">
+        <h3 class="timeline__title">{item.title}</h3>
+        <p class="text-body">{item.text}</p>
+        {item.note && <p class="text-lead">{item.note}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* Farverne sættes som variabler, så de to toner kun skal skifte dem */
+  .timeline--red {
+    --timeline-line: var(--color-contrast-red);
+    --timeline-title: var(--color-contrast-red);
+  }
+  .timeline--light {
+    --timeline-line: var(--color-main-green);
+    --timeline-title: var(--color-main-green);
+  }
+
+  .timeline {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    border-left: 2px solid var(--timeline-line);
+    list-style: none;
+  }
+
+  .timeline__item {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  /* Prikken sidder ovenpå stregen */
+  .timeline__item::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.5rem - 5px); /* padding + halvdelen af prikken + stregen */
+    top: 0.5em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--timeline-line);
+  }
+
+  .timeline__title {
+    font-family: var(--font-raleway);
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--timeline-title);
+  }
+
+  .timeline--light .timeline__title {
+    font-size: 22px; /* .text-heading-sm i designet */
+  }
+</style>

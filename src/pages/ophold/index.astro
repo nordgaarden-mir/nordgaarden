@@ -1,0 +1,7 @@
+---
+// /ophold har (endnu) ikke sin egen side, så vi sender videre til det første ophold.
+// Forsidens "Ophold & tilbud"-kort linker hertil.
+import { stayPages } from '@/data/ophold.js'
+
+return Astro.redirect(`/ophold/${stayPages[0].id}`)
+---

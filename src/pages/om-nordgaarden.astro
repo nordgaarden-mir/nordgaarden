@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
+import SplitSection from '@/components/J_Global/Sektioner/SplitSection.astro'
+import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
+import StorySection from '@/components/G_Koncept/03_StorySection/StorySection.astro'
+import FullWidthImage from '@/components/G_Koncept/04_FullWidthImage/FullWidthImage.astro'
+import { concept, storySteps } from '@/data/historie.js'
+---
+
+<Layout title="Om Nordgården – Nordgården" headerOverlay back={{ href: '/', label: 'Tilbage', eyebrow: true }} footerTone="dark">
+  <PageHero title="Hvem er Nordgården?" image="/images/om-hero.jpg" imageAlt="Nordgården set fra luften" />
+
+  <SplitSection image={concept.image} imageAlt={concept.imageAlt} tone="sand" imageRatio="3 / 2" reverse>
+    <SectionTitle variant="heading" tone="red">{concept.title}</SectionTitle>
+    {concept.body.map((paragraph) => <p class="text-body">{paragraph}</p>)}
+  </SplitSection>
+
+  <StorySection steps={storySteps} />
+
+  <div class="om__image">
+    <FullWidthImage src="/images/om-gaarden.jpg" alt="Gårdens hvide længer og have set fra luften" />
+  </div>
+</Layout>
+
+<style>
+  /* Sand baggrund under billedet, ned til footeren, som i designet */
+  .om__image {
+    padding-bottom: var(--section-space);
+    background: var(--color-main-sand);
+  }
+</style>

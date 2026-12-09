@@ -1,0 +1,76 @@
+---
+// 01 – Hero: billede i fuld bredde med mørk overlay og tekst i bunden
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+---
+
+<section class="hero">
+  <img
+    class="hero__image"
+    src="/images/forside-hero.jpg"
+    alt="Luftfoto af Nordgården omgivet af marker"
+  />
+
+  <div class="hero__content container">
+    <div class="hero__text">
+      <h1 class="hero__title">Nordgården</h1>
+      <p class="text-eyebrow">Ophold mellem Frederiksund og Roskilde</p>
+    </div>
+
+    <div class="hero__links">
+      <TextLink href="/booking">Book ophold</TextLink>
+      <TextLink href="/lejligheder">Se lejligheder</TextLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative; /* så billede og overlay kan placeres i forhold til sektionen */
+    display: flex;
+    align-items: flex-end; /* indholdet i bunden */
+    min-height: clamp(480px, 52vw, 760px);
+    padding-block: 6rem 2.5rem;
+    background: var(--color-grey); /* vises indtil billedet er lagt ind */
+    overflow: hidden;
+  }
+
+  .hero__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* fylder ud uden at blive strakt */
+  }
+
+  /* Mørk overlay, så teksten kan læses */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(48 36 36 / 0.45), rgb(48 36 36 / 0.75));
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1; /* ovenpå overlay */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .hero__title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .hero__links {
+    display: flex;
+    gap: 2rem;
+  }
+</style>

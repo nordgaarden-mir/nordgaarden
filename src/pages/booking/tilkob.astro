@@ -1,0 +1,38 @@
+---
+// Trin 3 af bookingen: tilkøb.
+import Layout from '@/layouts/Layout.astro'
+import BookingIntro from '@/components/K_Booking/BookingIntro.astro'
+import AddonStep from '@/components/K_Booking/03_AddonStep/AddonStep.jsx'
+import { bookingStays } from '@/data/ophold.js'
+import { bookedDates, specialDates, guestLimits, apartmentBookings, addons } from '@/data/booking.js'
+import { apartments } from '@/data/lejligheder.js'
+import { activityWeeks } from '@/data/aktiviteter.js'
+
+const apartmentInfo = apartments.map(({ slug, title, capacity }) => ({ slug, title, capacity }))
+---
+
+<Layout title="Tilkøb – Book dit ophold – Nordgården" back={{ href: '/booking/lejlighed', label: 'Forrige trin' }} footerTone="dark">
+  <div class="container booking">
+    <BookingIntro step={3} />
+
+    <AddonStep
+      client:load
+      stays={bookingStays}
+      apartments={apartmentInfo}
+      apartmentBookings={apartmentBookings}
+      addons={addons}
+      activityWeeks={activityWeeks}
+      bookedDates={bookedDates}
+      specialDates={specialDates}
+      guestLimits={guestLimits}
+      prevHref="/booking/lejlighed"
+      nextHref="/booking/bekraeftelse"
+    />
+  </div>
+</Layout>
+
+<style>
+  .booking {
+    padding-bottom: var(--section-space);
+  }
+</style>

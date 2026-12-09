@@ -1,0 +1,57 @@
+---
+// Runde Facebook- og Instagram-ikoner.
+// Ikonet er tegnet i SVG og bruger currentColor, så det får footerens farve.
+// Linket har en skjult tekst, så skærmlæsere hører "Facebook", ikke bare "link".
+import { socials } from '@/data/kontakt.js'
+
+const icons: Record<string, string> = {
+  facebook:
+    '<circle cx="24" cy="24" r="24" fill="currentColor"/><path d="M26.5 38V26.2h3.9l.6-4.6h-4.5v-2.9c0-1.3.4-2.2 2.3-2.2h2.4v-4.1c-.4-.1-1.8-.2-3.5-.2-3.5 0-5.8 2.1-5.8 6v3.4h-3.9v4.6h3.9V38z" fill="var(--social-bg)"/>',
+  instagram:
+    '<circle cx="24" cy="24" r="24" fill="currentColor"/><rect x="13" y="13" width="22" height="22" rx="6.5" fill="none" stroke="var(--social-bg)" stroke-width="2.6"/><circle cx="24" cy="24" r="5.2" fill="none" stroke="var(--social-bg)" stroke-width="2.6"/><circle cx="30.3" cy="17.7" r="1.6" fill="var(--social-bg)"/>',
+}
+---
+
+<ul class="social">
+  {
+    socials.map((social) => (
+      <li>
+        <a href={social.href} class="social__link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" set:html={icons[social.icon]}></svg>
+          <span class="visually-hidden">{social.label} (åbner i nyt vindue)</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .social {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social__link {
+    display: block;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+  }
+
+  .social__link:hover {
+    transform: scale(1.06);
+  }
+
+  .social__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social__link {
+      transition: none;
+    }
+  }
+</style>

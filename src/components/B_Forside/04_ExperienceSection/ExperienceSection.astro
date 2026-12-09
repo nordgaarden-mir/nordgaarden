@@ -1,0 +1,60 @@
+---
+// 04 – Oplev mere af landet: tre høje kort lavet ud fra en liste
+import ImageCardTall from './ImageCardTall.astro'
+import { experiences } from '@/data/forside.js'
+---
+
+<section class="experience section">
+  <header class="container experience__header">
+    <h2 class="text-display experience__title">Oplev mere af landet</h2>
+    <p class="text-body">
+      Nordgården tilbyder mere end overnatning. Nordgården ligger omringet af natur
+      og lokalsamfund, med muligheder for ro, oplevelser og afkobling.
+    </p>
+  </header>
+
+  <div class="experience__cards">
+    {experiences.map((experience) => <ImageCardTall {...experience} />)}
+  </div>
+
+  <p class="container text-body-sm experience__more">
+    Find flere lokale oplevelser med kort fra "Drømmesteder"
+    <!-- TODO: indsæt link til Drømmesteder -->
+    <a href="#">her</a>
+  </p>
+</section>
+
+<style>
+  .experience__header {
+    display: grid;
+    gap: 1rem;
+    max-width: 640px;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .experience__title {
+    line-height: 1;
+  }
+
+  /* Kortene går næsten helt ud til kanten, derfor ikke .container */
+  .experience__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .experience__more {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  @media (max-width: 800px) {
+    .experience__cards {
+      grid-template-columns: 1fr;
+      padding-inline: var(--gutter);
+      gap: 1rem;
+    }
+  }
+</style>

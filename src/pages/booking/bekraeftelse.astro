@@ -1,0 +1,33 @@
+---
+// Trin 4 af bookingen: oplysninger, betaling og kvittering.
+import Layout from '@/layouts/Layout.astro'
+import BookingIntro from '@/components/K_Booking/BookingIntro.astro'
+import ConfirmStep from '@/components/K_Booking/04_ConfirmStep/ConfirmStep.jsx'
+import { bookingStays } from '@/data/ophold.js'
+import { addons } from '@/data/booking.js'
+import { apartments } from '@/data/lejligheder.js'
+import { activityWeeks } from '@/data/aktiviteter.js'
+
+const apartmentInfo = apartments.map(({ slug, title }) => ({ slug, title }))
+---
+
+<Layout title="Bekræftelse – Book dit ophold – Nordgården" back={{ href: '/booking/tilkob', label: 'Forrige trin' }} footerTone="dark">
+  <div class="container booking">
+    <BookingIntro step={4} text="Udfyld dine oplysninger og bekræft bookingen" />
+
+    <ConfirmStep
+      client:load
+      stays={bookingStays}
+      apartments={apartmentInfo}
+      addons={addons}
+      activityWeeks={activityWeeks}
+      illustration="/images/illustration-dyr.svg"
+    />
+  </div>
+</Layout>
+
+<style>
+  .booking {
+    padding-bottom: var(--section-space);
+  }
+</style>

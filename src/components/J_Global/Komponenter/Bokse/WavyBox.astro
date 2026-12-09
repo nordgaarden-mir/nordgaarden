@@ -1,0 +1,73 @@
+---
+// Boks med "håndtegnet", bølget kant.
+// Tricket: baggrunden ligger på ::before, og kun den får et SVG-filter
+// (feTurbulence + feDisplacementMap), som skubber kanten lidt rundt.
+// Indholdet ligger ovenpå og bliver derfor IKKE forvrænget.
+interface Props {
+  tone?: 'green' | 'sky' | 'sage'
+}
+
+const { tone = 'green' } = Astro.props
+
+// Unikt id, så flere bokse på samme side ikke deler filter-id
+const filterId = `wavy-${Math.random().toString(36).slice(2, 8)}`
+---
+
+<div class:list={['wavy', `wavy--${tone}`]} style={`--wavy-filter: url(#${filterId})`}>
+  <slot />
+</div>
+
+<svg class="wavy__defs" aria-hidden="true">
+  <filter id={filterId}>
+    <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="4" />
+    <feDisplacementMap in="SourceGraphic" scale="9" />
+  </filter>
+</svg>
+
+<style>
+  .wavy {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .wavy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 3px solid;
+    filter: var(--wavy-filter);
+  }
+
+  .wavy--green {
+    color: var(--color-contrast-green);
+  }
+  .wavy--green::before {
+    background: var(--color-main-green);
+    border-color: var(--color-contrast-green);
+  }
+
+  .wavy--sky {
+    color: var(--color-main-brown);
+  }
+  .wavy--sky::before {
+    background: var(--color-main-blue);
+    border-color: var(--color-contrast-blue);
+  }
+
+  /* Sage: grøn baggrund med brun tekst (aktivitetssiden) */
+  .wavy--sage {
+    color: var(--color-main-brown);
+  }
+  .wavy--sage::before {
+    background: var(--color-main-green);
+    border-color: var(--color-contrast-green);
+  }
+
+  .wavy__defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+</style>

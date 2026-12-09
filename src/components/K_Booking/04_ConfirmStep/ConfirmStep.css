@@ -1,0 +1,179 @@
+/* Én sandfarvet boks med indholdet centreret, som i designet */
+.confirm {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+  background: var(--color-main-sand);
+  color: var(--color-main-brown);
+}
+
+/* ---------- Felter ---------- */
+.confirm__group {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 26rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.confirm__legend {
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: 20px;
+  color: var(--color-contrast-red);
+}
+
+.confirm__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  padding: 0.6rem 1.5rem 0.5rem;
+  border: 2px solid var(--color-main-brown);
+  border-radius: 999px;
+  cursor: text;
+}
+
+.field__label {
+  font-size: 14px;
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  color: inherit;
+}
+
+.field__input:focus {
+  outline: none;
+}
+
+/* Hele pillen får fokus-ringen, når man skriver i feltet */
+.field:focus-within {
+  outline: 2px solid var(--color-contrast-red);
+  outline-offset: 3px;
+}
+
+/* ---------- Betaling ---------- */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--color-main-brown);
+  border-radius: 999px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-contrast-red);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-contrast-red);
+  color: var(--color-contrast-red);
+}
+
+.choice:focus-within {
+  outline: 2px solid var(--color-contrast-red);
+  outline-offset: 3px;
+}
+
+.confirm__terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: min(100%, 26rem);
+  cursor: pointer;
+}
+
+.confirm__terms input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--color-contrast-red);
+}
+
+.confirm__illustration {
+  width: 70px;
+  height: auto;
+}
+
+.confirm__submit {
+  padding: 0.9rem 2rem;
+  border: 2px solid var(--color-main-brown);
+  border-radius: 999px;
+  background: none;
+  font-size: clamp(18px, 2vw, 22px);
+  color: var(--color-contrast-red);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.confirm__submit:hover:not(:disabled) {
+  background: rgb(113 36 28 / 0.08);
+}
+
+.confirm__submit:focus-visible {
+  outline: 2px solid var(--color-contrast-red);
+  outline-offset: 3px;
+}
+
+.confirm__submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.confirm__error {
+  color: var(--color-contrast-red);
+  font-weight: 600;
+}
+
+/* ---------- Tak for din booking ---------- */
+.confirm__thanks-top {
+  display: grid;
+  gap: 0.75rem;
+  text-align: center;
+  color: var(--color-contrast-red);
+}
+
+.confirm__heading {
+  font-family: var(--font-raleway);
+  font-weight: 400;
+  font-size: 20px;
+}
+
+.confirm__heading:focus {
+  outline: none;
+}
+
+.confirm__subheading {
+  font-size: 20px;
+  color: var(--color-contrast-red);
+}
+
+.confirm__text {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 50rem;
+  font-size: 17px;
+}
+
+@media (max-width: 480px) {
+  .confirm__row {
+    grid-template-columns: 1fr;
+  }
+}

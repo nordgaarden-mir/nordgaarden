@@ -1,0 +1,54 @@
+---
+// 02 – "Din feriegård på landet" + to billedkort
+import ImageCardWide from './ImageCardWide.astro'
+import ShowMore from './ShowMore.astro'
+---
+
+<section class="intro section">
+  <div class="container intro__inner">
+    <header class="intro__header">
+      <h2 class="text-heading-lg-wh caps">Din feriegård på landet</h2>
+      <p class="text-body">Mellem Frederiksund og Roskilde</p>
+    </header>
+
+    <div class="intro__cards">
+      <ImageCardWide
+        href="/ophold"
+        title="Ophold & tilbud"
+        image="/images/ophold-tilbud.jpg"
+        imageAlt="En person læser i en bog"
+      />
+      <ImageCardWide
+        href="/lejligheder"
+        title="Lejligheder"
+        image="/images/lejligheder.jpg"
+        imageAlt="Køkken og spisebord i en af lejlighederne"
+      />
+    </div>
+
+    <ShowMore href="#ophold" />
+  </div>
+</section>
+
+<style>
+  .intro__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .intro__header {
+    text-align: center;
+  }
+
+  .intro__cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 700px) {
+    .intro__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

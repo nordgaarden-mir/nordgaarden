@@ -1,0 +1,180 @@
+---
+// Foreslået aktivitetsplan: faner (chips) øverst, og for hver plan et
+// billede + en tidslinje. Bruges på opholdssiden og aktivitetssiden.
+//
+// Alle planer bliver lavet som HTML med det samme – de ekstra er bare
+// skjult med "hidden". Et lille script skifter, hvilken der vises.
+// Det er "tabs"-mønstret, og role/aria-attributterne gør, at skærmlæsere
+// forstår det som faner.
+import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
+import Chip from '@/components/J_Global/Komponenter/Knapper/Chip.astro'
+import Timeline from '@/components/J_Global/Komponenter/Lister/Timeline.astro'
+
+interface Plan {
+  name: string
+  image: string
+  imageAlt: string
+  items: { title: string; text: string }[]
+}
+
+interface Props {
+  title?: string
+  plans: Plan[]
+  showNote?: boolean
+}
+
+const { title = 'Foreslået aktivitetsplan', plans, showNote = true } = Astro.props
+
+// Unikke id'er, så fane og panel kan kobles sammen med aria-controls/-labelledby
+const id = `plan-${Math.random().toString(36).slice(2, 8)}`
+---
+
+<section class="plan section" id="aktivitetsplan" data-tabs>
+  <div class="container plan__inner">
+    <div class="plan__top">
+      <SectionTitle variant="heading" tone="red">{title}</SectionTitle>
+
+      {
+        plans.length > 1 && (
+          <div class="plan__tabs" role="tablist" aria-label="Vælg aktivitetsplan">
+            {plans.map((plan, index) => (
+              <Chip
+                variant="tab"
+                role="tab"
+                id={`${id}-tab-${index}`}
+                aria-controls={`${id}-panel-${index}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                tabindex={index === 0 ? 0 : -1}
+                data-tab
+              >
+                {plan.name}
+              </Chip>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      plans.map((plan, index) => (
+        <div
+          class="plan__panel"
+          role={plans.length > 1 ? 'tabpanel' : undefined}
+          id={`${id}-panel-${index}`}
+          aria-labelledby={plans.length > 1 ? `${id}-tab-${index}` : undefined}
+          hidden={index !== 0}
+          data-panel
+        >
+          <img class="plan__image" src={plan.image} alt={plan.imageAlt} loading="lazy" />
+          <Timeline items={plan.items} />
+        </div>
+      ))
+    }
+
+    {
+      showNote && (
+        <div class="plan__note">
+          <p class="text-body caps">Tilkøb aktivitetsplan når du booker</p>
+          <p class="text-body plan__note-red">OBS. Ophold kan sagtens bookes uden aktivitetsplan</p>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  // Kører for hver aktivitetsplan på siden
+  document.querySelectorAll('[data-tabs]').forEach((section) => {
+    const tabs = [...section.querySelectorAll<HTMLElement>('[data-tab]')]
+    const panels = [...section.querySelectorAll<HTMLElement>('[data-panel]')]
+
+    function select(index: number) {
+      tabs.forEach((tab, i) => {
+        const isActive = i === index
+        tab.setAttribute('aria-selected', String(isActive))
+        tab.tabIndex = isActive ? 0 : -1 // kun den aktive fane kan nås med Tab
+      })
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== index
+      })
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index))
+
+      // Piletasterne flytter mellem fanerne (standard for faner)
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+        const step = event.key === 'ArrowRight' ? 1 : -1
+        const next = (index + step + tabs.length) % tabs.length
+        select(next)
+        tabs[next].focus()
+      })
+    })
+  })
+</script>
+
+<style>
+  .plan {
+    background: var(--color-main-blue);
+    color: var(--color-main-brown);
+  }
+
+  .plan__inner {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .plan__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .plan__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .plan__panel {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  /* display: grid ovenfor ville ellers vinde over "hidden" */
+  .plan__panel[hidden] {
+    display: none;
+  }
+
+  .plan__image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--color-grey);
+  }
+
+  .plan__note {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .plan__note-red {
+    max-width: 24ch;
+    color: var(--color-contrast-red);
+  }
+
+  @media (max-width: 800px) {
+    .plan__panel {
+      grid-template-columns: 1fr;
+    }
+    .plan__image {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

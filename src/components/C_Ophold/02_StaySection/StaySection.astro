@@ -1,0 +1,92 @@
+---
+// Opholdets hovedsektion: titel + "Se et andet ophold", billeder og tekst.
+// StayDetail er en React-komponent, men her har den ingen client:-direktiv,
+// så den bliver bare lavet om til almindelig HTML (ingen JavaScript).
+import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
+import Chip from '@/components/J_Global/Komponenter/Knapper/Chip.astro'
+import ImageStack from '@/components/J_Global/Komponenter/Billeder/ImageStack.astro'
+import StayDetail from '@/components/J_Global/Komponenter/Kort/StayDetail.jsx'
+import ShowMore from '@/components/B_Forside/02_IntroSection/ShowMore.astro'
+
+interface Props {
+  stay: {
+    title: string
+    priceText: string
+    priceNote: string
+    page: {
+      quote: string
+      images: { back: { src: string; alt: string }; front: { src: string; alt: string } }
+      lead: string
+      body: string[]
+    }
+  }
+  otherStays: { id: string; title: string }[]
+}
+
+const { stay, otherStays } = Astro.props
+const { page } = stay
+---
+
+<section class="stay-page section">
+  <div class="container stay-page__inner">
+    <div class="stay-page__top">
+      <SectionTitle as="h2">{stay.title}</SectionTitle>
+
+      {
+        otherStays.length > 0 && (
+          <Chip variant="dropdown" label="Se et andet ophold">
+            <ul>
+              {otherStays.map((other) => (
+                <li>
+                  <a href={`/ophold/${other.id}`}>{other.title}</a>
+                </li>
+              ))}
+            </ul>
+          </Chip>
+        )
+      }
+    </div>
+
+    <div class="stay-page__grid">
+      <ImageStack back={page.images.back} front={page.images.front} quote={page.quote} />
+
+      <StayDetail
+        stay={{ ...stay, lead: page.lead, body: page.body, href: '/lejligheder' }}
+        showTitle={false}
+        linkLabel="Find lejlighed her"
+        linkSrText={`til ${stay.title.toLowerCase()}`}
+        tone="light"
+      />
+    </div>
+
+    <ShowMore href="#inkluderet" label="Se hvad der er inkluderet" />
+  </div>
+</section>
+
+<style>
+  .stay-page__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .stay-page__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .stay-page__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (max-width: 800px) {
+    .stay-page__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

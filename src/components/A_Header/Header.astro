@@ -1,0 +1,205 @@
+---
+// Header med logo og burgermenu.
+// Menuen er et <dialog>: browseren klarer selv Esc-tast, fokus og baggrund.
+import BackLink from '@/components/G_Koncept/01_PageHero/BackLink.astro'
+
+interface Props {
+  overlay?: boolean
+  // Med back: tilbage-link til venstre og logoet i midten (bookingsiderne)
+  back?: { href: string; label: string; eyebrow?: boolean }
+}
+
+const { overlay = false, back } = Astro.props
+
+const links = [
+  { href: '/', label: 'Forside' },
+  { href: '/ophold', label: 'Tema ophold' },
+  { href: '/lejligheder', label: 'Se alle lejligheder' },
+  { href: '/aktiviteter', label: 'Aktiviteter og events' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/om-nordgaarden', label: 'Om os' },
+  { href: '/booking', label: 'Book ophold' },
+]
+---
+
+<header class:list={['header', { 'header--overlay': overlay, 'header--back': back }]}>
+  {back && <BackLink {...back} />}
+  <a href="/" class="header__logo">Nordgården</a>
+
+  <button class="header__burger" type="button" data-menu-open>
+    <span class="visually-hidden">Åbn menu</span>
+    <span class="header__line"></span>
+    <span class="header__line"></span>
+    <span class="header__line"></span>
+  </button>
+</header>
+
+<dialog class="menu" data-menu aria-label="Hovedmenu">
+  <div class="menu__inner">
+    <div class="menu__top">
+      <p class="menu__lang">DA | DE | EN</p>
+      <button class="menu__close" type="button" data-menu-close>Luk ×</button>
+    </div>
+
+    <p class="menu__title">Ferie på landet</p>
+
+    <nav>
+      <ul class="menu__list">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <p class="menu__brand">Nordgården</p>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]')
+  const openButton = document.querySelector('[data-menu-open]')
+  const closeButton = document.querySelector('[data-menu-close]')
+
+  openButton?.addEventListener('click', () => menu?.showModal())
+  closeButton?.addEventListener('click', () => menu?.close())
+
+  // Klik på den mørke baggrund uden for panelet lukker menuen
+  menu?.addEventListener('click', (event) => {
+    if (event.target === menu) menu.close()
+  })
+</script>
+
+<style>
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem var(--gutter);
+  }
+
+  /* Ligger ovenpå hero-billedet i stedet for over det */
+  .header--overlay {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 10;
+  }
+
+  /* Tre kolonner: tilbage-link | logo i midten | burger */
+  .header--back {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .header--back .header__burger {
+    justify-self: end;
+  }
+
+  .header__logo {
+    font-family: var(--font-heebo);
+    font-weight: 300;
+    font-size: 15px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .header__burger {
+    display: grid;
+    gap: 7px;
+    padding: 0.5rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .header__line {
+    display: block;
+    width: 34px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  /* ---------- Menu ---------- */
+  .menu {
+    width: min(100%, 730px);
+    height: 100%;
+    /* Browseren giver <dialog> en max-bredde/-højde med luft omkring –
+       den fjerner vi, så panelet kan gå helt ud til kanten på mobil */
+    max-width: 100%;
+    max-height: none;
+    margin: 0 0 0 auto; /* lægger panelet i højre side */
+    padding: 0;
+    border: 0;
+    background: var(--color-main-sand);
+    color: var(--color-main-brown);
+  }
+
+  .menu::backdrop {
+    background: rgb(48 36 36 / 0.55);
+  }
+
+  .menu__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 3rem clamp(1.5rem, 6vw, 6rem);
+  }
+
+  .menu__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu__lang {
+    font-size: 20px;
+  }
+
+  .menu__close {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    color: var(--color-contrast-red);
+  }
+
+  .menu__title {
+    margin-block: 0.5rem 3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(48px, 7vw, 72px);
+    line-height: 1;
+    color: var(--color-contrast-red);
+  }
+
+  .menu__list {
+    display: grid;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-heebo);
+    font-weight: 300;
+    font-size: 21px;
+  }
+
+  .menu__list a {
+    text-decoration: none;
+  }
+
+  .menu__list a:hover {
+    text-decoration: underline;
+  }
+
+  .menu__brand {
+    margin-top: auto; /* skubber logoet helt ned i bunden */
+    padding-top: 3rem;
+    font-family: var(--font-serif);
+    font-size: 30px;
+    color: var(--color-contrast-red);
+  }
+</style>

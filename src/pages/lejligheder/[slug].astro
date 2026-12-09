@@ -1,0 +1,50 @@
+---
+// Én skabelon → én side pr. lejlighed (/lejligheder/holoftet-syd-vest …)
+import Layout from '@/layouts/Layout.astro'
+import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
+import ImageGallery from '@/components/E_Lejlighed/02_ImageGallery/ImageGallery.jsx'
+import StatsSection from '@/components/J_Global/Sektioner/StatsSection.astro'
+import IncludedSection from '@/components/E_Lejlighed/04_IncludedSection/IncludedSection.astro'
+import HostSection from '@/components/J_Global/Sektioner/HostSection.astro'
+import { apartments, themeIncluded, addons } from '@/data/lejligheder.js'
+
+export function getStaticPaths() {
+  return apartments.map((apartment) => ({
+    params: { slug: apartment.slug },
+    props: { apartment },
+  }))
+}
+
+const { apartment } = Astro.props
+
+// Tallene under galleriet. Sovesofa vises kun, hvis der er en.
+const stats = [
+  { value: String(apartment.capacity), label: 'Maks gæster' },
+  { value: String(apartment.rooms), label: apartment.rooms === 1 ? 'Værelse' : 'Værelser' },
+  { value: String(apartment.bathrooms), label: apartment.bathrooms === 1 ? 'Badeværelse' : 'Badeværelser' },
+  { value: String(apartment.beds), label: apartment.beds === 1 ? 'Seng' : 'Senge' },
+  ...(apartment.sofaBeds > 0
+    ? [{ value: String(apartment.sofaBeds), label: apartment.sofaBeds === 1 ? 'Sovesofa' : 'Sovesofaer' }]
+    : []),
+]
+---
+
+<Layout title={`${apartment.title} – Nordgården`}>
+  <PageHero title={apartment.title} text={apartment.description} />
+
+  <div class="container">
+    <!-- client:load: galleriet er øverst på siden og skal virke med det samme -->
+    <ImageGallery client:load images={apartment.images} title={apartment.title} />
+  </div>
+
+  <StatsSection stats={stats} divider={false} />
+
+  <IncludedSection
+    apartmentTitle={apartment.title}
+    features={apartment.features}
+    themeIncluded={themeIncluded}
+    addons={addons}
+  />
+
+  <HostSection variant="dark" />
+</Layout>

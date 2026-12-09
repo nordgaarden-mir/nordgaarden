@@ -1,0 +1,120 @@
+.sidebar {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--color-booking);
+  color: var(--color-main-sand);
+}
+
+/* Samme højde som kalenderen, så siden ikke hopper, når den dukker op */
+.sidebar__calendar-placeholder {
+  aspect-ratio: 7 / 7.6;
+}
+
+.sidebar__season {
+  font-size: 15px;
+  font-style: italic;
+}
+
+.sidebar__choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 20px;
+}
+
+.sidebar__guests {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sidebar__guests button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sidebar__guests button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.sidebar__summary {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: clamp(1rem, 6vw, 5rem); /* luft som i designet */
+  padding-inline: clamp(0rem, 3vw, 2rem);
+}
+
+.sidebar__lines {
+  width: 100%;
+  border-collapse: collapse;
+  border-bottom: 1px solid currentColor;
+  font-size: 16px;
+}
+
+.sidebar__lines td {
+  padding-block: 0.4rem;
+}
+
+.sidebar__lines td:first-child {
+  width: 3ch;
+}
+
+.sidebar__price {
+  font-family: var(--font-serif);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sidebar__total {
+  font-size: 18px;
+  text-align: right;
+}
+
+.sidebar__total span {
+  margin-left: 0.5rem;
+}
+
+.sidebar__actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar__continue {
+  min-width: min(100%, 15rem);
+  padding: 0.6rem 2.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  font-size: clamp(22px, 2.2vw, 30px);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sidebar__continue:hover {
+  background: rgb(227 220 205 / 0.12);
+}
+
+.sidebar__continue:focus-visible,
+.sidebar__guests button:focus-visible,
+.sidebar .cal__nav:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sidebar__hint {
+  min-height: 1.4em; /* holder pladsen, så knappen ikke hopper */
+  font-size: 15px;
+  text-align: center;
+}

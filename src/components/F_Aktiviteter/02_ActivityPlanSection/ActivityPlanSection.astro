@@ -1,0 +1,248 @@
+---
+// Aktivitetsplan med ugevælger: "‹ Uge 47 ›" + tidslinje + billeder.
+//
+// Alle uger bliver lavet som HTML med det samme – de andre er bare skjult
+// med "hidden". Scriptet nederst skifter, hvilken uge der vises (samme idé
+// som fanerne i J_Global/Sektioner/ActivityPlanSection).
+//
+// Siden bygges på forhånd, men "i dag" ændrer sig jo hver dag. Derfor er det
+// scriptet i browseren, der regner ud, hvilke uger der er afholdt, og hvilken
+// uge man skal starte på (den nuværende eller den næste planlagte).
+import WeekPicker from './WeekPicker.astro'
+import Timeline from '@/components/J_Global/Komponenter/Lister/Timeline.astro'
+import ImageStack from '@/components/J_Global/Komponenter/Billeder/ImageStack.astro'
+
+interface Week {
+  year: number
+  week: number
+  items: { title: string; text: string; note?: string }[]
+  back: { src: string; alt: string }
+  front: { src: string; alt: string }
+}
+
+interface Props {
+  weeks: Week[]
+  galleryId?: string // id på galleriet, som "afholdt"-teksten linker til
+}
+
+const { weeks, galleryId = 'tidligere-aktiviteter' } = Astro.props
+
+const DAY = 24 * 60 * 60 * 1000
+const MONTHS = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']
+
+// Mandagen i en ISO-uge. 4. januar ligger altid i uge 1, så vi finder
+// mandagen i den uge og lægger (uge - 1) * 7 dage til.
+function weekStart(year: number, week: number) {
+  const jan4 = new Date(Date.UTC(year, 0, 4))
+  const daysSinceMonday = (jan4.getUTCDay() + 6) % 7
+  return new Date(jan4.getTime() - daysSinceMonday * DAY + (week - 1) * 7 * DAY)
+}
+
+const toISODate = (date: Date) => date.toISOString().slice(0, 10) // "2026-11-16"
+
+// "20.–22. november 2026" eller "27. november – 1. december 2026"
+function weekendLabel(monday: Date) {
+  const friday = new Date(monday.getTime() + 4 * DAY)
+  const sunday = new Date(monday.getTime() + 6 * DAY)
+  const end = `${sunday.getUTCDate()}. ${MONTHS[sunday.getUTCMonth()]} ${sunday.getUTCFullYear()}`
+  return friday.getUTCMonth() === sunday.getUTCMonth()
+    ? `${friday.getUTCDate()}.–${end}`
+    : `${friday.getUTCDate()}. ${MONTHS[friday.getUTCMonth()]} – ${end}`
+}
+
+const plan = weeks.map((week) => {
+  const monday = weekStart(week.year, week.week)
+  return {
+    ...week,
+    start: toISODate(monday),
+    end: toISODate(new Date(monday.getTime() + 7 * DAY)), // mandagen efter
+    label: weekendLabel(monday),
+  }
+})
+
+// Start-uge, hvis JavaScript ikke kører: den første uge, der ikke er slut endnu
+const today = toISODate(new Date())
+const firstUpcoming = plan.findIndex((week) => week.end > today)
+const initial = firstUpcoming === -1 ? plan.length - 1 : firstUpcoming
+const initialIsPast = firstUpcoming === -1
+---
+
+<section class="activity section" data-week-plan>
+  <div class="container activity__inner">
+    <div class="activity__picker">
+      <WeekPicker week={plan[initial].week} />
+    </div>
+
+    {
+      plan.map((week, index) => (
+        <div
+          class="activity__week"
+          hidden={index !== initial}
+          data-week-panel
+          data-week={week.week}
+          data-start={week.start}
+          data-end={week.end}
+        >
+          <div class="activity__timeline">
+            <p class="activity__meta text-body-sm caps">
+              {week.label}
+              <span data-week-status />
+            </p>
+            <Timeline tone="light" items={week.items} />
+          </div>
+
+          <div class="activity__images">
+            <ImageStack back={week.back} front={week.front} />
+          </div>
+        </div>
+      ))
+    }
+
+    <div class="activity__note">
+      <p class="text-heading-sm caps" data-note="upcoming" hidden={initialIsPast}>
+        Tilkøb / tilmeld aktiviteter når du <a href="/booking">booker</a>
+      </p>
+      <p class="text-heading-sm caps" data-note="past" hidden={!initialIsPast}>
+        Ugen er afholdt – se <a href={`#${galleryId}`}>billeder fra tidligere aktiviteter</a>
+      </p>
+    </div>
+
+    <!-- Læses op af skærmlæsere, når man skifter uge -->
+    <p class="visually-hidden" aria-live="polite" data-week-live></p>
+  </div>
+</section>
+
+<script>
+  const STATUS_TEXT = { past: 'Afholdt', current: 'Denne uge', upcoming: 'Kommende' }
+
+  document.querySelectorAll<HTMLElement>('[data-week-plan]').forEach((section) => {
+    const panels = [...section.querySelectorAll<HTMLElement>('[data-week-panel]')]
+    const prev = section.querySelector<HTMLElement>('[data-week-prev]')!
+    const next = section.querySelector<HTMLElement>('[data-week-next]')!
+    const number = section.querySelector<HTMLElement>('[data-week-number]')!
+    const live = section.querySelector<HTMLElement>('[data-week-live]')!
+    const upcomingNote = section.querySelector<HTMLElement>('[data-note="upcoming"]')!
+    const pastNote = section.querySelector<HTMLElement>('[data-note="past"]')!
+
+    // Find status for hver uge ud fra dags dato i browseren.
+    // "T00:00" gør, at datoen læses som lokal midnat (dansk tid).
+    const now = new Date()
+    const statuses = panels.map((panel) => {
+      const start = new Date(`${panel.dataset.start}T00:00`)
+      const end = new Date(`${panel.dataset.end}T00:00`)
+      if (now >= end) return 'past'
+      if (now >= start) return 'current'
+      return 'upcoming'
+    })
+
+    // Skriv "· Afholdt" / "· Kommende" ud for datoen i hver uge
+    panels.forEach((panel, i) => {
+      const label = panel.querySelector<HTMLElement>('[data-week-status]')!
+      label.textContent = ` · ${STATUS_TEXT[statuses[i]]}`
+    })
+
+    let activeIndex = 0
+
+    function show(index: number, announce = true) {
+      activeIndex = index
+      panels.forEach((panel, i) => (panel.hidden = i !== index))
+      number.textContent = panels[index].dataset.week!
+
+      // Ingen "forrige" på første uge og ingen "næste" på sidste
+      prev.setAttribute('aria-disabled', String(index === 0))
+      next.setAttribute('aria-disabled', String(index === panels.length - 1))
+
+      const isPast = statuses[index] === 'past'
+      upcomingNote.hidden = isPast
+      pastNote.hidden = !isPast
+
+      if (announce) {
+        live.textContent = `Uge ${panels[index].dataset.week}, ${STATUS_TEXT[statuses[index]].toLowerCase()}`
+      }
+    }
+
+    function step(direction: number) {
+      const index = activeIndex + direction
+      if (index >= 0 && index < panels.length) show(index)
+    }
+
+    prev.addEventListener('click', () => step(-1))
+    next.addEventListener('click', () => step(1))
+
+    // Start på den nuværende uge – eller den næste planlagte.
+    // Er alle uger afholdt, vises den sidste.
+    const firstNotPast = statuses.findIndex((status) => status !== 'past')
+    show(firstNotPast === -1 ? panels.length - 1 : firstNotPast, false)
+  })
+</script>
+
+<style>
+  .activity__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'timeline picker'
+      'timeline images'
+      'note images';
+    gap: 2rem clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .activity__picker {
+    grid-area: picker;
+  }
+
+  /* display: contents: ugens to dele (tidslinje + billeder) opfører sig, som
+     om de lå direkte i gitteret ovenfor – så kan de placeres hver for sig */
+  .activity__week:not([hidden]) {
+    display: contents;
+  }
+
+  .activity__timeline {
+    grid-area: timeline;
+    display: grid;
+    gap: 1.5rem;
+    padding-top: clamp(2rem, 8vw, 6rem); /* starter ud for "Uge", som i designet */
+  }
+
+  .activity__meta {
+    color: var(--color-main-green);
+  }
+
+  .activity__images {
+    grid-area: images;
+  }
+
+  .activity__note {
+    grid-area: note;
+    align-self: end;
+    color: var(--color-main-green);
+  }
+
+  .activity__note a {
+    text-underline-offset: 0.2em;
+  }
+
+  .activity__note a:hover {
+    color: var(--color-main-sand);
+  }
+
+  @media (max-width: 800px) {
+    .activity__inner {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'picker'
+        'timeline'
+        'images'
+        'note';
+    }
+
+    .activity__picker :global(.week-picker) {
+      justify-content: center;
+    }
+
+    .activity__timeline {
+      padding-top: 0;
+    }
+  }
+</style>

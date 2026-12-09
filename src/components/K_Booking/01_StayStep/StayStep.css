@@ -1,0 +1,80 @@
+/* ---------- Ét ophold ---------- */
+.stay-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-areas:
+    'number number'
+    'image body';
+  gap: 0.25rem 1rem;
+}
+
+.stay-option__number {
+  grid-area: number;
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1;
+}
+
+.stay-option__image {
+  grid-area: image;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--color-grey);
+}
+
+.stay-option__body {
+  grid-area: body;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  font-size: 15px;
+}
+
+.stay-option__title,
+.stay-option__label {
+  font-family: var(--font-raleway);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--color-contrast-red);
+}
+
+.stay-option__label {
+  margin-top: 0.5rem;
+}
+
+.stay-option__included {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.stay-option__price {
+  margin-top: 0.25rem;
+}
+
+.stay-option__note {
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Valgt ophold: rød ramme */
+.stay-option--selected {
+  outline: 2px solid var(--color-contrast-red);
+  outline-offset: 0.75rem;
+}
+
+
+@media (max-width: 560px) {
+  .stay-option {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'number'
+      'image'
+      'body';
+  }
+
+  .stay-option__image {
+    aspect-ratio: 4 / 3;
+  }
+}

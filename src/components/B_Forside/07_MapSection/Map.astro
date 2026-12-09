@@ -1,0 +1,25 @@
+---
+// Google Maps-kort via iframe (kræver ingen API-nøgle)
+interface Props {
+  address: string
+}
+
+const { address } = Astro.props
+const src = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=11&output=embed`
+---
+
+<iframe
+  class="map"
+  src={src}
+  title={`Kort over ${address}`}
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+<style>
+  .map {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+  }
+</style>

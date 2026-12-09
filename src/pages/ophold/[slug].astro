@@ -1,0 +1,96 @@
+---
+// Én skabelon → én side pr. ophold med "page" i src/data/ophold.js
+// (/ophold/venneophold, /ophold/bondegaardsferie …)
+import Layout from '@/layouts/Layout.astro'
+import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
+import StaySection from '@/components/C_Ophold/02_StaySection/StaySection.astro'
+import SplitSection from '@/components/J_Global/Sektioner/SplitSection.astro'
+import ActivityPlanSection from '@/components/J_Global/Sektioner/ActivityPlanSection.astro'
+import WavyBox from '@/components/J_Global/Komponenter/Bokse/WavyBox.astro'
+import Icon from '@/components/J_Global/Komponenter/Ikoner/Icon.astro'
+import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+import ImageGallery from '@/components/J_Global/Komponenter/Billeder/ImageGallery.astro'
+import { stayPages } from '@/data/ophold.js'
+
+// Astro bygger siderne på forhånd, så den skal vide hvilke slugs der findes.
+// "props" sendes med til siden, så vi ikke skal finde opholdet igen.
+export function getStaticPaths() {
+  return stayPages.map((stay) => ({
+    params: { slug: stay.id },
+    props: { stay },
+  }))
+}
+
+const { stay } = Astro.props
+const page = stay.page
+const otherStays = stayPages.filter((other) => other.id !== stay.id)
+---
+
+<Layout title={`${stay.title} – Nordgården`} headerOverlay>
+  <PageHero
+    title="Vælg det rette ophold"
+    text="Vælg imellem flere af vores opholdstilbud, for at skræddersy den perfekte weekend til dine behov."
+    image="/images/ophold-hero.jpg"
+    imageAlt="Sti langs fjorden med træer"
+    link={{ href: '/booking', label: 'Book ophold' }}
+  />
+
+  <StaySection stay={stay} otherStays={otherStays} />
+
+  <!-- Inkluderet i et ophold -->
+  <section class="included" id="inkluderet">
+    <div class="container">
+      <WavyBox tone="sky">
+        <SectionTitle variant="display-sm">Inkluderet i et ophold</SectionTitle>
+        <ul class="included__list">
+          {
+            stay.included.map((item) => (
+              <li class="included__item">
+                <Icon name={item.icon as any} size={32} />
+                <span class="text-body">{item.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </WavyBox>
+    </div>
+  </section>
+
+  <SplitSection image={page.booking.image} imageAlt={page.booking.imageAlt} decor>
+    <SectionTitle variant="heading">{page.booking.title}</SectionTitle>
+    <p class="text-lead">{page.booking.lead}</p>
+    {page.booking.body.map((paragraph) => <p class="text-body">{paragraph}</p>)}
+    <TextLink href="/booking">Book ophold</TextLink>
+  </SplitSection>
+
+  <ActivityPlanSection plans={page.plans} />
+
+  <section class="section">
+    <div class="container">
+      <ImageGallery images={page.gallery} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .included__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem 2rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .included__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .included__item svg {
+    flex-shrink: 0;
+    color: var(--color-contrast-blue);
+  }
+</style>

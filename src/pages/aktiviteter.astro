@@ -1,0 +1,68 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
+import ActivityPlanSection from '@/components/F_Aktiviteter/02_ActivityPlanSection/ActivityPlanSection.astro'
+import GallerySection from '@/components/F_Aktiviteter/03_GallerySection/GallerySection.astro'
+import WavyBox from '@/components/J_Global/Komponenter/Bokse/WavyBox.astro'
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+import { weeks, collageImages } from '@/data/aktiviteter.js'
+import { socials } from '@/data/kontakt.js'
+---
+
+<Layout title="Aktiviteter – Nordgården" headerOverlay>
+  <PageHero
+    title="Aktiviteter på Nordgården"
+    text="Se her hvilke aktiviteter der er planlagt på Nordgården, og hvilke der kræver tilmelding eller køb."
+    image="/images/aktiviteter-hero.jpg"
+    imageAlt="To islandske heste spiser hø"
+  />
+
+  <ActivityPlanSection weeks={weeks} />
+
+  <GallerySection images={collageImages} />
+
+  <!-- Følg os -->
+  <section class="section follow">
+    <div class="container">
+      <WavyBox tone="sage">
+        <div class="follow__content">
+          <h2 class="text-display-sm">Følg os på Instagram og Facebook</h2>
+          <p class="text-body-sm">Følg med i hvad der sker på gården og min hverdag som bondekone</p>
+          <ul class="follow__links">
+            {
+              socials.map((social) => (
+                <li>
+                  <TextLink href={social.href} color="dark">{social.label}</TextLink>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </WavyBox>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .follow {
+    padding-top: 0;
+  }
+
+  .follow__content {
+    display: grid;
+    gap: 1rem;
+    max-width: 40ch;
+    min-height: 14rem; /* boksen er høj i designet */
+    align-content: start;
+    padding: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .follow__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

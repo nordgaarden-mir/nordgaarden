@@ -1,0 +1,95 @@
+---
+// Toppen af alle bookingsider: "Book dit ophold", undertekst og de 4 trin.
+// step: hvilket trin man er på (1–4). Tidligere trin er links, så man kan gå
+// tilbage. Senere trin er bare tekst – dem skal man nå ved at trykke "Fortsæt".
+interface Props {
+  step: 1 | 2 | 3 | 4
+  text?: string
+}
+
+const { step, text = 'Vælg en ankomstdato og antal nætter i kalenderen' } = Astro.props
+
+const steps = [
+  { label: 'Ophold', href: '/booking' },
+  { label: 'Lejlighed', href: '/booking/lejlighed' },
+  { label: 'Tilkøb', href: '/booking/tilkob' },
+  { label: 'Bekræftelse', href: '/booking/bekraeftelse' },
+]
+---
+
+<div class="booking-intro">
+  <h1 class="text-display caps booking-intro__title">Book dit ophold</h1>
+  <p class="text-body-sm">{text}</p>
+
+  <nav aria-label="Trin i bookingen">
+    <ol class="booking-intro__steps">
+      {
+        steps.map((s, index) => {
+          const number = index + 1
+          const label = `${number}. ${s.label}`
+          if (number === step) return <li><span aria-current="step" class="booking-intro__current">{label}</span></li>
+          if (number < step) return <li><a href={s.href}>{label}</a></li>
+          return <li class="booking-intro__later">{label}</li>
+        })
+      }
+    </ol>
+  </nav>
+</div>
+
+<style>
+  .booking-intro {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    text-align: center;
+    padding-bottom: 1.5rem;
+  }
+
+  .booking-intro__title {
+    line-height: 1;
+  }
+
+  .booking-intro nav {
+    justify-self: stretch;
+    margin-top: 1.5rem;
+  }
+
+  .booking-intro__steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-heebo);
+    font-weight: 300;
+    font-size: 18px;
+    text-align: left;
+  }
+
+  .booking-intro__current {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .booking-intro__steps a {
+    text-decoration: none;
+    opacity: 0.75;
+  }
+
+  .booking-intro__steps a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .booking-intro__later {
+    opacity: 0.6;
+  }
+
+  @media (max-width: 600px) {
+    .booking-intro__steps {
+      grid-template-columns: repeat(2, 1fr);
+      font-size: 15px;
+    }
+  }
+</style>

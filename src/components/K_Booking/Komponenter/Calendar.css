@@ -1,0 +1,142 @@
+.cal {
+  display: grid;
+  gap: 1rem;
+}
+
+.cal__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cal__month {
+  font-family: var(--font-raleway);
+  font-weight: 400;
+  font-size: 22px;
+}
+
+.cal__nav {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cal__nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* gap + baggrund = tynde mørke streger mellem felterne */
+.cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: rgb(0 0 0 / 0.35);
+  border: 1px solid rgb(0 0 0 / 0.35);
+}
+
+.cal__weekday {
+  padding-block: 0.4rem;
+  background: var(--color-booking);
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.cal__day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: var(--color-grey);
+  color: var(--color-main-sand);
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.4vw, 30px);
+}
+
+.cal__day:focus-visible {
+  outline: 2px solid var(--color-main-sand);
+  outline-offset: -4px;
+}
+
+.cal__day:disabled {
+  cursor: default;
+}
+
+.cal__day--free {
+  cursor: pointer;
+}
+.cal__day--free:hover {
+  background: color-mix(in srgb, var(--color-main-green) 60%, var(--color-grey));
+}
+
+.cal__day--selected {
+  background: var(--color-main-green);
+  color: var(--color-main-brown);
+}
+
+.cal__day--booked {
+  background: var(--color-contrast-red);
+  text-decoration: line-through;
+}
+
+.cal__day--special {
+  background: var(--color-contrast-green);
+  cursor: pointer;
+}
+
+/* Overståede dage og dage, der ikke passer til opholdet: overstreget */
+.cal__day--past,
+.cal__day--closed {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  color: rgb(227 220 205 / 0.55);
+}
+
+.cal__day--past {
+  background: color-mix(in srgb, var(--color-grey) 40%, var(--color-booking));
+}
+
+.cal__day--outside {
+  background: var(--color-booking);
+  color: rgb(227 220 205 / 0.2);
+}
+
+.cal__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.cal__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cal__legend-item::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+}
+
+.cal__legend-item--free::before {
+  background: var(--color-grey);
+}
+.cal__legend-item--booked::before {
+  background: var(--color-contrast-red);
+}
+.cal__legend-item--special::before {
+  background: var(--color-contrast-green);
+  outline: 1px solid rgb(227 220 205 / 0.4);
+}

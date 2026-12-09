@@ -1,0 +1,86 @@
+---
+// Skriv med bondekonen – bruges på flere sider.
+// variant="green": grøn baggrund, rød overskrift (forsiden)
+// variant="dark":  brun baggrund, grøn overskrift og pille-knap (FAQ, lejligheder)
+import HostImage from '@/components/J_Global/Komponenter/Billeder/HostImage.astro'
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+import Button from '@/components/J_Global/Komponenter/Knapper/Button.astro'
+import { contact } from '@/data/kontakt.js'
+
+interface Props {
+  variant?: 'green' | 'dark'
+}
+
+const { variant = 'green' } = Astro.props
+---
+
+<section class:list={['host section', `host--${variant}`]}>
+  <div class="container host__inner">
+    <div class="host__text">
+      <h2 class="text-display host__title">Skriv med bondekonen</h2>
+
+      <div class="host__body">
+        <p class="text-lead">Har du spørgsmål eller en forespørgsel angående dit ophold?</p>
+        <p class="text-body">
+          Kontakt bondekonen Sarah, og vær i direkte kommunikation med ejerne selv.
+        </p>
+      </div>
+
+      <p class="text-body">
+        Nordgården går højt op i værtskab og tilgængelighed, og er altid klar til at
+        hjælpe dig til en tryg booking og et perfekt ophold.
+      </p>
+
+      {
+        variant === 'green' ? (
+          <TextLink href={`mailto:${contact.email}`} color="red">
+            Send email
+          </TextLink>
+        ) : (
+          <Button href={`mailto:${contact.email}`} variant="outline">
+            Send email
+          </Button>
+        )
+      }
+    </div>
+
+    <HostImage src="/images/bondekonen.jpg" alt="Bondekonen Sarah smiler mellem buskene" />
+  </div>
+</section>
+
+<style>
+  .host--green {
+    background: var(--color-main-green);
+    color: var(--color-main-brown);
+  }
+  .host--green .host__title {
+    color: var(--color-contrast-red);
+  }
+
+  .host--dark .host__title {
+    color: var(--color-main-green);
+  }
+
+  .host__inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .host__text {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .host__title {
+    line-height: 1;
+  }
+
+  @media (max-width: 800px) {
+    .host__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+/* Én lejlighed: titel over det hele, bredt billede til venstre, tekst til højre */
+.apartment-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-areas:
+    'title title'
+    'image body';
+  gap: 0.5rem 1rem;
+}
+
+.apartment-option__title {
+  grid-area: title;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-raleway);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--color-contrast-red);
+}
+
+.apartment-option__number {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--color-main-brown);
+}
+
+.apartment-option__image {
+  grid-area: image;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  background: var(--color-grey);
+}
+
+.apartment-option__body {
+  grid-area: body;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  font-size: 15px;
+}
+
+.apartment-option__label {
+  font-family: var(--font-raleway);
+  font-size: 22px;
+  color: var(--color-contrast-red);
+}
+
+.apartment-option__facts {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.apartment-option__link {
+  justify-self: start;
+  margin-top: 0.5rem;
+  font-size: 14px;
+  text-underline-offset: 0.2em;
+}
+
+.apartment-option--selected {
+  outline: 2px solid var(--color-contrast-red);
+  outline-offset: 0.75rem;
+}
+
+.apartment-option--unavailable .apartment-option__image {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.apartment-option__problem {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--color-contrast-red);
+}
+
+@media (max-width: 560px) {
+  .apartment-option {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'title'
+      'image'
+      'body';
+  }
+}
