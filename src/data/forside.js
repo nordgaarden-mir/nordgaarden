@@ -2,9 +2,7 @@
 // Ved at holde teksterne her (og ikke inde i HTML'en) kan komponenterne bare
 // .map() over listerne. Senere kan de samme lister komme fra Supabase.
 
-export const contact = {
-  email: 'sarah@feriepålandet.dk',
-}
+// Kontaktoplysninger ligger i src/data/kontakt.js
 
 // Sektion 03 – Skræddersyet ophold: opholdene ligger i src/data/ophold.js
 

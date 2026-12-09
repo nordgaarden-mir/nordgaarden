@@ -9,9 +9,11 @@ interface Props {
   headerOverlay?: boolean
   // Tilbage-link i headeren (bookingsiderne): { href: '/', label: 'Til forsiden' }
   back?: { href: string; label: string; eyebrow?: boolean }
+  // Footerens farve: "green" (standard) eller "dark" (booking og om os)
+  footerTone?: 'green' | 'dark'
 }
 
-const { title = 'Nordgården', headerOverlay = false, back } = Astro.props
+const { title = 'Nordgården', headerOverlay = false, back, footerTone = 'green' } = Astro.props
 ---
 
 <!doctype html>
@@ -26,6 +28,6 @@ const { title = 'Nordgården', headerOverlay = false, back } = Astro.props
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer tone={footerTone} />
   </body>
 </html>

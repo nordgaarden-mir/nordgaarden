@@ -11,7 +11,7 @@ import { activityWeeks } from '@/data/aktiviteter.js'
 const apartmentInfo = apartments.map(({ slug, title, capacity }) => ({ slug, title, capacity }))
 ---
 
-<Layout title="Tilkøb – Book dit ophold – Nordgården" back={{ href: '/booking/lejlighed', label: 'Forrige trin' }}>
+<Layout title="Tilkøb – Book dit ophold – Nordgården" back={{ href: '/booking/lejlighed', label: 'Forrige trin' }} footerTone="dark">
   <div class="container booking">
     <BookingIntro step={3} />
 

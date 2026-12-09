@@ -156,11 +156,6 @@ export const collageImages = [
   image('collage-8', 'Fyrfadslys og kopper på et bord ved aftenhygge'),
 ]
 
-// TODO: Rigtige links til Nordgårdens profiler
-export const socials = [
-  { label: 'Instagram', href: 'https://www.instagram.com/' },
-  { label: 'Facebook', href: 'https://www.facebook.com/' },
-]
 
 // Aktiviteter med en pris kan tilkøbes i bookingen – én liste pr. uge
 export const activityWeeks = weeks.map((week) => ({
