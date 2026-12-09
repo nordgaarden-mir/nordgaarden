@@ -8,7 +8,7 @@ interface Props {
   // true = headeren ligger gennemsigtig ovenpå et hero-billede
   headerOverlay?: boolean
   // Tilbage-link i headeren (bookingsiderne): { href: '/', label: 'Til forsiden' }
-  back?: { href: string; label: string }
+  back?: { href: string; label: string; eyebrow?: boolean }
 }
 
 const { title = 'Nordgården', headerOverlay = false, back } = Astro.props

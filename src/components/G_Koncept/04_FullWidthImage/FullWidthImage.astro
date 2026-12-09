@@ -1,0 +1,29 @@
+---
+// Billede i fuld bredde, fra kant til kant.
+interface Props {
+  src: string
+  alt: string
+  ratio?: string // fx "2 / 1"
+}
+
+const { src, alt, ratio = '2 / 1' } = Astro.props
+---
+
+<figure class="full-image" style={`--full-ratio: ${ratio}`}>
+  <img src={src} alt={alt} loading="lazy" />
+</figure>
+
+<style>
+  .full-image img {
+    width: 100%;
+    aspect-ratio: var(--full-ratio);
+    object-fit: cover;
+    background: var(--color-grey);
+  }
+
+  @media (max-width: 800px) {
+    .full-image img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

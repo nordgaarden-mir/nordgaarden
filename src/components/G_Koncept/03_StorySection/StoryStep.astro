@@ -1,0 +1,59 @@
+---
+// Ét kapitel i tidslinjen: stort tal med en streg hen mod næste kapitel,
+// overskrift og tekst. Det sidste kapitel har ingen streg.
+interface Props {
+  number: number
+  title: string
+  body: string[]
+  last?: boolean
+}
+
+const { number, title, body, last = false } = Astro.props
+---
+
+<li class="story-step">
+  <p class:list={['story-step__number', { 'story-step__number--last': last }]} aria-hidden="true">
+    <span class="text-number-xl">{String(number).padStart(2, '0')}</span>
+  </p>
+  <h3 class="text-heading-lg story-step__title">{title}</h3>
+  {body.map((paragraph) => <p class="text-body story-step__text">{paragraph}</p>)}
+</li>
+
+<style>
+  .story-step {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    scroll-snap-align: start;
+  }
+
+  /* Tallet + stregen: stregen er ::after og fylder resten af bredden */
+  .story-step__number {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-contrast-red);
+  }
+
+  .story-step__number::after {
+    content: '';
+    flex: 1;
+    /* rækker ind i mellemrummet til næste kapitel, så stregen er sammenhængende */
+    margin-right: calc(-1 * var(--story-gap));
+    border-top: 1px solid currentColor;
+  }
+
+  .story-step__number--last::after {
+    display: none;
+  }
+
+  .story-step__title {
+    padding-left: 0.5rem;
+    color: var(--color-contrast-red);
+  }
+
+  .story-step__text {
+    max-width: 46ch;
+    padding-left: 0.5rem;
+  }
+</style>

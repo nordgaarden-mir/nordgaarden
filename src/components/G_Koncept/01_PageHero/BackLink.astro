@@ -1,0 +1,42 @@
+---
+// "← Tilbage"-link øverst til venstre i headeren.
+// Bruges af Header, når en side giver Layout et "back"-link
+// (bookingsiderne og om os-siden).
+// eyebrow: versaler med luft mellem bogstaverne (om os-siden)
+interface Props {
+  href: string
+  label: string
+  eyebrow?: boolean
+}
+
+const { href, label, eyebrow = false } = Astro.props
+---
+
+<a href={href} class:list={['back-link', { 'back-link--eyebrow': eyebrow }]}>
+  <span aria-hidden="true">←</span>
+  {label}
+</a>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-self: start;
+    font-family: var(--font-heebo);
+    font-weight: 300;
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .back-link--eyebrow {
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+</style>
