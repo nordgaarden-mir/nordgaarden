@@ -1,0 +1,86 @@
+---
+// Toppen af FAQ-siden: "FAQ"-blokken + en pille pr. emne.
+// Pillerne er links til emnerne længere nede (#booking-og-ophold …), så de
+// virker uden JavaScript. Scriptet gør bare den pille rød, hvis emne man
+// er kommet til ("scroll-spy").
+import FaqHeroBlock from './FaqHeroBlock.astro'
+import '@/components/J_Global/Komponenter/Knapper/Chip.css'
+
+interface Props {
+  categories: { id: string; title: string }[]
+}
+
+const { categories } = Astro.props
+---
+
+<section class="faq-hero">
+  <div class="container faq-hero__inner">
+    <FaqHeroBlock />
+
+    <nav aria-label="Emner">
+      <ul class="faq-hero__chips">
+        {
+          categories.map((category, index) => (
+            <li>
+              <a
+                href={`#${category.id}`}
+                class="chip chip--filter"
+                aria-current={index === 0 ? 'true' : undefined}
+                data-faq-link
+              >
+                {category.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-faq-link]')]
+  const sections = links
+    .map((link) => document.querySelector<HTMLElement>(link.hash))
+    .filter((section): section is HTMLElement => section !== null)
+
+  function setActive(id: string) {
+    links.forEach((link) => {
+      if (link.hash === `#${id}`) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    })
+  }
+
+  // Et emne er "aktivt", når det krydser et smalt bånd i den øverste del af
+  // skærmen (rootMargin skærer 30 % af foroven og 60 % forneden)
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id)
+      })
+    },
+    { rootMargin: '-30% 0px -60% 0px' }
+  )
+
+  sections.forEach((section) => observer.observe(section))
+</script>
+
+<style>
+  .faq-hero {
+    padding-block: clamp(2rem, 5vw, 4rem) 1rem;
+  }
+
+  .faq-hero__inner {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .faq-hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

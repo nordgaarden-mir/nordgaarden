@@ -63,3 +63,41 @@
     padding-inline: 0.5rem;
   }
 }
+
+/* ---------- Compact (FAQ) ---------- */
+.accordion--compact .accordion__summary {
+  padding: 1.25rem 0.5rem 0.4rem 1.5rem;
+}
+
+.accordion--compact .accordion__title {
+  font-family: var(--font-raleway);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.accordion--compact .accordion__content {
+  padding: 0.75rem 0.5rem 1.5rem;
+}
+
+/* Det åbne spørgsmål: rødt nummer og rød streg, som i designet.
+   Stregen ligger under spørgsmålet (summary), ikke under svaret. */
+.accordion--compact .accordion__item {
+  border-bottom: 0;
+}
+
+.accordion--compact .accordion__summary {
+  border-bottom: 2px solid var(--color-main-sand);
+}
+
+.accordion--compact .accordion__item[open] .accordion__summary {
+  border-color: var(--color-contrast-red);
+}
+
+.accordion--compact .accordion__item[open] .accordion__number {
+  color: var(--color-contrast-red);
+}
+
+.accordion--compact .accordion__summary:hover .accordion__title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

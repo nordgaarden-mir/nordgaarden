@@ -1,0 +1,41 @@
+---
+// De store bogstaver "FAQ" + "Ofte stillede spørgsmål".
+// Skærmlæsere skal ikke høre "F, A, Q" som tre bogstaver, så det store er
+// aria-hidden, og der står en skjult "FAQ –" i stedet.
+---
+
+<h1 class="faq-title">
+  <span class="faq-title__letters text-display-xl" aria-hidden="true">
+    <span>F</span><span class="faq-title__a">A</span><span>Q</span>
+  </span>
+  <span class="visually-hidden">FAQ – </span>
+  <span class="faq-title__sub text-display">Ofte stillede spørgsmål</span>
+</h1>
+
+<style>
+  .faq-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0 1.5rem;
+    font-weight: inherit;
+  }
+
+  .faq-title__letters {
+    display: inline-flex;
+    align-items: flex-start;
+    padding-bottom: 0.35em; /* plads til A'et, der hænger længere nede */
+  }
+
+  /* A'et rykket ned og ind under F og Q, som i designet */
+  .faq-title__a {
+    margin-inline: -0.12em;
+    transform: translateY(0.35em);
+  }
+
+  .faq-title__sub {
+    color: var(--color-main-green);
+    line-height: 1;
+    padding-bottom: 0.15em;
+  }
+</style>

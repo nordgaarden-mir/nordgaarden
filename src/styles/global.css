@@ -38,6 +38,14 @@ body {
   font-weight: 400;
 }
 
+/* Kæmpe-bogstaverne "FAQ" */
+.text-display-xl {
+  font-family: var(--font-serif);
+  font-size: 300px;
+  font-weight: 400;
+  line-height: 0.8;
+}
+
 /* Det store ugenummer på aktivitetssiden */
 .text-number-xl {
   font-family: var(--font-serif);
@@ -245,6 +253,9 @@ button {
   .text-heading-lg-wh,
   .text-heading-lg-re {
     font-size: 32px;
+  }
+  .text-display-xl {
+    font-size: 150px;
   }
   .text-number-xl {
     font-size: 140px;

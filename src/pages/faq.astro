@@ -1,0 +1,13 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import FaqHero from '@/components/H_Faq/01_FaqHero/FaqHero.astro'
+import FaqSection from '@/components/H_Faq/02_FaqSection/FaqSection.astro'
+import HostSection from '@/components/J_Global/Sektioner/HostSection.astro'
+import { faqCategories } from '@/data/faq.js'
+---
+
+<Layout title="FAQ – Nordgården">
+  <FaqHero categories={faqCategories} />
+  <FaqSection categories={faqCategories} />
+  <HostSection variant="dark" />
+</Layout>

@@ -1,12 +1,16 @@
 // Nummereret accordion (01, 02 …) – klik på en række for at folde den ud.
 // Bygget med <details>/<summary>: browseren klarer selv åbn/luk,
 // tastatur og skærmlæsere, så vi behøver ingen useState.
-// Kan også bruges til FAQ-siden.
+//
+// variant="default": store titler (lejlighedssiden)
+// variant="compact": mindre titler, og det åbne punkt bliver rødt (FAQ-siden)
+//
+// Uden client:-direktiv bliver den bare til HTML – <details> virker alligevel.
 import './Accordion.css'
 
-export default function Accordion({ items }) {
+export default function Accordion({ items, variant = 'default' }) {
   return (
-    <div className="accordion">
+    <div className={`accordion accordion--${variant}`}>
       {items.map((item, index) => (
         <details className="accordion__item" key={item.title}>
           <summary className="accordion__summary">

@@ -1,0 +1,48 @@
+---
+// Alle spørgsmål: en overskrift + en accordion pr. emne.
+// Accordion er en React-komponent, men uden client:-direktiv bliver den bare
+// til HTML. <details> klarer selv åbn/luk, så der kommer intet JavaScript med.
+import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
+import Accordion from '@/components/J_Global/Komponenter/Lister/Accordion.jsx'
+
+interface Props {
+  categories: { id: string; title: string; questions: { title: string; text: string }[] }[]
+}
+
+const { categories } = Astro.props
+---
+
+<section class="faq section" aria-label="Spørgsmål og svar">
+  <div class="container faq__inner">
+    {
+      categories.map((category) => (
+        <div class="faq__group" id={category.id}>
+          <SectionTitle variant="heading">{category.title}</SectionTitle>
+          <Accordion variant="compact" items={category.questions} />
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq__inner {
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .faq__group {
+    display: grid;
+    gap: 1rem;
+    max-width: 58rem;
+    scroll-margin-top: 1.5rem; /* lidt luft over overskriften, når man hopper hertil */
+  }
+
+  /* Blød scroll, når man klikker på en pille – men ikke for dem, der har
+     slået animationer fra */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
