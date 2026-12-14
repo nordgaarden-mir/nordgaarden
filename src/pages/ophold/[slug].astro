@@ -31,7 +31,7 @@ const otherStays = stayPages.filter((other) => other.id !== stay.id)
   <PageHero
     title="Vælg det rette ophold"
     text="Vælg imellem flere af vores opholdstilbud, for at skræddersy den perfekte weekend til dine behov."
-    image="/herobilleder/hero_moellekroen_croped.webp"
+    image="/Herobilleder/hero_moellekroen_croped.webp"
     imageAlt="Sti langs fjorden med træer"
     link={{ href: '/booking', label: 'Book ophold' }}
   />
@@ -44,14 +44,12 @@ const otherStays = stayPages.filter((other) => other.id !== stay.id)
       <WavyBox tone="sky">
         <SectionTitle variant="display-sm">Inkluderet i et ophold</SectionTitle>
         <ul class="included__list">
-          {
-            stay.included.map((item) => (
-              <li class="included__item">
-                <Icon name={item.icon as any} size={32} />
-                <span class="text-body">{item.label}</span>
-              </li>
-            ))
-          }
+          {stay.included.map((item) => (
+            <li class="included__item">
+              <Icon name={item.icon as any} size={32} />
+              <span class="text-body">{item.label}</span>
+            </li>
+          ))}
         </ul>
       </WavyBox>
     </div>
@@ -60,7 +58,9 @@ const otherStays = stayPages.filter((other) => other.id !== stay.id)
   <SplitSection image={page.booking.image} imageAlt={page.booking.imageAlt} decor>
     <SectionTitle variant="heading">{page.booking.title}</SectionTitle>
     <p class="text-lead">{page.booking.lead}</p>
-    {page.booking.body.map((paragraph) => <p class="text-body">{paragraph}</p>)}
+    {page.booking.body.map((paragraph) => (
+      <p class="text-body">{paragraph}</p>
+    ))}
     <TextLink href="/booking">Book ophold</TextLink>
   </SplitSection>
 
