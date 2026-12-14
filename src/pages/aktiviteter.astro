@@ -27,15 +27,17 @@ import { socials } from '@/data/kontakt.js'
       <WavyBox tone="sage">
         <div class="follow__content">
           <h2 class="text-display-sm">Følg os på Instagram og Facebook</h2>
-          <p class="text-body-sm">Følg med i hvad der sker på gården og min hverdag som bondekone</p>
+          <p class="text-body-sm">
+            Følg med i hvad der sker på gården og min hverdag som bondekone
+          </p>
           <ul class="follow__links">
-            {
-              socials.map((social) => (
-                <li>
-                  <TextLink href={social.href} color="dark">{social.label}</TextLink>
-                </li>
-              ))
-            }
+            {socials.map((social) => (
+              <li>
+                <TextLink href={social.href} color="dark">
+                  {social.label}
+                </TextLink>
+              </li>
+            ))}
           </ul>
         </div>
       </WavyBox>

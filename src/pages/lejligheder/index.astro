@@ -29,12 +29,7 @@ const cards = apartments.map(({ slug, title, image, imageAlt, capacity, facts, t
   />
 
   <!-- client:load: filtrene skal virke med det samme, da de er højt oppe på siden -->
-  <ApartmentListSection
-    client:load
-    apartments={cards}
-    filters={filters}
-    stayTypes={stayTypes}
-  />
+  <ApartmentListSection client:load apartments={cards} filters={filters} stayTypes={stayTypes} />
 
   <InfoSection tone="sky" />
   <HostSection variant="dark" />

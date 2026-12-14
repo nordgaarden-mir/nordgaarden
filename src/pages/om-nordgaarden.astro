@@ -8,18 +8,40 @@ import FullWidthImage from '@/components/G_Koncept/04_FullWidthImage/FullWidthIm
 import { concept, storySteps } from '@/data/historie.js'
 ---
 
-<Layout title="Om Nordgården – Nordgården" headerOverlay back={{ href: '/', label: 'Tilbage', eyebrow: true }} footerTone="dark">
-  <PageHero title="Hvem er Nordgården?" image="/Herobilleder/Hero_omos_croped.jpeg" imageAlt="Nordgården set fra luften" />
+<Layout
+  title="Om Nordgården – Nordgården"
+  headerOverlay
+  back={{ href: '/', label: 'Tilbage', eyebrow: true }}
+  footerTone="dark"
+>
+  <PageHero
+    title="Hvem er Nordgården?"
+    image="/Herobilleder/Hero_omos_croped.jpeg"
+    imageAlt="Nordgården set fra luften"
+  />
 
-  <SplitSection image={concept.image} imageAlt={concept.imageAlt} tone="sand" imageRatio="3 / 2" reverse>
-    <SectionTitle variant="heading" tone="red">{concept.title}</SectionTitle>
-    {concept.body.map((paragraph) => <p class="text-body">{paragraph}</p>)}
+  <SplitSection
+    image={concept.image}
+    imageAlt={concept.imageAlt}
+    tone="sand"
+    imageRatio="3 / 2"
+    reverse
+  >
+    <SectionTitle variant="heading" tone="red">
+      {concept.title}
+    </SectionTitle>
+    {concept.body.map((paragraph) => (
+      <p class="text-body">{paragraph}</p>
+    ))}
   </SplitSection>
 
   <StorySection steps={storySteps} />
 
   <div class="om__image">
-    <FullWidthImage src="/images/om-gaarden.jpg" alt="Gårdens hvide længer og have set fra luften" />
+    <FullWidthImage
+      src="/images/om-gaarden.jpg"
+      alt="Gårdens hvide længer og have set fra luften"
+    />
   </div>
 </Layout>
 
