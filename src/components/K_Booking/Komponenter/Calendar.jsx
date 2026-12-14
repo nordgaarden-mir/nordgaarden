@@ -2,7 +2,7 @@
 // Kalenderen bestemmer ikke selv reglerne – den spørger lib/booking.js,
 // om en dag kan vælges, og sender klikket videre med onPick.
 import { useState } from 'react'
-import { MONTHS, addDays, canArrive, canDepart, fromKey, longDate, toKey } from '@/lib/booking.js'
+import { FREE_STAY, MONTHS, addDays, canArrive, canDepart, fromKey, longDate, toKey } from '@/lib/booking.js'
 import './Calendar.css'
 
 const WEEKDAYS = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn']
@@ -29,12 +29,13 @@ export default function Calendar({ stay, dates, today, booked, special, onPick }
   const days = Array.from({ length: 42 }, (_, i) => addDays(startKey, i))
 
   function describe(key) {
-    const inRange = dates.arrival && key >= dates.arrival && key <= (dates.departure ?? dates.arrival)
+    const inRange =
+      dates.arrival && key >= dates.arrival && key <= (dates.departure ?? dates.arrival)
+    // Intet ophold valgt endnu → brug det frie ophold uden regler
+    const rules = stay ?? FREE_STAY
     const clickable =
-      stay !== null &&
-      (canArrive(stay, key, today, booked) ||
-        (dates.arrival && !dates.departure && canDepart(stay, dates.arrival, key, booked)))
-
+      canArrive(rules, key, today, booked) ||
+      (dates.arrival && !dates.departure && canDepart(rules, dates.arrival, key, booked))
     // Rækkefølgen er vigtig: "valgt" vinder over alt andet osv.
     let status = 'closed'
     if (inRange) status = 'selected'
@@ -70,7 +71,12 @@ export default function Calendar({ stay, dates, today, booked, special, onPick }
         <h3 className="cal__month caps" aria-live="polite">
           {MONTHS[month.getMonth()]} {month.getFullYear()}
         </h3>
-        <button type="button" className="cal__nav" onClick={() => changeMonth(1)} aria-label="Næste måned">
+        <button
+          type="button"
+          className="cal__nav"
+          onClick={() => changeMonth(1)}
+          aria-label="Næste måned"
+        >
           ›
         </button>
       </div>

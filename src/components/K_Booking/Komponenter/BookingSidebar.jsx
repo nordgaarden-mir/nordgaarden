@@ -63,9 +63,7 @@ export default function BookingSidebar({
     ? departure
       ? `${shortDate(arrival)}/${shortDate(departure)} – ${plural(nights, 'nat', 'nætter')}`
       : `${shortDate(arrival)} – vælg hjemrejse`
-    : stay
-      ? 'Vælg ankomstdato'
-      : 'Vælg et ophold'
+    : 'Vælg ankomstdato' // man kan vælge datoer, før man har valgt et ophold
 
   // Den korte tekst i bjælken på mobil
   const barText = arrival
