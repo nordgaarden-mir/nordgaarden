@@ -86,7 +86,24 @@ const { page } = stay
 
   @media (max-width: 800px) {
     .stay-page__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Mobil: titel og "Se et andet ophold" på samme linje, som i designet */
+  @media (max-width: 600px) {
+    .stay-page__top {
+      gap: 1rem;
+    }
+
+    .stay-page__top :global(h2) {
+      font-size: 36px;
+    }
+
+    .stay-page__top :global(.chip) {
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      font-size: 12px;
     }
   }
 </style>

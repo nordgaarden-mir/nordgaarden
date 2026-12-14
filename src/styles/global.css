@@ -243,8 +243,10 @@ button {
 /************************** MOBIL TYPOGRAFI *************************/
 
 @media (max-width: 800px) {
+  /* Følger skærmbredden: ca. 43px på en 390px-telefon, så overskrifter som
+     "Praktisk information" står på én linje, som i mobildesignet */
   .text-display {
-    font-size: 52px;
+    font-size: clamp(38px, 11vw, 52px);
   }
   .text-display-sm {
     font-size: 34px;

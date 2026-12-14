@@ -32,6 +32,12 @@ export function shortDate(key) {
   return `${day}.${month}.${year.slice(2)}`
 }
 
+// "2026-11-24" → "24.11" (uden år – til den smalle bjælke på mobil)
+export function dayMonth(key) {
+  const [, month, day] = key.split('-')
+  return `${day}.${month}`
+}
+
 export const MONTHS = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']
 
 // "24. november 2026" – til skærmlæsere

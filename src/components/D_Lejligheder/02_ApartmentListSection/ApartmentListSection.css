@@ -20,6 +20,10 @@
   gap: 0.75rem;
 }
 
+.apartments__toggle {
+  display: none;
+}
+
 /* Kortene skiftevis bredt/smalt: [bred smal] [smal bred] [bred smal] …
    3 kolonner, og hvert 1. og 4. kort i en gruppe på 4 fylder 2 kolonner */
 .apartments__grid {
@@ -51,10 +55,17 @@
     grid-column: auto;
   }
 
-  /* Filtrene i én række man kan swipe, i stedet for mange linjer */
-  .apartments__chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
+  /* Mobil: "Filter ⌄"-knappen i stedet for overskriften, og filtrene
+     vises først, når man har trykket på den */
+  .apartments__filter-label {
+    display: none;
+  }
+
+  .apartments__toggle {
+    display: inline-flex;
+  }
+
+  .apartments__chips:not(.is-open) {
+    display: none;
   }
 }

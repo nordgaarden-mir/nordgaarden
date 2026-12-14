@@ -105,7 +105,39 @@
   color: var(--color-contrast-green);
 }
 
-@media (max-width: 480px) {
+/* Mobil: stadig to kolonner (som i designet), men mindre tekst */
+@media (max-width: 600px) {
+  .addon-grid {
+    gap: 2rem 1rem;
+  }
+
+  .addon {
+    font-size: 13px;
+  }
+
+  .addon__number {
+    font-size: 30px;
+  }
+
+  .addon__image {
+    aspect-ratio: 17 / 20;
+  }
+
+  .addon__title,
+  .addon__price,
+  .addon__add,
+  .addon__stepper {
+    font-size: 17px;
+  }
+
+  .addon__stepper button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Kun på meget smalle skærme (fx en lille iPhone SE) én kolonne */
+@media (max-width: 340px) {
   .addon-grid {
     grid-template-columns: 1fr;
   }

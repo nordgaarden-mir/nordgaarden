@@ -54,3 +54,30 @@
 .chip--outline {
   border: 1px solid currentColor;
 }
+
+/* ---------- "Filter ⌄": rød pille, der folder filtrene ud på mobil ----------
+   Bruges i FAQ og på lejlighedssiden. aria-expanded="true" = foldet ud.
+   Selve knappen er skjult på store skærme (se FaqHero / ApartmentListSection). */
+.chip--toggle {
+  justify-self: start;
+  gap: 1rem;
+  padding: 0.65rem 1.75rem;
+  border: 0;
+  background: var(--color-contrast-red);
+  color: var(--color-main-sand);
+  font-size: 22px;
+}
+
+.chip--toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.chip--toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip--toggle svg {
+    transition: none;
+  }
+}

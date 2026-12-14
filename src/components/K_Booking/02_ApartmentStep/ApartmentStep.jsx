@@ -6,6 +6,7 @@
 import { useMemo, useState } from 'react'
 import ApartmentOption from './ApartmentOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
+import ContinueButton, { useNextLink } from '@/components/K_Booking/Komponenter/ContinueButton.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
 import { apartmentProblem, bookingLines, pickDate, saveBooking } from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
@@ -53,6 +54,9 @@ export default function ApartmentStep({
     window.location.href = nextHref
   }
 
+  // Pilen "›" øverst gør det samme som Fortsæt
+  useNextLink(continueToNext)
+
   // Er man kommet direkte hertil uden at vælge ophold og datoer?
   if (ready && (!stay || !booking.arrival || !booking.departure)) {
     return (
@@ -82,6 +86,9 @@ export default function ApartmentStep({
             />
           ))}
         </div>
+
+        {/* Kun på mobil – på computer sidder knappen i den røde boks */}
+        <ContinueButton className="continue--list" hint={hint} onContinue={continueToNext} />
       </section>
 
       <BookingSidebar

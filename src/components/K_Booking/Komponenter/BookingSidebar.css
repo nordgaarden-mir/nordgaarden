@@ -7,6 +7,21 @@
   color: var(--color-main-sand);
 }
 
+/* På computer er "skuffen" og "skufferne" usynlige indpakninger:
+   display: contents = børnene opfører sig, som om indpakningen ikke var der,
+   så de ligger direkte i .sidebar's grid */
+.sidebar__sheet,
+.sidebar__panel {
+  display: contents;
+}
+
+/* Bjælkerne og "Din booking"-overskriften er kun til mobil */
+.sidebar__bar,
+.sidebar__overview,
+.sidebar__backdrop {
+  display: none;
+}
+
 /* Samme højde som kalenderen, så siden ikke hopper, når den dukker op */
 .sidebar__calendar-placeholder {
   aspect-ratio: 7 / 7.6;
@@ -85,36 +100,128 @@
   margin-left: 0.5rem;
 }
 
-.sidebar__actions {
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-}
-
-.sidebar__continue {
-  min-width: min(100%, 15rem);
-  padding: 0.6rem 2.5rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: none;
-  font-size: clamp(22px, 2.2vw, 30px);
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.sidebar__continue:hover {
-  background: rgb(227 220 205 / 0.12);
-}
-
-.sidebar__continue:focus-visible,
 .sidebar__guests button:focus-visible,
+.sidebar__toggle:focus-visible,
 .sidebar .cal__nav:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
-.sidebar__hint {
-  min-height: 1.4em; /* holder pladsen, så knappen ikke hopper */
-  font-size: 15px;
-  text-align: center;
+/* ================= MOBIL: bjælke med to skuffer ================= */
+@media (max-width: 1000px) {
+  .sidebar {
+    --bar-height: 3.5rem;
+    /* Boksen fylder kun de to bjælker i siden. En åben skuffe "flyder ud"
+       over indholdet nedenunder i stedet for at skubbe det ned */
+    display: block;
+    height: calc(2 * var(--bar-height));
+    padding: 0;
+    background: none;
+  }
+
+  .sidebar__sheet {
+    position: relative; /* ligger over baggrunden */
+    display: block;
+    max-height: 100dvh; /* en lang skuffe kan scrolles inde i sig selv */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: var(--gutter);
+    background: var(--color-booking);
+  }
+
+  .sidebar__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--bar-height);
+    border-bottom: 1px solid rgb(227 220 205 / 0.2);
+  }
+
+  .sidebar__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    background: none;
+    border: 0;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+  }
+
+  .sidebar__toggle[aria-expanded='true'] .sidebar__chevron {
+    transform: rotate(180deg);
+  }
+
+  .sidebar__bar-value {
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .sidebar__bar-value--price {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  /* Lukkede skuffer er skjult – også for skærmlæsere og Tab-tasten */
+  .sidebar__panel {
+    display: none;
+  }
+
+  .sidebar__panel.is-open {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgb(227 220 205 / 0.2);
+  }
+
+  /* Den åbne skuffe får en lys streg i bunden af sin bjælke, som i designet */
+  .sidebar__bar:has(+ .sidebar__panel.is-open) {
+    border-bottom: 2px solid var(--color-main-green);
+  }
+
+  .sidebar__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgb(48 36 36 / 0.55);
+  }
+
+  .sidebar__choice {
+    font-size: 15px;
+  }
+
+  .sidebar__overview {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 14px;
+  }
+
+  .sidebar__overview-title {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+  }
+
+  .sidebar__summary {
+    margin-top: 0;
+    padding-inline: 0;
+  }
+
+  .sidebar__lines {
+    font-size: 15px;
+  }
+
+  .sidebar .continue__button {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .sidebar__chevron {
+    transition: transform 0.2s ease;
+  }
 }

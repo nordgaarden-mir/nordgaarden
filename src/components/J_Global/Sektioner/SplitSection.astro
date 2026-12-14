@@ -89,10 +89,9 @@ const {
 
   @media (max-width: 800px) {
     .split__inner {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .split__inner--reverse .split__media {
-      order: 0;
-    }
+    /* reverse beholder rækkefølgen tekst → billede på mobil (som i designet
+       for "Konceptet bag" på om os-siden) */
   }
 </style>

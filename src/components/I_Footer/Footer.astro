@@ -239,13 +239,30 @@ const year = new Date().getFullYear()
       gap: 2.5rem;
     }
 
+    /* display: contents: logo og "Følg os" bliver selvstændige rækker,
+       så "Følg os" kan flyttes ned under samarbejdspartnerne (som i mobildesignet) */
     .footer__brand {
-      grid-template-columns: 1fr;
-      gap: 2rem;
+      display: contents;
     }
 
+    .footer__follow {
+      order: 1;
+    }
+
+    .footer__follow :global(.social svg) {
+      width: 72px;
+      height: 72px;
+    }
+
+    /* Privatlivspolitik og Cookies øverst på én linje, årstallet under */
     .footer__bottom {
-      flex-direction: column;
+      order: 2;
+      flex-direction: column-reverse;
+    }
+
+    .footer__legal {
+      justify-content: space-between;
+      max-width: 20rem;
     }
   }
 </style>

@@ -11,7 +11,10 @@ import './ApartmentListSection.css'
 
 export default function ApartmentListSection({ apartments, filters, stayTypes }) {
   const [activeFilters, setActiveFilters] = useState([])
+  // Mobil: filtrene er foldet sammen bag en rød "Filter ⌄"-knap (som i designet)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const labelId = useId()
+  const chipsId = useId()
 
   // Klik på et filter: fjern det, hvis det er valgt – ellers tilføj det
   function toggleFilter(id) {
@@ -34,7 +37,27 @@ export default function ApartmentListSection({ apartments, filters, stayTypes })
           <p className="apartments__filter-label caps" id={labelId}>
             Filter
           </p>
-          <div className="apartments__chips" role="group" aria-labelledby={labelId}>
+
+          {/* Kun på mobil (CSS skjuler den på store skærme) */}
+          <button
+            type="button"
+            className="chip chip--toggle apartments__toggle"
+            aria-expanded={filtersOpen}
+            aria-controls={chipsId}
+            onClick={() => setFiltersOpen((open) => !open)}
+          >
+            Filter{activeFilters.length > 0 && ` (${activeFilters.length})`}
+            <svg width="16" height="9" viewBox="0 0 16 9" aria-hidden="true">
+              <path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            </svg>
+          </button>
+
+          <div
+            id={chipsId}
+            className={`apartments__chips${filtersOpen ? ' is-open' : ''}`}
+            role="group"
+            aria-labelledby={labelId}
+          >
             {filters.map((filter) => (
               <Chip
                 key={filter.id}

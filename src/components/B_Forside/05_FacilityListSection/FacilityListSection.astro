@@ -35,4 +35,18 @@ import { facilities } from '@/data/forside.js'
     padding: 0;
     list-style: none;
   }
+
+  /* Mobil: to kolonner med store ikoner, som i mobildesignet */
+  @media (max-width: 600px) {
+    .facilities__list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 1rem;
+    }
+
+    .facilities__list :global(svg) {
+      width: 52px;
+      height: 52px;
+    }
+  }
 </style>

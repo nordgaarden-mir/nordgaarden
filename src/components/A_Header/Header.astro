@@ -98,6 +98,18 @@ const links = [
     justify-self: end;
   }
 
+  /* Mobil: som i mobildesignet – kun logo til venstre og burger til højre.
+     Tilbage-linket skjules (man har menuen og trin-pilene i bookingen) */
+  @media (max-width: 600px) {
+    .header--back {
+      display: flex;
+    }
+
+    .header--back :global(.back-link) {
+      display: none;
+    }
+  }
+
   .header__logo {
     font-family: var(--font-heebo);
     font-weight: 300;

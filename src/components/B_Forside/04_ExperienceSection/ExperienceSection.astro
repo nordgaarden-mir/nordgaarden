@@ -1,5 +1,9 @@
 ---
 // 04 – Oplev mere af landet: tre høje kort lavet ud fra en liste
+//
+// Mobil: kortene bliver en karrusel – ét kort ad gangen, man kan swipe,
+// og røde pile i siderne (som i mobildesignet). Swipe klarer CSS selv
+// (scroll-snap); scriptet nederst får bare pilene til at virke.
 import ImageCardTall from './ImageCardTall.astro'
 import { experiences } from '@/data/forside.js'
 ---
@@ -13,8 +17,18 @@ import { experiences } from '@/data/forside.js'
     </p>
   </header>
 
-  <div class="experience__cards">
-    {experiences.map((experience) => <ImageCardTall {...experience} />)}
+  <div class="experience__carousel" data-carousel>
+    <div class="experience__cards" data-carousel-track>
+      {experiences.map((experience) => <ImageCardTall {...experience} />)}
+    </div>
+
+    <!-- Pilene vises kun på mobil -->
+    <button type="button" class="experience__arrow experience__arrow--prev" data-carousel-prev aria-label="Forrige oplevelse">
+      <svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M13 1 1 13l12 12" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+    </button>
+    <button type="button" class="experience__arrow experience__arrow--next" data-carousel-next aria-label="Næste oplevelse">
+      <svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M1 1l12 12L1 25" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+    </button>
   </div>
 
   <p class="container text-body-sm experience__more">
@@ -23,6 +37,28 @@ import { experiences } from '@/data/forside.js'
     <a href="#">her</a>
   </p>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]')!
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]')!
+    const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]')!
+
+    // Ét kort er lige så bredt som karrusellen, så vi scroller én bredde ad gangen
+    prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth }))
+    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth }))
+
+    // Ingen "forrige" på første kort og ingen "næste" på sidste
+    function updateArrows() {
+      const max = track.scrollWidth - track.clientWidth - 1
+      prev.disabled = track.scrollLeft <= 0
+      next.disabled = track.scrollLeft >= max
+    }
+    track.addEventListener('scroll', updateArrows, { passive: true })
+    window.addEventListener('resize', updateArrows)
+    updateArrows()
+  })
+</script>
 
 <style>
   .experience__header {
@@ -50,11 +86,78 @@ import { experiences } from '@/data/forside.js'
     text-align: center;
   }
 
+  .experience__carousel {
+    position: relative;
+  }
+
+  .experience__arrow {
+    display: none;
+  }
+
+  /* ---------- Mobil: karrusel ---------- */
   @media (max-width: 800px) {
+    .experience__carousel {
+      margin-inline: var(--gutter);
+    }
+
+    /* Kortene på én lang række; scroll-snap gør, at et kort altid lander præcist */
     .experience__cards {
-      grid-template-columns: 1fr;
-      padding-inline: var(--gutter);
-      gap: 1rem;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 100%;
+      gap: 0;
+      padding-inline: 0;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none; /* skjul scrollbaren – man har pilene og swipe */
+    }
+
+    .experience__cards::-webkit-scrollbar {
+      display: none;
+    }
+
+    .experience__cards > :global(*) {
+      scroll-snap-align: start;
+    }
+
+    .experience__arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      translate: 0 -50%;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-contrast-red);
+      cursor: pointer;
+    }
+
+    .experience__arrow--prev {
+      left: 0.25rem;
+    }
+
+    .experience__arrow--next {
+      right: 0.25rem;
+    }
+
+    .experience__arrow:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .experience__arrow:focus-visible {
+      outline: 2px solid var(--color-main-sand);
+      outline-offset: -4px;
+    }
+  }
+
+  @media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .experience__cards {
+      scroll-behavior: smooth;
     }
   }
 </style>

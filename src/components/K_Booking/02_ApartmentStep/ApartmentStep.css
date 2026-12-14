@@ -84,4 +84,17 @@
       'image'
       'body';
   }
+
+  .apartment-option__title {
+    font-size: 20px;
+  }
+
+  .apartment-option__image {
+    aspect-ratio: 5 / 3;
+    margin-bottom: 0.75rem;
+  }
+
+  .apartment-option__label {
+    font-size: 17px;
+  }
 }

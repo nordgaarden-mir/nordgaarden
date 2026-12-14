@@ -172,7 +172,44 @@
   font-size: 17px;
 }
 
-@media (max-width: 480px) {
+/* Mobil: felterne står stadig to og to (Fornavn/Efternavn, By/Postnummer)
+   som i designet – kun på meget smalle skærme kommer de under hinanden */
+@media (max-width: 600px) {
+  .confirm {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+  }
+
+  .confirm__legend {
+    margin-bottom: 0.25rem;
+    font-size: 26px;
+  }
+
+  .field {
+    padding: 0.45rem 1.25rem 0.35rem;
+    border-width: 1px;
+  }
+
+  .field__label {
+    font-size: 12px;
+  }
+
+  .field__input {
+    font-size: 16px; /* under 16px zoomer iPhone ind, når man trykker i feltet */
+  }
+
+  .choice {
+    padding: 0.8rem 1.25rem;
+    border-width: 1px;
+    font-size: 15px;
+  }
+
+  .confirm__terms {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 340px) {
   .confirm__row {
     grid-template-columns: 1fr;
   }

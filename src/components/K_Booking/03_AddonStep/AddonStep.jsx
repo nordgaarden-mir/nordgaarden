@@ -7,6 +7,7 @@
 import { useMemo, useState } from 'react'
 import AddonOption from './AddonOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
+import ContinueButton, { useNextLink } from '@/components/K_Booking/Komponenter/ContinueButton.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
 import { apartmentProblem, bookingLines, pickDate, saveBooking, weekActivities } from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
@@ -71,6 +72,9 @@ export default function AddonStep({
     window.location.href = nextHref
   }
 
+  // Pilen "›" øverst gør det samme som Fortsæt
+  useNextLink(continueToNext)
+
   if (ready && (!stay || !booking.departure || !booking.apartment)) {
     return (
       <div className="booking-missing">
@@ -111,6 +115,9 @@ export default function AddonStep({
             <div className="addon-grid">{activities.list.map((a) => renderOption(a, null))}</div>
           </>
         )}
+
+        {/* Kun på mobil – på computer sidder knappen i den røde boks */}
+        <ContinueButton className="continue--list" hint={hint} onContinue={continueToNext} />
       </section>
 
       <BookingSidebar

@@ -64,8 +64,28 @@
     grid-template-columns: 1fr;
   }
 
+  /* På mobil er den røde boks en bjælke OVER listen (order: -1 flytter den
+     først), som bliver hængende øverst på skærmen, når man scroller */
   .booking-panel .sidebar {
-    position: static;
+    order: -1;
+    top: 0;
+    z-index: 20;
+  }
+}
+
+/* På små skærme går de farvede bokse helt ud til kanten, som i designet */
+@media (max-width: 600px) {
+  .booking-panel,
+  .booking-missing {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .booking-step {
+    padding: 2rem var(--gutter) 2.5rem;
+  }
+
+  .booking-step__title {
+    font-size: 26px;
   }
 }
 

@@ -227,13 +227,14 @@ const initialIsPast = firstUpcoming === -1
     color: var(--color-main-sand);
   }
 
+  /* Mobil: billederne først, så ugevælgeren og planen – som i mobildesignet */
   @media (max-width: 800px) {
     .activity__inner {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
+        'images'
         'picker'
         'timeline'
-        'images'
         'note';
     }
 

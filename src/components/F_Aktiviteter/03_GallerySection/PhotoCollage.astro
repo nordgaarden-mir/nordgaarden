@@ -6,7 +6,8 @@
 // målt fra designet. Er der mere end 8 billeder, starter mønstret forfra
 // længere nede (vi lægger "offset" til rækkerne).
 //
-// På mobil droppes mønstret, og billederne står i to kolonner.
+// På mobil bruges et andet, smallere mønster (MOBILE_SLOTS) med 5 billeder,
+// der skiftevis står til højre og venstre og overlapper lidt – som i mobildesignet.
 interface Props {
   images: { src: string; alt: string }[]
 }
@@ -26,12 +27,27 @@ const SLOTS = [
 ]
 const ROWS_PER_ROUND = 25 // så mange rækker fylder ét helt mønster
 
+// Mobil: 12 kolonner, hver række er 6% af skærmbredden
+const MOBILE_SLOTS = [
+  [5, 13, 1, 12], // højre
+  [2, 7, 10, 17], // lille, venstre – overlapper hjørnet
+  [4, 11, 18, 31], // midten, høj
+  [1, 7, 28, 40], // venstre kant
+  [7, 13, 33, 41], // højre, lavere
+]
+const MOBILE_ROWS_PER_ROUND = 42
+
 const placed = images.map((image, index) => {
   const [colStart, colEnd, rowStart, rowEnd] = SLOTS[index % SLOTS.length]
   const offset = Math.floor(index / SLOTS.length) * ROWS_PER_ROUND
+
+  const [mColStart, mColEnd, mRowStart, mRowEnd] = MOBILE_SLOTS[index % MOBILE_SLOTS.length]
+  const mOffset = Math.floor(index / MOBILE_SLOTS.length) * MOBILE_ROWS_PER_ROUND
   return {
     ...image,
-    style: `--col: ${colStart} / ${colEnd}; --row: ${rowStart + offset} / ${rowEnd + offset}`,
+    style:
+      `--col: ${colStart} / ${colEnd}; --row: ${rowStart + offset} / ${rowEnd + offset}; ` +
+      `--m-col: ${mColStart} / ${mColEnd}; --m-row: ${mRowStart + mOffset} / ${mRowEnd + mOffset}`,
   }
 })
 ---
@@ -49,7 +65,7 @@ const placed = images.map((image, index) => {
 <style>
   .collage {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr)); /* minmax(0, …): et billede kan aldrig skubbe kolonnen bredere */
     /* Rækkehøjden følger skærmbredden, så collagen skalerer som et billede */
     grid-auto-rows: clamp(1rem, 2.9vw, 2.6rem);
     gap: 0;
@@ -72,26 +88,12 @@ const placed = images.map((image, index) => {
 
   @media (max-width: 800px) {
     .collage {
-      grid-template-columns: repeat(2, 1fr);
-      grid-auto-rows: auto;
-      gap: 0.75rem;
+      grid-auto-rows: 6vw;
     }
 
     .collage__item {
-      grid-column: auto;
-      grid-row: auto;
-    }
-
-    .collage__item img {
-      aspect-ratio: 3 / 4;
-    }
-
-    /* Hvert tredje billede går i fuld bredde, så det ikke bliver et kedeligt gitter */
-    .collage__item:nth-child(3n + 1) {
-      grid-column: 1 / -1;
-    }
-    .collage__item:nth-child(3n + 1) img {
-      aspect-ratio: 4 / 3;
+      grid-column: var(--m-col);
+      grid-row: var(--m-row);
     }
   }
 </style>

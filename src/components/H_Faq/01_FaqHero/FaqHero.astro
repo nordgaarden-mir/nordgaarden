@@ -3,6 +3,9 @@
 // Pillerne er links til emnerne længere nede (#booking-og-ophold …), så de
 // virker uden JavaScript. Scriptet gør bare den pille rød, hvis emne man
 // er kommet til ("scroll-spy").
+//
+// Mobil: pillerne er foldet sammen bag en rød "Filter ⌄"-knap, som i
+// mobildesignet. Uden JavaScript er de altid foldet ud (data-js sættes af scriptet).
 import FaqHeroBlock from './FaqHeroBlock.astro'
 import '@/components/J_Global/Komponenter/Knapper/Chip.css'
 
@@ -17,8 +20,13 @@ const { categories } = Astro.props
   <div class="container faq-hero__inner">
     <FaqHeroBlock />
 
-    <nav aria-label="Emner">
-      <ul class="faq-hero__chips">
+    <nav aria-label="Emner" class="faq-hero__nav" data-faq-nav>
+      <button type="button" class="chip chip--toggle faq-hero__toggle" aria-expanded="false" aria-controls="faq-emner" data-faq-toggle>
+        Filter
+        <svg width="16" height="9" viewBox="0 0 16 9" aria-hidden="true"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>
+      </button>
+
+      <ul class="faq-hero__chips" id="faq-emner">
         {
           categories.map((category, index) => (
             <li>
@@ -63,6 +71,17 @@ const { categories } = Astro.props
   )
 
   sections.forEach((section) => observer.observe(section))
+
+  // ---------- Mobil: "Filter ⌄" folder pillerne ud/sammen ----------
+  const nav = document.querySelector<HTMLElement>('[data-faq-nav]')
+  const toggle = document.querySelector<HTMLButtonElement>('[data-faq-toggle]')
+  if (nav && toggle) {
+    nav.dataset.js = '' // nu må pillerne gerne skjules (se CSS)
+    const setOpen = (open: boolean) => toggle.setAttribute('aria-expanded', String(open))
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+    // Vælger man et emne, folder listen sig sammen igen
+    links.forEach((link) => link.addEventListener('click', () => setOpen(false)))
+  }
 </script>
 
 <style>
@@ -82,5 +101,25 @@ const { categories } = Astro.props
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .faq-hero__nav {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .faq-hero__toggle {
+    display: none;
+  }
+
+  @media (max-width: 800px) {
+    .faq-hero__toggle {
+      display: inline-flex;
+    }
+
+    /* Sammenfoldet: skjul pillerne, indtil man trykker "Filter" */
+    .faq-hero__nav[data-js] .faq-hero__toggle[aria-expanded='false'] + .faq-hero__chips {
+      display: none;
+    }
   }
 </style>

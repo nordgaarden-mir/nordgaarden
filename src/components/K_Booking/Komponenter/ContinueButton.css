@@ -1,0 +1,44 @@
+.continue {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.continue__button {
+  min-width: min(100%, 13rem);
+  padding: 0.6rem 2.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  font-size: clamp(22px, 2.2vw, 30px);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.continue__button:hover {
+  background: rgb(127 127 127 / 0.12);
+}
+
+.continue__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.continue__hint {
+  min-height: 1.4em; /* holder pladsen, så knappen ikke hopper */
+  font-size: 15px;
+  text-align: center;
+}
+
+/* Knappen nederst i listen findes kun på mobil – på computer sidder den
+   i den røde boks ved siden af */
+.continue--list {
+  display: none;
+  margin-top: 2rem;
+}
+
+@media (max-width: 1000px) {
+  .continue--list {
+    display: grid;
+  }
+}

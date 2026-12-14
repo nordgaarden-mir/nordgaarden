@@ -5,6 +5,7 @@
 import { useMemo, useState } from 'react'
 import StayOption from './StayOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
+import ContinueButton, { useNextLink } from '@/components/K_Booking/Komponenter/ContinueButton.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
 import { addDays, bookingLines, canArrive, canDepart, pickDate, saveBooking } from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
@@ -48,6 +49,9 @@ export default function StayStep({ stays, bookedDates, specialDates, guestLimits
     window.location.href = nextHref
   }
 
+  // Pilen "›" øverst gør det samme som Fortsæt
+  useNextLink(continueToNext)
+
   return (
     <div className="booking-panel">
       <section className="booking-step booking-step--blue" aria-labelledby="step-title">
@@ -66,6 +70,9 @@ export default function StayStep({ stays, bookedDates, specialDates, guestLimits
             />
           ))}
         </div>
+
+        {/* Kun på mobil – på computer sidder knappen i den røde boks */}
+        <ContinueButton className="continue--list" hint={hint} onContinue={continueToNext} />
       </section>
 
       <BookingSidebar
