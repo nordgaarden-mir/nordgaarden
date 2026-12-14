@@ -11,21 +11,21 @@ export const experiences = [
   {
     title: 'Dagsaktiviteter',
     text: 'Deltag i Nordgårdens daglige drift, eller planlagte workshops.',
-    image: '/images/oplev-dagsaktiviteter.jpg',
+    image: '/Stemningsbilleder/Ude/IMG_1536.webp',
     imageAlt: 'Nordgårdens hvide stuehus med rødt tag',
     href: '/aktiviteter',
   },
   {
     title: 'Dyr og afslapning',
     text: 'Mød dyrene på Nordgården eller find roen i haven.',
-    image: '/images/oplev-dyr.jpg',
+    image: '/Bondegaard/Gaard/solopgang_mark_horse.webp',
     imageAlt: 'En hest i solnedgang',
     href: '/aktiviteter',
   },
   {
     title: 'Natur og vandreture',
     text: 'Gå på opdagelse i naturområderne, der omringer Nordgården.',
-    image: '/images/oplev-natur.jpg',
+    image: '/Natur/shelter.webp',
     imageAlt: 'Kyststi med træer ved fjorden',
     href: '/aktiviteter',
   },
@@ -59,10 +59,10 @@ export const reviews = [
 ]
 
 export const collageImages = [
-  { area: 'book', src: '/images/collage-bog.jpg', alt: '' },
-  { area: 'cat', src: '/images/collage-kat.jpg', alt: '' },
-  { area: 'horses', src: '/images/collage-heste.jpg', alt: '' },
-  { area: 'knit', src: '/images/collage-strik.jpg', alt: '' },
-  { area: 'coffee', src: '/images/collage-kaffe.jpg', alt: '' },
-  { area: 'candles', src: '/images/collage-lys.jpg', alt: '' },
+  { area: 'book', src: '/Stemningsbilleder/Inde/IMG_0985.webp', alt: '' },
+  { area: 'cat', src: '/Stemningsbilleder/Ude/IMG_7289.webp', alt: '' },
+  { area: 'horses', src: '/Stemningsbilleder/Inde/IMG_0776.webp', alt: '' },
+  { area: 'knit', src: '/Aktiviter/Sommer/pandekager.webp', alt: '' },
+  { area: 'coffee', src: '/Stemningsbilleder/Inde/IMG_1034.webp', alt: '' },
+  { area: 'candles', src: '/Bondegaard/Dyr/shaunTheSheep_selfie.webp', alt: '' },
 ]
