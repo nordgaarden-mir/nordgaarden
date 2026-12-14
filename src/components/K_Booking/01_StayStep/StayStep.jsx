@@ -7,13 +7,25 @@ import StayOption from './StayOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
 import ContinueButton, { useNextLink } from '@/components/K_Booking/Komponenter/ContinueButton.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
-import { addDays, bookingLines, canArrive, canDepart, pickDate, saveBooking } from '@/lib/booking.js'
+import useAvailability from '@/components/K_Booking/Komponenter/useAvailability.js'
+import {
+  addDays,
+  bookingLines,
+  canArrive,
+  canDepart,
+  pickDate,
+  saveBooking,
+} from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
 import './StayStep.css'
 
-export default function StayStep({ stays, bookedDates, specialDates, guestLimits, nextHref }) {
+export default function StayStep({ stays, apartmentCount, specialDates, guestLimits, nextHref }) {
   const { booking, setBooking, today } = useBooking()
   const [hint, setHint] = useState('')
+
+  // Optagne datoer hentes fra Supabase (se useAvailability.js).
+  // Skal stå FØR useMemo nedenfor, som bruger bookedDates.
+  const { bookedDates } = useAvailability(apartmentCount)
 
   // Lister → Set/Map, så det er hurtigt at slå en dato op
   const booked = useMemo(() => new Set(bookedDates), [bookedDates])
@@ -33,7 +45,8 @@ export default function StayStep({ stays, bookedDates, specialDates, guestLimits
 
     if (arrival && canArrive(newStay, arrival, today ?? arrival, booked)) {
       if (newStay.nights) dates = { arrival, departure: addDays(arrival, newStay.nights) }
-      else if (departure && canDepart(newStay, arrival, departure, booked)) dates = { arrival, departure }
+      else if (departure && canDepart(newStay, arrival, departure, booked))
+        dates = { arrival, departure }
       else dates = { arrival, departure: null }
     }
 

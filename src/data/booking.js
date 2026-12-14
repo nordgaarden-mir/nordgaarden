@@ -1,40 +1,13 @@
-// Data til bookingen (/booking …).
-//
-// Opholdene ligger i src/data/ophold.js (bookingStays).
-//
-// bookedDates og specialDates er "nætter" (datoen man sover der fra).
-// Senere skal de komme fra databasen – lige nu er de bare eksempler.
+export const bookedDates = []
 
-// Nætter, hvor alle lejligheder er optaget ("Ikke tilgængelig")
-export const bookedDates = [
-  '2026-12-11', '2026-12-12',
-  '2026-12-24', '2026-12-25', '2026-12-26',
-  '2027-01-15', '2027-01-16',
-  '2027-02-12', '2027-02-13',
-]
-
-// Nætter med et særligt ophold/arrangement ("Særlige ophold")
-export const specialDates = [
-  { date: '2026-12-31', label: 'Nytårsaften på gården' },
-  { date: '2027-01-01', label: 'Nytårsdag på gården' },
-]
+export const specialDates = []
 
 export const guestLimits = { min: 1, max: 8 }
 
-// Nætter, hvor den enkelte lejlighed er optaget (ud over bookedDates ovenfor)
-// TODO: kommer fra databasen
-export const apartmentBookings = {
-  'holoftet-syd-vest': ['2026-12-18', '2026-12-19'],
-  'lejlighed-2': ['2027-01-08', '2027-01-09'],
-  'lejlighed-3': ['2026-12-18', '2026-12-19', '2026-12-20'],
-}
+export const apartmentBookings = {}
 
-// Tilkøb i trin 3.
-//   max          – hvor mange man højst kan tilføje
-//   includedName – hvis opholdet allerede "Inkluderer" denne tekst, kan
-//                  tilkøbet ikke vælges (står som "Inkluderet i dit ophold")
-// TODO: Rigtige priser
-const basketNote = '*Kurven skal bestilles min. 24 timer før ophold og kan ikke tilkøbes efter ankomst'
+const basketNote =
+  '*Kurven skal bestilles min. 24 timer før ophold og kan ikke tilkøbes efter ankomst'
 
 export const addons = [
   {

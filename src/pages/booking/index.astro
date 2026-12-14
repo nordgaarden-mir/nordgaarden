@@ -4,18 +4,19 @@ import Layout from '@/layouts/Layout.astro'
 import BookingIntro from '@/components/K_Booking/BookingIntro.astro'
 import StayStep from '@/components/K_Booking/01_StayStep/StayStep.jsx'
 import { bookingStays } from '@/data/ophold.js'
-import { bookedDates, specialDates, guestLimits } from '@/data/booking.js'
+import {  specialDates, guestLimits } from '@/data/booking.js'
+import { apartments } from '@/data/lejligheder.js'
 ---
 
 <Layout title="Book dit ophold – Nordgården" back={{ href: '/', label: 'Til forsiden' }} footerTone="dark">
   <div class="container booking">
     <BookingIntro step={1} />
 
-    <!-- client:load: hele siden er en formular, så den skal virke med det samme -->
+    
     <StayStep
       client:load
       stays={bookingStays}
-      bookedDates={bookedDates}
+      apartmentCount={apartments.length}
       specialDates={specialDates}
       guestLimits={guestLimits}
       nextHref="/booking/lejlighed"

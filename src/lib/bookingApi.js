@@ -43,3 +43,14 @@ export async function createBooking({ booking, customer, lines, total }) {
     total,
   }
 }
+
+export async function fetchBookedPeriods() {
+  const { data, error } = await supabase.rpc('booked_periods')
+
+  if (error) {
+    console.error(error)
+    throw new Error('Kunne ikke hente ledige datoer.')
+  }
+
+  return data
+}

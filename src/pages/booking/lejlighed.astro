@@ -4,8 +4,9 @@ import Layout from '@/layouts/Layout.astro'
 import BookingIntro from '@/components/K_Booking/BookingIntro.astro'
 import ApartmentStep from '@/components/K_Booking/02_ApartmentStep/ApartmentStep.jsx'
 import { bookingStays } from '@/data/ophold.js'
-import { bookedDates, specialDates, guestLimits, apartmentBookings } from '@/data/booking.js'
+import {  specialDates, guestLimits, apartmentBookings } from '@/data/booking.js'
 import { apartments } from '@/data/lejligheder.js'
+
 
 // Kun de felter, kortene bruger – resten skal ikke sendes med til browseren
 const cards = apartments.map(({ slug, title, image, imageAlt, capacity, facts }) => ({
@@ -26,8 +27,7 @@ const cards = apartments.map(({ slug, title, image, imageAlt, capacity, facts })
       client:load
       stays={bookingStays}
       apartments={cards}
-      apartmentBookings={apartmentBookings}
-      bookedDates={bookedDates}
+     
       specialDates={specialDates}
       guestLimits={guestLimits}
       prevHref="/booking"
