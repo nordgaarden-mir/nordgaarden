@@ -13,6 +13,7 @@ import {
   bookingLines,
   canArrive,
   canDepart,
+  FREE_STAY,
   pickDate,
   saveBooking,
 } from '@/lib/booking.js'
@@ -38,22 +39,34 @@ export default function StayStep({ stays, apartmentCount, specialDates, guestLim
     setHint('')
   }
 
-  // Skift ophold: behold datoerne, hvis de også passer til det nye ophold
+  // Skift ophold: behold datoerne, hvis de også passer til det nye ophold.
+  // Passer de ikke, får gæsten at vide hvorfor.
   function selectStay(newStay) {
     const { arrival, departure } = booking
     let dates = { arrival: null, departure: null }
+    let message = ''
 
     if (arrival && canArrive(newStay, arrival, today ?? arrival, booked)) {
-      if (newStay.nights) dates = { arrival, departure: addDays(arrival, newStay.nights) }
-      else if (departure && canDepart(newStay, arrival, departure, booked))
+      if (newStay.nights) {
+        dates = { arrival, departure: addDays(arrival, newStay.nights) }
+        if (departure && departure !== dates.departure) {
+          message = `${newStay.title} er ${newStay.nights} nætter, så hjemrejsen er rettet.`
+        }
+      } else if (departure && canDepart(newStay, arrival, departure, booked)) {
         dates = { arrival, departure }
-      else dates = { arrival, departure: null }
+      } else {
+        dates = { arrival, departure: null }
+      }
+    } else if (arrival) {
+      message = `De valgte datoer passer ikke til ${newStay.title}. Vælg nye datoer i kalenderen.`
     }
 
     const guests = Math.max(booking.guests, newStay.minGuests ?? guestLimits.min)
     update({ stayId: newStay.id, guests, ...dates })
+    setHint(message) // efter update, som ellers rydder beskeden
   }
 
+  // Man kan vælge datoer uden ophold, men ikke komme videre uden
   function continueToNext() {
     if (!stay) return setHint('Vælg et ophold i listen for at fortsætte.')
     if (!booking.arrival) return setHint('Vælg en ankomstdato i kalenderen.')
@@ -97,7 +110,7 @@ export default function StayStep({ stays, apartmentCount, specialDates, guestLim
         guestLimits={guestLimits}
         lines={bookingLines(stay, booking)}
         hint={hint}
-        onPick={(key) => update(pickDate(stay, booking, key, today, booked))}
+        onPick={(key) => update(pickDate(stay ?? FREE_STAY, booking, key, today, booked))}
         onGuestsChange={(guests) => update({ guests })}
         onContinue={continueToNext}
       />

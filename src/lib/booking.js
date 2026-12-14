@@ -8,7 +8,8 @@
 
 const pad = (n) => String(n).padStart(2, '0')
 
-export const toKey = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+export const toKey = (date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 
 // new Date(år, måned, dag) giver lokal midnat – ingen tidszone-overraskelser
 export function fromKey(key) {
@@ -26,7 +27,7 @@ export function nightsBetween(from, to) {
   return Math.round((fromKey(to) - fromKey(from)) / (24 * 60 * 60 * 1000))
 }
 
-// "24.11.26"
+// datoformat til bookingen
 export function shortDate(key) {
   const [year, month, day] = key.split('-')
   return `${day}.${month}.${year.slice(2)}`
@@ -38,7 +39,20 @@ export function dayMonth(key) {
   return `${day}.${month}`
 }
 
-export const MONTHS = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']
+export const MONTHS = [
+  'januar',
+  'februar',
+  'marts',
+  'april',
+  'maj',
+  'juni',
+  'juli',
+  'august',
+  'september',
+  'oktober',
+  'november',
+  'december',
+]
 
 // "24. november 2026" – til skærmlæsere
 export function longDate(key) {
@@ -57,6 +71,11 @@ export function isoWeek(key) {
 }
 
 /* ---------------- Regler ---------------- */
+
+// Bruges, før man har valgt et ophold: ingen faste nætter, ankomstdage eller
+// sæson – man kan vælge alle ledige datoer. Når et ophold vælges, tjekker
+// selectStay (StayStep.jsx), om datoerne passer til det.
+export const FREE_STAY = {}
 
 // Ligger datoen i opholdets sæson? Sæsonen kan gå hen over nytår (11-01 → 03-31)
 function inSeason(stay, key) {
@@ -126,7 +145,7 @@ export function bookingLines(stay, booking, apartment = null, addons = []) {
     lines.push(
       nights === 0
         ? { qty: 1, label: stay.title, price: null } // pris kommer, når datoerne er valgt
-        : { qty: nights, label: `${stay.title} (nætter)`, price: nights * stay.pricePerNight }
+        : { qty: nights, label: `${stay.title} (nætter)`, price: nights * stay.pricePerNight },
     )
   }
 
@@ -160,7 +179,11 @@ export function weekActivities(activityWeeks, booking) {
 export function apartmentProblem(apartment, booking, apartmentBookings) {
   if (apartment.capacity < booking.guests) return `Plads til maks ${apartment.capacity} personer`
   const taken = new Set(apartmentBookings[apartment.slug] ?? [])
-  if (booking.arrival && booking.departure && !nightsAreFree(booking.arrival, booking.departure, taken)) {
+  if (
+    booking.arrival &&
+    booking.departure &&
+    !nightsAreFree(booking.arrival, booking.departure, taken)
+  ) {
     return 'Optaget i de valgte datoer'
   }
   return null
@@ -172,7 +195,14 @@ export function apartmentProblem(apartment, booking, apartmentBookings) {
 // Lukker man fanen, starter bookingen forfra.
 const STORAGE_KEY = 'nordgaarden-booking'
 
-export const emptyBooking = { stayId: null, arrival: null, departure: null, guests: 2, apartment: null, addons: {} }
+export const emptyBooking = {
+  stayId: null,
+  arrival: null,
+  departure: null,
+  guests: 2,
+  apartment: null,
+  addons: {},
+}
 
 export function loadBooking() {
   try {
