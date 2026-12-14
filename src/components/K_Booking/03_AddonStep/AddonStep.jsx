@@ -9,17 +9,24 @@ import AddonOption from './AddonOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
 import ContinueButton, { useNextLink } from '@/components/K_Booking/Komponenter/ContinueButton.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
-import { apartmentProblem, bookingLines, pickDate, saveBooking, weekActivities } from '@/lib/booking.js'
+import useAvailability from '../Komponenter/useAvailability.js'
+import {
+  apartmentProblem,
+  bookingLines,
+  pickDate,
+  saveBooking,
+  weekActivities,
+} from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
 import './AddonStep.css'
 
 export default function AddonStep({
   stays,
   apartments,
-  apartmentBookings,
+
   addons,
   activityWeeks,
-  bookedDates,
+
   specialDates,
   guestLimits,
   prevHref,
@@ -27,6 +34,10 @@ export default function AddonStep({
 }) {
   const { booking, setBooking, today, ready } = useBooking()
   const [hint, setHint] = useState('')
+
+  // Optagne datoer hentes fra Supabase (se useAvailability.js).
+  // Skal stå FØR useMemo nedenfor, som bruger bookedDates.
+  const { bookedDates, apartmentBookings } = useAvailability(apartments.length)
 
   const booked = useMemo(() => new Set(bookedDates), [bookedDates])
   const special = useMemo(() => new Map(specialDates.map((d) => [d.date, d.label])), [specialDates])
@@ -38,7 +49,10 @@ export default function AddonStep({
 
   const activities = activitiesFor(booking)
   const allAddons = [...addons, ...activities.list]
-  const isIncluded = (addon) => Boolean(stay && addon.includedName && stay.included.some((item) => item.label === addon.includedName))
+  const isIncluded = (addon) =>
+    Boolean(
+      stay && addon.includedName && stay.included.some((item) => item.label === addon.includedName),
+    )
 
   // Hver ændring rydder op: tilkøb, der ikke findes længere (fx aktiviteter fra
   // en anden uge), fjernes, og antal holdes under max
@@ -54,7 +68,9 @@ export default function AddonStep({
     const problem = apartment && apartmentProblem(apartment, next, apartmentBookings)
     if (problem) {
       setBooking({ ...next, addons: cleaned, apartment: null })
-      setHint(`${apartment.title} er fravalgt: ${problem.toLowerCase()}. Gå tilbage og vælg en ny lejlighed.`)
+      setHint(
+        `${apartment.title} er fravalgt: ${problem.toLowerCase()}. Gå tilbage og vælg en ny lejlighed.`,
+      )
     } else {
       setBooking({ ...next, addons: cleaned })
       setHint('')
@@ -105,7 +121,9 @@ export default function AddonStep({
         </h2>
 
         <h3 className="visually-hidden">Kurve og udstyr</h3>
-        <div className="addon-grid">{addons.map((addon, index) => renderOption(addon, index + 1))}</div>
+        <div className="addon-grid">
+          {addons.map((addon, index) => renderOption(addon, index + 1))}
+        </div>
 
         {activities.list.length > 0 && (
           <>

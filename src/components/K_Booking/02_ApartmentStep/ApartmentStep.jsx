@@ -8,6 +8,7 @@ import ApartmentOption from './ApartmentOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
 import ContinueButton, { useNextLink } from '@/components/K_Booking/Komponenter/ContinueButton.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
+import useAvailability from '@/components/K_Booking/Komponenter/useAvailability.js'
 import { apartmentProblem, bookingLines, pickDate, saveBooking } from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
 import './ApartmentStep.css'
@@ -15,8 +16,7 @@ import './ApartmentStep.css'
 export default function ApartmentStep({
   stays,
   apartments,
-  apartmentBookings,
-  bookedDates,
+
   specialDates,
   guestLimits,
   prevHref,
@@ -24,6 +24,10 @@ export default function ApartmentStep({
 }) {
   const { booking, setBooking, today, ready } = useBooking()
   const [hint, setHint] = useState('')
+
+  // Optagne datoer hentes fra Supabase (se useAvailability.js).
+  // Skal stå FØR useMemo nedenfor, som bruger bookedDates.
+  const { bookedDates, apartmentBookings } = useAvailability(apartments.length)
 
   const booked = useMemo(() => new Set(bookedDates), [bookedDates])
   const special = useMemo(() => new Map(specialDates.map((d) => [d.date, d.label])), [specialDates])

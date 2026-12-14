@@ -16,7 +16,11 @@ export const filters = [
 // Det, der som udgangspunkt er i en lejlighed (bruges hvis en lejlighed
 // ikke har sin egen liste)
 const standardFeatures = [
-  { icon: 'kitchen', title: 'Køkken', text: 'Fuldt udstyret køkken med de vigtigste ting, du skal bruge for at kunne lave lækker mad.' },
+  {
+    icon: 'kitchen',
+    title: 'Køkken',
+    text: 'Fuldt udstyret køkken med de vigtigste ting, du skal bruge for at kunne lave lækker mad.',
+  },
   { icon: 'shower', title: 'Badeværelse', text: '1 badeværelse' },
   { icon: 'wifi', title: 'Wi-Fi', text: 'Trådløst wifi' },
   { icon: 'coffee', title: 'Kaffemaskine', text: '1 kaffemaskine til filterkaffe' },
@@ -24,14 +28,26 @@ const standardFeatures = [
 
 export const themeIncluded = [
   { icon: 'house', title: 'Lejlighed', text: 'Vælg en lejlighed til jeres behov' },
-  { icon: 'basket', title: 'Morgenmadskurv', text: 'Morgenmadskurv med æg, marmelade og boller fra bondekonen.' },
+  {
+    icon: 'basket',
+    title: 'Morgenmadskurv',
+    text: 'Morgenmadskurv med æg, marmelade og boller fra bondekonen.',
+  },
   { icon: 'cup', title: 'Kaffe og kage', text: 'Kaffe- og kagebord ved ankomst' },
   { icon: 'linen', title: 'Sengelinned og håndklæder', text: 'Inkluderet i prisen' },
 ]
 
 export const addons = [
-  { icon: 'basket', title: 'Velkomstkurv', text: 'Vælg den rette velkomstkurv til jeres ophold under booking.' },
-  { icon: 'calendar', title: 'Aktiviteter & workshops', text: 'Tilmeld eller tilkøb særlige aktiviteter under booking.' },
+  {
+    icon: 'basket',
+    title: 'Velkomstkurv',
+    text: 'Vælg den rette velkomstkurv til jeres ophold under booking.',
+  },
+  {
+    icon: 'calendar',
+    title: 'Aktiviteter & workshops',
+    text: 'Tilmeld eller tilkøb særlige aktiviteter under booking.',
+  },
   { icon: 'bike', title: 'Cykler', text: 'Lej op til 2 elcykler under booking.' },
 ]
 
@@ -56,9 +72,15 @@ export const apartments = [
     image: '/images/lejlighed-holoftet.jpg',
     imageAlt: 'Køkken og stue med træbjælker i loftet',
     images: [
-      { src: '/images/holoftet-syd-vest-1.jpg', alt: 'Køkken og stue med træbjælker og store vinduer' },
+      {
+        src: '/images/holoftet-syd-vest-1.jpg',
+        alt: 'Køkken og stue med træbjælker og store vinduer',
+      },
       { src: '/images/holoftet-syd-vest-2.jpg', alt: 'Badeværelse med bruser og håndvask' },
-      { src: '/images/holoftet-syd-vest-3.jpg', alt: 'Soveværelse med to enkeltsenge under skråvæggen' },
+      {
+        src: '/images/holoftet-syd-vest-3.jpg',
+        alt: 'Soveværelse med to enkeltsenge under skråvæggen',
+      },
       ...imageList('holoftet-syd-vest', 8).slice(3), // TODO: billede 4–8
     ],
     capacity: 6,
@@ -69,7 +91,11 @@ export const apartments = [
     facts: ['Udsigt til marken', '1. sal', '2 værelser', '5 senge'],
     tags: ['familie', 'sydvendt', 'foerste-sal'],
     features: [
-      { icon: 'kitchen', title: 'Køkken', text: 'Fuldt udstyret køkken med de vigtigste ting, du skal bruge for at kunne lave lækker mad.' },
+      {
+        icon: 'kitchen',
+        title: 'Køkken',
+        text: 'Fuldt udstyret køkken med de vigtigste ting, du skal bruge for at kunne lave lækker mad.',
+      },
       { icon: 'bed', title: 'Senge', text: '4 enkeltmandssenge og 1 sovesofa' },
       { icon: 'shower', title: 'Badeværelse', text: '1 badeværelse' },
       { icon: 'wifi', title: 'Wi-Fi', text: 'Trådløst wifi' },
