@@ -37,7 +37,7 @@ const allStays = [
     id: 'almindeligt',
     title: 'Almindeligt ophold',
     theme: false,
-    image: '/images/ophold-almindeligt.jpg',
+    image: '/Stemningsbilleder/Inde/IMG_0919 2.webp',
     imageAlt: 'Hovedpude og sengegavl i en af lejlighederne',
     summary:
       'Her kan du helt selv styre og skræddersy det perfekte ophold for dig. Du skal blot vælge en dato, lejlighed og antal gæster – og så nyde roen ved naturen.',
@@ -55,14 +55,15 @@ const allStays = [
     id: 'venneophold',
     title: 'Venneophold',
     theme: true,
-    image: '/images/ophold-venner.jpg',
+    image: '/Stemningsbilleder/Inde/IMG_0980 2.webp',
     imageAlt: 'En åben bog og en kop kaffe på et træbord',
     lead: 'Trænger du og en ven til en lille pause fra den travle hverdag?',
     body: [
       'Måske ville en tur på landet, omgivet af rolige omgivelser, natur, dyr og stilhed være noget for jer.',
       'På et venindeophold er der mulighed for et program, der passer til jer. Måske vil I fordybe jer i noget kreativt eller ud på en vandretur?',
     ],
-    summary: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
+    summary:
+      'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
     priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
@@ -71,8 +72,14 @@ const allStays = [
     page: {
       quote: 'Trænger du og dine venner til et afbræk med hyggelige stunder og tid til hinanden?',
       images: {
-        back: { src: '/images/venneophold-bog-farve.jpg', alt: 'Åben bog på et bord med et strikket sjal over stoleryggen' },
-        front: { src: '/images/venneophold-bog-sh.jpg', alt: 'Åben bog og en kop kaffe i sort-hvid' },
+        back: {
+          src: '/images/venneophold-bog-farve.jpg',
+          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+        },
+        front: {
+          src: '/images/venneophold-bog-sh.jpg',
+          alt: 'Åben bog og en kop kaffe i sort-hvid',
+        },
       },
       lead: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
       body: [
@@ -92,13 +99,25 @@ const allStays = [
       plans: [
         {
           name: 'Kreativitet og hygge',
-          image: '/images/plan-kreativ.jpg',
+          image: '/Aktiviter/Efteraar/strik_kaffe.webp',
           imageAlt: 'Entré med bænk, tæppe og gummistøvler',
           items: [
-            { title: 'Fredag: Ankomst', text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.' },
-            { title: 'Lørdag: Kreativ formiddag', text: 'Kl. 10 finder vi de kreative materialer frem. Fordyb jer i et lille projekt med plads til idéer, samtaler og hyggeligt samvær.' },
-            { title: 'Lørdag: Hygge og håndarbejde', text: 'Kl. 16 fortsætter vi med håndarbejde og rolige kreative sysler. Nyd en hyggelig stund sammen i jeres eget tempo.' },
-            { title: 'Søndag: Afrejse', text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.' },
+            {
+              title: 'Fredag: Ankomst',
+              text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.',
+            },
+            {
+              title: 'Lørdag: Kreativ formiddag',
+              text: 'Kl. 10 finder vi de kreative materialer frem. Fordyb jer i et lille projekt med plads til idéer, samtaler og hyggeligt samvær.',
+            },
+            {
+              title: 'Lørdag: Hygge og håndarbejde',
+              text: 'Kl. 16 fortsætter vi med håndarbejde og rolige kreative sysler. Nyd en hyggelig stund sammen i jeres eget tempo.',
+            },
+            {
+              title: 'Søndag: Afrejse',
+              text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+            },
           ],
         },
         {
@@ -107,10 +126,22 @@ const allStays = [
           image: '/images/plan-outdoor.jpg',
           imageAlt: 'Sti gennem naturen ved fjorden',
           items: [
-            { title: 'Fredag: Ankomst', text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.' },
-            { title: 'Lørdag: Vandretur', text: 'Kl. 10 går vi en tur langs fjorden og gennem naturen omkring Nordgården.' },
-            { title: 'Lørdag: Bål og aftenhygge', text: 'Kl. 18 tænder vi op i bålstedet. Tag en trøje med og nyd aftenen udenfor.' },
-            { title: 'Søndag: Afrejse', text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.' },
+            {
+              title: 'Fredag: Ankomst',
+              text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.',
+            },
+            {
+              title: 'Lørdag: Vandretur',
+              text: 'Kl. 10 går vi en tur langs fjorden og gennem naturen omkring Nordgården.',
+            },
+            {
+              title: 'Lørdag: Bål og aftenhygge',
+              text: 'Kl. 18 tænder vi op i bålstedet. Tag en trøje med og nyd aftenen udenfor.',
+            },
+            {
+              title: 'Søndag: Afrejse',
+              text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+            },
           ],
         },
       ],
@@ -126,7 +157,7 @@ const allStays = [
     id: 'outdoor',
     title: 'Outdoor ophold',
     theme: true,
-    image: '/images/ophold-outdoor.jpg',
+    image: '/Natur/tur på Skuldelev ås.webp',
     imageAlt: 'Sti gennem naturen ved vandet',
     lead: 'Frisk luft, vandreture og bål.',
     body: ['Kom ud i naturen omkring Nordgården og slut dagen af ved bålstedet.'],
@@ -144,11 +175,12 @@ const allStays = [
     id: 'parophold',
     title: 'Parophold',
     theme: true,
-    image: '/images/ophold-par.jpg',
+    image: 'public/Aktiviter/Vinter/gameNight.webp',
     imageAlt: 'To glas vin og levende lys på et bord',
     lead: 'Tid til hinanden – langt fra hverdagen.',
     body: ['En rolig weekend for to med god mad, gåture og hygge.'],
-    summary: 'Tid til hinanden – langt fra hverdagen. En rolig weekend for to med god mad, gåture og hygge.',
+    summary:
+      'Tid til hinanden – langt fra hverdagen. En rolig weekend for to med god mad, gåture og hygge.',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
     priceNote: '',
@@ -165,7 +197,9 @@ const allStays = [
     image: '/images/ophold-bondegaard.jpg',
     imageAlt: 'Et får bliver fodret med hånden',
     lead: 'Tag familien under armen og nyd en ferie i bondekonens tegn.',
-    body: ['Med et fuldt program skal I ikke forholde jer til andet end indtjekning – resten klarer bondekonen.'],
+    body: [
+      'Med et fuldt program skal I ikke forholde jer til andet end indtjekning – resten klarer bondekonen.',
+    ],
     summary:
       'Tag familien under armen og nyd en ferie i bondekonens tegn. Med et fuldt program, hvor du ikke skal forholde dig til andet end ind- og udtjekning.',
     included: [breakfast, linen, apartment, program],
@@ -196,8 +230,14 @@ const allStays = [
           imageAlt: 'Ponyer der græsser',
           items: [
             { title: 'Fredag: Ankomst', text: 'Kaffe og kage kl. 16 i gården.' },
-            { title: 'Lørdag: Fodring af dyr', text: 'Kl. 10 bliver bondegårdsdyrene fodret. Kom med ud, fodr dyrene og hils på gårdens mange pelsede beboere.' },
-            { title: 'Søndag: Afrejse', text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.' },
+            {
+              title: 'Lørdag: Fodring af dyr',
+              text: 'Kl. 10 bliver bondegårdsdyrene fodret. Kom med ud, fodr dyrene og hils på gårdens mange pelsede beboere.',
+            },
+            {
+              title: 'Søndag: Afrejse',
+              text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+            },
           ],
         },
       ],
@@ -213,11 +253,12 @@ const allStays = [
     id: 'digital-detox',
     title: 'Digital detox',
     theme: true,
-    image: '/images/ophold-detox.jpg',
+    image: '/Stemningsbilleder/Inde/P1012718.webp',
     imageAlt: 'Gummistøvler foran en pejs',
     lead: 'Læg telefonen og find roen på landet.',
     body: ['En weekend uden skærme – med natur, dyr og tid til at være til stede.'],
-    summary: 'Læg telefonen og find roen på landet. En weekend uden skærme – med natur, dyr og tid til at være til stede.',
+    summary:
+      'Læg telefonen og find roen på landet. En weekend uden skærme – med natur, dyr og tid til at være til stede.',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
     priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',

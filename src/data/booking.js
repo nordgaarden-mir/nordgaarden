@@ -13,7 +13,7 @@ export const addons = [
   {
     id: 'morgenmadskurv',
     title: 'Morgenmadskurv',
-    image: '/images/booking/tilkob-morgenmad.jpg',
+    image: '/Tilbudspakker/IMG_0827 2.webp',
     imageAlt: 'Kurv med æg, smør og brød',
     text: 'Tilkøb en morgenmadskurv og kom ned og hent den hos bondekonen mellem kl. 8:00 og 10:00.',
     note: basketNote,
