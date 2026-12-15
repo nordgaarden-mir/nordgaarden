@@ -46,7 +46,9 @@ const { href, title, image, imageAlt } = Astro.props
     position: relative;
     z-index: 1;
   }
-
+  .card:hover .card__title {
+    text-decoration: underline;
+  }
   .card:hover .card__image {
     transform: scale(1.04);
   }
