@@ -20,9 +20,15 @@
 }
 
 .stay-detail__link {
+  justify-self: start; /* kun så bred som teksten */
+
   margin-top: 0.5rem;
   text-underline-offset: 0.15em;
   text-decoration-thickness: 1px;
+}
+/* linje under bliver en smule tykkere ved hover over  */
+.stay-detail__link:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* tone="red": rød titel og link (på lys baggrund, forsiden) */
