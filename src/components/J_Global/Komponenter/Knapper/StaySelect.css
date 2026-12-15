@@ -1,0 +1,72 @@
+/* Dropdown til at vælge ophold. Bruges på forsiden (StaySection.jsx)
+   og på opholdssiderne (C_Ophold/02_StaySection/StaySection.astro). */
+
+.stay-select {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stay-select__label {
+  font-size: 20px;
+  color: var(--color-contrast-red);
+}
+
+.stay-select__field {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 2px solid var(--color-contrast-red);
+  color: var(--color-contrast-red);
+}
+
+.stay-select__field::after {
+  content: '';
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+.stay-select__select {
+  flex: 1;
+  appearance: none;
+  padding: 0.5rem 2rem 0.5rem 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font-family: var(--font-raleway);
+  font-size: 16px;
+  text-align: right;
+  text-align-last: right;
+  cursor: pointer;
+}
+
+.stay-select__select:focus-visible {
+  outline: 2px solid var(--color-contrast-red);
+  outline-offset: 4px;
+}
+
+.stay-select__select option {
+  background-color: var(--color-main-sand);
+  color: var(--color-contrast-red);
+}
+
+/* ---------- Lys variant opholdssiden - mørk baggrund---------- */
+.stay-select--light .stay-select__label,
+.stay-select--light .stay-select__field {
+  color: var(--color-main-sand);
+}
+
+.stay-select--light .stay-select__field {
+  border-bottom-color: var(--color-main-sand);
+}
+
+.stay-select--light .stay-select__select:focus-visible {
+  outline-color: var(--color-main-sand);
+}
