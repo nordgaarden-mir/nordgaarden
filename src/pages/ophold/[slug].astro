@@ -1,6 +1,5 @@
 ---
-// Én skabelon → én side pr. ophold med "page" i src/data/ophold.js
-// (/ophold/venneophold, /ophold/bondegaardsferie …)
+
 import Layout from '@/layouts/Layout.astro'
 import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
 import StaySection from '@/components/C_Ophold/02_StaySection/StaySection.astro'
@@ -13,8 +12,7 @@ import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
 import ImageGallery from '@/components/J_Global/Komponenter/Billeder/ImageGallery.astro'
 import { stayPages } from '@/data/ophold.js'
 
-// Astro bygger siderne på forhånd, så den skal vide hvilke slugs der findes.
-// "props" sendes med til siden, så vi ikke skal finde opholdet igen.
+
 export function getStaticPaths() {
   return stayPages.map((stay) => ({
     params: { slug: stay.id },

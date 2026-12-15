@@ -9,6 +9,7 @@
 import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
 import Chip from '@/components/J_Global/Komponenter/Knapper/Chip.astro'
 import Timeline from '@/components/J_Global/Komponenter/Lister/Timeline.astro'
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
 
 interface Plan {
   name: string
@@ -72,10 +73,12 @@ const id = `plan-${Math.random().toString(36).slice(2, 8)}`
     }
 
     {
-      showNote && (
+           showNote && (
         <div class="plan__note">
+          <TextLink href="/aktiviteter" color="dark">Se planlagte aktiviteter her</TextLink>
           <p class="text-body caps">Tilkøb aktivitetsplan når du booker</p>
           <p class="text-body plan__note-red">OBS. Ophold kan sagtens bookes uden aktivitetsplan</p>
+          
         </div>
       )
     }
