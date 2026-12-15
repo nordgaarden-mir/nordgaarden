@@ -41,3 +41,6 @@
 .stay-detail--light .stay-detail__link {
   color: var(--color-main-sand);
 }
+.stay-detail--light .stay-detail__link:hover {
+  color: var(--color-contrast-red);
+}
