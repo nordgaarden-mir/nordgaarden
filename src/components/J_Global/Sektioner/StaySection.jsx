@@ -5,6 +5,7 @@ import { useId, useState } from 'react'
 import StayDetail from '@/components/J_Global/Komponenter/Kort/StayDetail.jsx'
 import NumberList from '@/components/J_Global/Komponenter/Lister/NumberList.jsx'
 import './StaySection.css'
+import '@/components/J_Global/Komponenter/Knapper/StaySelect.css'
 
 export default function StaySection({
   stays,

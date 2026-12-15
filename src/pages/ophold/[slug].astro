@@ -24,7 +24,7 @@ export function getStaticPaths() {
 
 const { stay } = Astro.props
 const page = stay.page
-const otherStays = stayPages.filter((other) => other.id !== stay.id)
+
 ---
 
 <Layout title={`${stay.title} – Nordgården`} headerOverlay>
@@ -36,7 +36,7 @@ const otherStays = stayPages.filter((other) => other.id !== stay.id)
     link={{ href: '/booking', label: 'Book ophold' }}
   />
 
-  <StaySection stay={stay} otherStays={otherStays} />
+ <StaySection stay={stay} stays={stayPages} />
 
   <!-- Inkluderet i et ophold -->
   <section class="included" id="inkluderet">

@@ -48,7 +48,65 @@ const allStays = [
     arrivalDays: null,
     season: null,
     minGuests: 1,
-    page: null,
+    page: {
+      quote: 'Trænger du og dine venner til et afbræk med hyggelige stunder og tid til hinanden?',
+      images: {
+        back: {
+          src: '/images/venneophold-bog-farve.jpg',
+          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+        },
+        front: {
+          src: '/images/venneophold-bog-sh.jpg',
+          alt: 'Åben bog og en kop kaffe i sort-hvid',
+        },
+      },
+      lead: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
+      body: [
+        'Fordyb jer i noget kreativt, gå en tur i naturen eller sammensæt et program, der passer til jer.',
+        'Se de to typer venneophold, vi tilbyder, længere nede på siden.',
+      ],
+      booking: {
+        title: 'Hvornår kan det bookes?',
+        image: '/images/venneophold-stoevler.jpg',
+        imageAlt: 'Gummistøvler og et glas hvidvin på en terrasse',
+        lead: 'Venneweekender kan bookes fra 1. november til 31. marts og er altid 2 overnatninger for minimum 2 personer.',
+        body: [
+          'Hvis man vil forlænge eller forkorte sit ophold, kan man lave en forespørgsel hos bondekonen, inden man booker. Ellers er udgangspunktet for denne type ophold en weekend.',
+          'Ankomst fredag kl. 15 og udtjek søndag kl. 10.',
+        ],
+      },
+      plans: [
+        {
+          name: 'Kreativitet og hygge',
+          image: '/Aktiviter/Efteraar/strik_kaffe.webp',
+          imageAlt: 'Entré med bænk, tæppe og gummistøvler',
+          items: [
+            {
+              title: 'Fredag: Ankomst',
+              text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.',
+            },
+            {
+              title: 'Lørdag: Kreativ formiddag',
+              text: 'Kl. 10 finder vi de kreative materialer frem. Fordyb jer i et lille projekt med plads til idéer, samtaler og hyggeligt samvær.',
+            },
+            {
+              title: 'Lørdag: Hygge og håndarbejde',
+              text: 'Kl. 16 fortsætter vi med håndarbejde og rolige kreative sysler. Nyd en hyggelig stund sammen i jeres eget tempo.',
+            },
+            {
+              title: 'Søndag: Afrejse',
+              text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+            },
+          ],
+        },
+      ],
+      // TODO: Galleriet er kopieret fra Venneophold – vælg billeder til dette ophold
+      gallery: [
+        { src: '/images/galleri-kort.jpg', alt: 'Venner spiller kort ved levende lys' },
+        { src: '/images/galleri-strik.jpg', alt: 'Strikkepinde i hvidt garn' },
+        { src: '/images/galleri-kaffe.jpg', alt: 'Kop kaffe på et ternet tæppe' },
+      ],
+    },
   },
 
   {
@@ -168,14 +226,52 @@ const allStays = [
     priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
     ...weekend,
     season: null,
-    page: null,
+    page: {
+      quote: 'Tag familien under armen og nyd en ferie i bondekonens tegn.',
+      images: {
+        back: { src: '/images/familie-faar.jpg', alt: 'Et får bliver fodret med hånden' },
+        front: { src: '/images/familie-heste.jpg', alt: 'To heste ved hegnet' },
+      },
+      lead: 'Med et fuldt program skal I ikke forholde jer til andet end indtjekning.',
+      body: ['Fodr dyrene, hils på gårdens mange pelsede beboere og nyd roen på landet.'],
+      booking: {
+        title: 'Hvornår kan det bookes?',
+        image: '/images/familie-stald.jpg',
+        imageAlt: 'Børn i gummistøvler på gårdspladsen',
+        lead: 'Bondegårdsferie kan bookes i sommerferien.',
+        body: ['Kontakt bondekonen, hvis I har spørgsmål til datoer eller antal gæster.'],
+      },
+      plans: [
+        {
+          name: 'Bondegårdsweekend',
+          image: '/images/plan-bondegaard.jpg',
+          imageAlt: 'Ponyer der græsser',
+          items: [
+            { title: 'Fredag: Ankomst', text: 'Kaffe og kage kl. 16 i gården.' },
+            {
+              title: 'Lørdag: Fodring af dyr',
+              text: 'Kl. 10 bliver bondegårdsdyrene fodret. Kom med ud, fodr dyrene og hils på gårdens mange pelsede beboere.',
+            },
+            {
+              title: 'Søndag: Afrejse',
+              text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+            },
+          ],
+        },
+      ],
+      gallery: [
+        { src: '/images/galleri-hund.jpg', alt: 'Gårdens sorte labrador' },
+        { src: '/images/galleri-faar.jpg', alt: 'Sort får på marken' },
+        { src: '/images/galleri-pejs.jpg', alt: 'Gummistøvler foran pejsen' },
+      ],
+    },
   },
 
   {
-    id: 'parophold',
-    title: 'Parophold',
+    id: 'ro-til-to',
+    title: 'Ro til to',
     theme: true,
-    image: 'public/Aktiviter/Vinter/gameNight.webp',
+    image: '/Aktiviter/Vinter/gameNight.webp',
     imageAlt: 'To glas vin og levende lys på et bord',
     lead: 'Tid til hinanden – langt fra hverdagen.',
     body: ['En rolig weekend for to med god mad, gåture og hygge.'],
@@ -186,7 +282,62 @@ const allStays = [
     priceNote: '',
     ...weekend,
     season: null,
-    page: null,
+    page: {
+      quote: 'Kom en tur ud på landet og ny hinadens selskab i ro og fred.',
+      images: {
+        back: {
+          src: '/images/venneophold-bog-farve.jpg',
+          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+        },
+        front: {
+          src: '/images/venneophold-bog-sh.jpg',
+          alt: 'Åben bog og en kop kaffe i sort-hvid',
+        },
+      },
+      lead: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
+      body: ['Ro til to er et ophold for jer, som vil nyde hinandens selskab og roen på landet.'],
+      booking: {
+        title: 'Hvornår kan det bookes?',
+        image: '/images/venneophold-stoevler.jpg',
+        imageAlt: 'Gummistøvler og et glas hvidvin på en terrasse',
+        lead: 'Venneweekender kan bookes fra 1. november til 31. marts og er altid 2 overnatninger for minimum 2 personer.',
+        body: [
+          'Hvis man vil forlænge eller forkorte sit ophold, kan man lave en forespørgsel hos bondekonen, inden man booker. Ellers er udgangspunktet for denne type ophold en weekend.',
+          'Ankomst fredag kl. 15 og udtjek søndag kl. 10.',
+        ],
+      },
+      plans: [
+        {
+          name: 'Kreativitet og hygge',
+          image: '/Aktiviter/Efteraar/strik_kaffe.webp',
+          imageAlt: 'Entré med bænk, tæppe og gummistøvler',
+          items: [
+            {
+              title: 'Fredag: Ankomst',
+              text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.',
+            },
+            {
+              title: 'Lørdag: Kreativ formiddag',
+              text: 'Kl. 10 finder vi de kreative materialer frem. Fordyb jer i et lille projekt med plads til idéer, samtaler og hyggeligt samvær.',
+            },
+            {
+              title: 'Lørdag: Hygge og håndarbejde',
+              text: 'Kl. 16 fortsætter vi med håndarbejde og rolige kreative sysler. Nyd en hyggelig stund sammen i jeres eget tempo.',
+            },
+            {
+              title: 'Søndag: Afrejse',
+              text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+            },
+          ],
+        },
+      ],
+      // TODO: Galleriet er kopieret fra Venneophold – vælg billeder til dette ophold
+      gallery: [
+        { src: '/images/galleri-kort.jpg', alt: 'Venner spiller kort ved levende lys' },
+        { src: '/images/galleri-strik.jpg', alt: 'Strikkepinde i hvidt garn' },
+        { src: '/images/galleri-kaffe.jpg', alt: 'Kop kaffe på et ternet tæppe' },
+      ],
+    },
   },
 
   {
@@ -206,7 +357,6 @@ const allStays = [
     price: 3500,
     priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
     ...weekend,
-    // TODO: Den præcise sommerperiode
     season: { from: '06-26', to: '08-09', label: 'sommerferien (26. juni – 9. august)' },
     page: {
       quote: 'Tag familien under armen og nyd en ferie i bondekonens tegn.',
@@ -264,7 +414,65 @@ const allStays = [
     priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
     ...weekend,
     season: null,
-    page: null,
+    page: {
+      quote: 'Trænger du og dine venner til et afbræk med hyggelige stunder og tid til hinanden?',
+      images: {
+        back: {
+          src: '/images/venneophold-bog-farve.jpg',
+          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+        },
+        front: {
+          src: '/images/venneophold-bog-sh.jpg',
+          alt: 'Åben bog og en kop kaffe i sort-hvid',
+        },
+      },
+      lead: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
+      body: [
+        'Fordyb jer i noget kreativt, gå en tur i naturen eller sammensæt et program, der passer til jer.',
+        'Se de to typer venneophold, vi tilbyder, længere nede på siden.',
+      ],
+      booking: {
+        title: 'Hvornår kan det bookes?',
+        image: '/images/venneophold-stoevler.jpg',
+        imageAlt: 'Gummistøvler og et glas hvidvin på en terrasse',
+        lead: 'Venneweekender kan bookes fra 1. november til 31. marts og er altid 2 overnatninger for minimum 2 personer.',
+        body: [
+          'Hvis man vil forlænge eller forkorte sit ophold, kan man lave en forespørgsel hos bondekonen, inden man booker. Ellers er udgangspunktet for denne type ophold en weekend.',
+          'Ankomst fredag kl. 15 og udtjek søndag kl. 10.',
+        ],
+      },
+      plans: [
+        {
+          name: 'Kreativitet og hygge',
+          image: '/Aktiviter/Efteraar/strik_kaffe.webp',
+          imageAlt: 'Entré med bænk, tæppe og gummistøvler',
+          items: [
+            {
+              title: 'Fredag: Ankomst',
+              text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.',
+            },
+            {
+              title: 'Lørdag: Kreativ formiddag',
+              text: 'Kl. 10 finder vi de kreative materialer frem. Fordyb jer i et lille projekt med plads til idéer, samtaler og hyggeligt samvær.',
+            },
+            {
+              title: 'Lørdag: Hygge og håndarbejde',
+              text: 'Kl. 16 fortsætter vi med håndarbejde og rolige kreative sysler. Nyd en hyggelig stund sammen i jeres eget tempo.',
+            },
+            {
+              title: 'Søndag: Afrejse',
+              text: 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+            },
+          ],
+        },
+      ],
+      // TODO: Galleriet er kopieret fra Venneophold – vælg billeder til dette ophold
+      gallery: [
+        { src: '/images/galleri-kort.jpg', alt: 'Venner spiller kort ved levende lys' },
+        { src: '/images/galleri-strik.jpg', alt: 'Strikkepinde i hvidt garn' },
+        { src: '/images/galleri-kaffe.jpg', alt: 'Kop kaffe på et ternet tæppe' },
+      ],
+    },
   },
 ]
 

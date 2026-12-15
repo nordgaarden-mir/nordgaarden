@@ -1,6 +1,4 @@
-/* Fælles styles til "pille"-knapper.
-   Bruges af både Chip.astro (faner, dropdown) og Chip.jsx (filtre i React),
-   så de altid ser ens ud. */
+/* fælles style til alle pileknapper */
 
 .chip {
   display: inline-flex;

@@ -3,13 +3,14 @@
 // StayDetail er en React-komponent, men her har den ingen client:-direktiv,
 // så den bliver bare lavet om til almindelig HTML (ingen JavaScript).
 import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
-import Chip from '@/components/J_Global/Komponenter/Knapper/Chip.astro'
+import '@/components/J_Global/Komponenter/Knapper/StaySelect.css'
 import ImageStack from '@/components/J_Global/Komponenter/Billeder/ImageStack.astro'
 import StayDetail from '@/components/J_Global/Komponenter/Kort/StayDetail.jsx'
 import ShowMore from '@/components/B_Forside/02_IntroSection/ShowMore.astro'
 
 interface Props {
   stay: {
+    id: string
     title: string
     priceText: string
     priceNote: string
@@ -20,10 +21,12 @@ interface Props {
       body: string[]
     }
   }
-  otherStays: { id: string; title: string }[]
+  stays: { id: string; title: string }[]
 }
 
-const { stay, otherStays } = Astro.props
+const { stay, stays } = Astro.props
+// Nummeret ved siden af dropdownen (01, 02 …), som på forsiden
+const number = String(stays.findIndex((s) => s.id === stay.id) + 1).padStart(2, '0')
 const { page } = stay
 ---
 
@@ -32,19 +35,20 @@ const { page } = stay
     <div class="stay-page__top">
       <SectionTitle as="h2">{stay.title}</SectionTitle>
 
-      {
-        otherStays.length > 0 && (
-          <Chip variant="dropdown" label="Se et andet ophold">
-            <ul>
-              {otherStays.map((other) => (
-                <li>
-                  <a href={`/ophold/${other.id}`}>{other.title}</a>
-                </li>
-              ))}
-            </ul>
-          </Chip>
-        )
-      }
+      <!-- Samme dropdown som på forsiden – her åbner et valg opholdets side -->
+      <div class="stay-select stay-select--light">
+        <label class="stay-select__label" for="stay-select">Se et andet ophold</label>
+        <div class="stay-select__field">
+          <span class="text-number stay-select__number" aria-hidden="true">{number}</span>
+          <select id="stay-select" class="stay-select__select caps" data-stay-select>
+            {stays.map((s) => (
+              <option value={`/ophold/${s.id}`} selected={s.id === stay.id}>
+                {s.title}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
     </div>
 
     <div class="stay-page__grid">
@@ -62,6 +66,14 @@ const { page } = stay
     <ShowMore href="#inkluderet" label="Se hvad der er inkluderet" />
   </div>
 </section>
+
+<script>
+  // Når man vælger et andet ophold, åbnes dets side
+  const select = document.querySelector<HTMLSelectElement>('[data-stay-select]')
+  select?.addEventListener('change', () => {
+    window.location.href = select.value
+  })
+</script>
 
 <style>
   .stay-page__inner {
@@ -93,17 +105,14 @@ const { page } = stay
   /* Mobil: titel og "Se et andet ophold" på samme linje, som i designet */
   @media (max-width: 600px) {
     .stay-page__top {
+      flex-wrap: nowrap;
+      align-items: flex-end;
       gap: 1rem;
     }
 
     .stay-page__top :global(h2) {
+      min-width:0;
       font-size: 36px;
-    }
-
-    .stay-page__top :global(.chip) {
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
-      font-size: 12px;
     }
   }
 </style>
