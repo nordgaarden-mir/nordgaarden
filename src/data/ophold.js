@@ -37,7 +37,7 @@ const allStays = [
     id: 'almindeligt',
     title: 'Almindeligt ophold',
     theme: false,
-    image: '/Stemningsbilleder/Inde/IMG_0919 2.webp',
+    image: '/Stemningsbilleder/Inde/sengmgulteppe.webp',
     imageAlt: 'Hovedpude og sengegavl i en af lejlighederne',
     summary:
       'Her kan du helt selv styre og skræddersy det perfekte ophold for dig. Du skal blot vælge en dato, lejlighed og antal gæster – og så nyde roen ved naturen.',
@@ -55,7 +55,7 @@ const allStays = [
     id: 'venneophold',
     title: 'Venneophold',
     theme: true,
-    image: '/Stemningsbilleder/Inde/IMG_0980 2.webp',
+    image: '/Stemningsbilleder/Inde/aktivspilogvin3.webp',
     imageAlt: 'En åben bog og en kop kaffe på et træbord',
     lead: 'Trænger du og en ven til en lille pause fra den travle hverdag?',
     body: [
@@ -253,7 +253,7 @@ const allStays = [
     id: 'digital-detox',
     title: 'Digital detox',
     theme: true,
-    image: '/Stemningsbilleder/Inde/P1012718.webp',
+    image: '/Stemningsbilleder/Inde/bogogstol.webp',
     imageAlt: 'Gummistøvler foran en pejs',
     lead: 'Læg telefonen og find roen på landet.',
     body: ['En weekend uden skærme – med natur, dyr og tid til at være til stede.'],
