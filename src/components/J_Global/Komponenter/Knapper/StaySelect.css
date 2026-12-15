@@ -3,7 +3,7 @@
 
 .stay-select {
   display: grid;
-  gap: 0.75rem;
+  gap: 0rem;
 }
 
 .stay-select__label {
@@ -69,4 +69,29 @@
 
 .stay-select--light .stay-select__select:focus-visible {
   outline-color: var(--color-main-sand);
+}
+
+/* ---------- Mindre dropdow på mobil - opholdsside --------- */
+@media (max-width: 600px) {
+  .stay-select--light {
+    gap: 0.25rem;
+  }
+
+  .stay-select--light .stay-select__label {
+    font-size: 14px;
+    justify-self: end;
+  }
+
+  .stay-select--light .stay-select__number {
+    font-size: 24px;
+  }
+
+  .stay-select--light .stay-select__field {
+    gap: 0.5rem;
+  }
+
+  .stay-select--light .stay-select__select {
+    padding-right: 1.5rem;
+    field-sizing: content;
+  }
 }
