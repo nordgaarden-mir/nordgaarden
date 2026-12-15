@@ -11,7 +11,7 @@ export const experiences = [
   {
     title: 'Dagsaktiviteter',
     text: 'Deltag i Nordgårdens daglige drift, eller planlagte workshops.',
-    image: '/Stemningsbilleder/Ude/IMG_1536.webp',
+    image: '/Stemningsbilleder/Ude/aeghentningmbarn.webp',
     imageAlt: 'Nordgårdens hvide stuehus med rødt tag',
     href: '/aktiviteter',
   },
@@ -59,10 +59,10 @@ export const reviews = [
 ]
 
 export const collageImages = [
-  { area: 'book', src: '/Stemningsbilleder/Inde/IMG_0985.webp', alt: '' },
-  { area: 'cat', src: '/Stemningsbilleder/Ude/IMG_7289.webp', alt: '' },
-  { area: 'horses', src: '/Stemningsbilleder/Inde/IMG_0776.webp', alt: '' },
+  { area: 'book', src: '/Stemningsbilleder/Inde/aktivspilogvin4.webp', alt: '' },
+  { area: 'cat', src: '/Stemningsbilleder/Ude/vinterbadning.webp', alt: '' },
+  { area: 'horses', src: '/Stemningsbilleder/Inde/fodder1.webp', alt: '' },
   { area: 'knit', src: '/Aktiviter/Sommer/pandekager.webp', alt: '' },
-  { area: 'coffee', src: '/Stemningsbilleder/Inde/IMG_1034.webp', alt: '' },
+  { area: 'coffee', src: '/Stemningsbilleder/Inde/kaffeiskoed.webp', alt: '' },
   { area: 'candles', src: '/Bondegaard/Dyr/shaunTheSheep_selfie.webp', alt: '' },
 ]
