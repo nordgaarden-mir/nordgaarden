@@ -18,17 +18,53 @@ export default function Accordion({ items, variant = 'default' }) {
               {String(index + 1).padStart(2, '0')}
             </span>
             <span className="accordion__title">{item.title}</span>
-            <svg className="accordion__icon" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true">
+            <svg
+              className="accordion__icon"
+              width="14"
+              height="8"
+              viewBox="0 0 14 8"
+              aria-hidden="true"
+            >
               <path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           </summary>
 
           <div className="accordion__content">
-            <p className="text-body">{item.text}</p>
-            {item.link && (
-              <a className="text-link accordion__link" href={item.link.href}>
-                {item.link.label}
-              </a>
+            {/* STYLING FOR FAQ TEKST opstilling og under*/}
+            {item.steps ? (
+              // Trappe: ét element pr. linje. --step er linjens nummer og bruges i CSS
+              <p className="text-body accordion__steps">
+                {item.text
+                  .split('\n')
+                  .filter((line) => line.trim() !== '')
+                  .map((line, lineIndex) => (
+                    <span
+                      // Nu kan teksten både have en undertitel og have trappe trin
+                      className={`accordion__line${line.trim().startsWith('# ') ? ' accordion__heading' : ''}`}
+                      style={{ '--step': lineIndex }}
+                      key={lineIndex}
+                    >
+                      {line.trim().replace(/^# /, '')}
+                    </span>
+                  ))}
+              </p>
+            ) : (
+              <p className="text-body">
+                {/* En linje, der starter med "# ", bliver til en lille titel */}
+                {item.text
+                  .trim()
+                  .split('\n')
+                  .map((line) => line.trim())
+                  .map((line, lineIndex) =>
+                    line.startsWith('# ') ? (
+                      <strong className="accordion__heading" key={lineIndex}>
+                        {line.slice(2)}
+                      </strong>
+                    ) : (
+                      `${line}\n`
+                    ),
+                  )}
+              </p>
             )}
           </div>
         </details>
