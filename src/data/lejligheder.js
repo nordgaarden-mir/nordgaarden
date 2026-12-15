@@ -69,7 +69,7 @@ export const apartments = [
     title: 'Høloftet syd/vest',
     description:
       'Høloftet syd/vest er den perfekte lejlighed til total afslapning og ro. Nyd udsigten til bondekonens have og de smukke træer, som omkranser Nordgården. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
-    image: 'Lejligheder/Hoeloftet_NordOest/hoeloftet_nord_living.webp',
+    image: '/Lejligheder/Hoeloftet_sydvest/IMG_7515.JPEG',
     imageAlt: 'Køkken og stue med træbjælker i loftet',
     images: [
       {
