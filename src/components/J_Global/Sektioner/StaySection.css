@@ -144,7 +144,8 @@
     width: calc(100% + 2 * var(--gutter));
     max-width: none;
     margin-inline: calc(-1 * var(--gutter));
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     border: 0;
+    object-position: 50% 30%;
   }
 }
