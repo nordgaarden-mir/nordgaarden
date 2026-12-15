@@ -44,10 +44,6 @@
   text-align: right;
 }
 
-.accordion__content .text-body {
-  max-width: 60ch;
-}
-
 .accordion__link {
   font-size: 26px;
   text-underline-offset: 0.15em;
@@ -64,6 +60,11 @@
   }
 }
 
+.accordion__content .text-body {
+  max-width: 60ch;
+  white-space: pre-line; /* viser linjeskift fra faq.js */
+}
+
 /* ---------- Compact (FAQ) ---------- */
 .accordion--compact .accordion__summary {
   padding: 1.25rem 0.5rem 0.4rem 1.5rem;
@@ -76,7 +77,9 @@
 }
 
 .accordion--compact .accordion__content {
-  padding: 0.75rem 0.5rem 1.5rem;
+  justify-items: start;
+  padding: 0.75rem 0.5rem 1.5rem 50%; /* 50% = starter på midten */
+  text-align: left;
 }
 
 /* Det åbne spørgsmål: rødt nummer og rød streg, som i designet.
@@ -105,22 +108,36 @@
   color: var(--color-contrast-red);
 }
 
-/* Mobil (FAQ): spørgsmål og svar står til venstre ved siden af nummeret,
-   som i mobildesignet */
-@media (max-width: 600px) {
-  .accordion--compact .accordion__summary {
-    align-items: end;
-    padding: 1rem 0.25rem 0.4rem 0.5rem;
-  }
+/* Lille titel inde i et svar for FAQ*/
+.accordion__heading {
+  display: block; /* egen linje */
+  font-weight: 600;
+}
 
-  .accordion--compact .accordion__title {
-    font-size: 15px;
-    text-align: left;
-  }
+.accordion__line {
+  display: block;
+}
 
+/* Computer + tablet (FAQ) TRAPPETRIN TEXT */
+@media (min-width: 601px) {
+  /* Almindeligt svar: blok mod højre side under spørgsmålet */
   .accordion--compact .accordion__content {
-    justify-items: start;
-    padding: 0.75rem 0.5rem 1.25rem;
+    padding-right: calc(2rem + 14px); /* slutter før pilen, ligesom spørgsmålet */
+  }
+
+  .accordion--compact .accordion__content .text-body {
+    width: min(100%, 30rem);
     text-align: left;
+  }
+
+  /* steps: true – starter 25 % inde, og hver linje rykker et trin mod højre */
+  .accordion--compact .accordion__content .accordion__steps {
+    justify-self: start;
+    width: auto;
+    margin-left: -25%;
+  }
+
+  .accordion--compact .accordion__line {
+    margin-left: calc(min(var(--step), 5) * 2rem); /* højst 5 trin */
   }
 }
