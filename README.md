@@ -36,13 +36,14 @@ flowchart TD
     APARTMENTS -. planlagt .-> ACTIVITIES
 ```
 
-**Status indtil videre:**
+**Prioriteter** 
 
-- ✅ Projekt er sat op med Astro og React
-- ✅ Header, footer og global layout er oprettet
-- ✅ Forside (`/`) findes som Astro-side
-- 🚧 De øvrige ruter er planlagt og følger menuens links
-- 🚧 Lejligheds-, opholds- og aktivitetsindhold skal kobles til Supabase
+1. Opsætning af alle mapper og komponenter (se projektstruktur)
+2. Påbegynd basalkodning med Claude
+3. Tilrettelser og dynamiske elementer
+4. Oprettelse af Supabase
+5. Billeder og finpudsning
+6. Supabase tilknyttelse og udsift af demokode.
 
 Når dynamic routes som `/ophold/[slug]` og `/lejligheder/[slug]` oprettes, viser de individuelle ophold eller lejligheder baseret på URL'ens slug.
 
@@ -97,7 +98,7 @@ flowchart TD
 - `I_Footer` – footer på alle sider
 - `J_Global` – genbrugelige sektioner, knapper, kort, tekst og billeder
 
-## Kom i gang
+## Terminal installationer
 
 ```bash
 npm install
@@ -109,19 +110,13 @@ npm run dev
 ## Hvad er sat op
 
 - **Astro** med **React** slået til (`astro.config.mjs`)
-- **Supabase**-forbindelse klar i `src/lib/supabase.js` – nøglerne skal i `.env` (kopiér `.env.example`)
+- **Supabase**-forbindelse klar i `src/lib/supabase.js` – nøglerne er i `.env`
 - **Netlify** bygger fra `netlify.toml`
 - Én side (`src/pages/index.astro`) og ét layout (`src/layouts/Layout.astro`)
 - Globale header- og footerkomponenter
 - Responsive breakpoints: mobil under 768 px, tablet 768–1023 px og desktop fra 1024 px
 
-## Sådan bruger man komponenterne
-
-- Nye sider: læg en `.astro`-fil i `src/pages/` – filnavnet bliver URL'en.
-- Komponenter: `.astro` til indhold, `.jsx` (React) til det, der skal reagere på klik/input.
-- En React-komponent skal have et `client:`-direktiv for at virke interaktivt i en Astro-side, fx `<MinKomponent client:load />`.
-
-## Arbejdsgang
+## Arbejdsgang i terminal 
 
 ```bash
 git checkout main && git pull
@@ -131,4 +126,14 @@ git add . && git commit -m "Hvad du lavede"
 git push -u origin feature/navn
 ```
 
-Opret pull request på GitHub → en anden gennemgår → merge.
+## Arbejdsgang i branching
+
+```
+main --> opret branch
+**brug altid forklarende titler, saa alle ved hvad man finder i branchen**
+# ... kod ...
+*færdig* --> commit med besked
+publish branch og merge på github
+main --> sync changes
+```
+
