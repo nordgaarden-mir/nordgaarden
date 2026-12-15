@@ -24,7 +24,9 @@ const links = [
 
 <header class:list={['header', { 'header--overlay': overlay, 'header--back': back }]}>
   {back && <BackLink {...back} />}
-  <a href="/" class="header__logo">Nordgården</a>
+  <a href="/" class="header__logo">
+    Nordgården
+  </a>
 
   <button class="header__burger" type="button" data-menu-open>
     <span class="visually-hidden">Åbn menu</span>
@@ -33,32 +35,45 @@ const links = [
     <span class="header__line"></span>
   </button>
 </header>
-
+<!--------- MENU MED VALG AF SPROG --------->
 <dialog class="menu" data-menu aria-label="Hovedmenu">
   <div class="menu__inner">
     <div class="menu__top">
-      <p class="menu__lang">DA | DE | EN</p>
-      <button class="menu__close" type="button" data-menu-close>Luk ×</button>
+      <div class="menu__lang" role="group" aria-label="Vælg sprog">
+        <button type="button" aria-pressed="true" aria-label="Dansk" data-lang="da">
+          DA
+        </button>
+        <span aria-hidden="true">|</span>
+        <button>DE</button>
+        <!-- <button type="button" aria-pressed="false" aria-label="Deutsch" data-lang="de">
+          DE
+        </button> -->
+        <span aria-hidden="true">|</span>
+        <button>EN</button>
+        <!-- <button type="button" aria-pressed="false" aria-label="English" data-lang="en">
+          EN
+        </button> -->
+      </div>
+      <button class="menu__close" type="button" data-menu-close>
+        <span>Luk</span> ×
+      </button>
     </div>
 
     <p class="menu__title">Ferie på landet</p>
 
     <nav>
       <ul class="menu__list">
-        {
-          links.map((link) => (
-            <li>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
       </ul>
     </nav>
 
     <p class="menu__brand">Nordgården</p>
   </div>
 </dialog>
-
 <script>
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]')
   const openButton = document.querySelector('[data-menu-open]')
@@ -72,7 +87,6 @@ const links = [
     if (event.target === menu) menu.close()
   })
 </script>
-
 <style>
   .header {
     display: flex;
@@ -99,7 +113,7 @@ const links = [
   }
 
   /* Mobil: som i mobildesignet – kun logo til venstre og burger til højre.
-     Tilbage-linket skjules (man har menuen og trin-pilene i bookingen) */
+       Tilbage-linket skjules (man har menuen og trin-pilene i bookingen) */
   @media (max-width: 600px) {
     .header--back {
       display: flex;
@@ -140,7 +154,7 @@ const links = [
     width: min(100%, 730px);
     height: 100%;
     /* Browseren giver <dialog> en max-bredde/-højde med luft omkring –
-       den fjerner vi, så panelet kan gå helt ud til kanten på mobil */
+         den fjerner vi, så panelet kan gå helt ud til kanten på mobil */
     max-width: 100%;
     max-height: none;
     margin: 0 0 0 auto; /* lægger panelet i højre side */
@@ -166,9 +180,28 @@ const links = [
     justify-content: space-between;
     align-items: center;
   }
-
+  /************ SPROG VALG I MENU ***********/
+  /* hover vil virke for alle sprog, når de er rettet til ARIA igen */
   .menu__lang {
+    display: flex;
+    gap: 0.5rem;
     font-size: 20px;
+  }
+
+  .menu__lang button {
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .menu__lang button:hover {
+    text-decoration: underline;
+  }
+
+  /* Det valgte sprog */
+  .menu__lang button[aria-pressed='true'] {
+    color: var(--color-contrast-red);
   }
 
   .menu__close {
@@ -178,6 +211,9 @@ const links = [
     font-family: var(--font-serif);
     font-size: 28px;
     color: var(--color-contrast-red);
+  }
+  .menu__close:hover span {
+    text-decoration: underline;
   }
 
   .menu__title {
