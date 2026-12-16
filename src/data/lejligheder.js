@@ -99,10 +99,11 @@ export const apartments = [
         alt: 'Udsigt fra lejligheden til marken og træer',
       },
 
-      ...imageList('holoftet-syd-vest', 5).slice(5), // TODO: billede 4–8
+      ...imageList('holoftet-syd-vest', 5).slice(5),
     ],
 
     capacity: 6,
+
     rooms: 2,
     beds: 6,
     bathrooms: 1,
@@ -126,6 +127,8 @@ export const apartments = [
   {
     slug: 'holoftet-nord-ost',
     title: 'Høloftet nord/øst',
+    description:
+      'Høloftet nord/øst er en rummelig lejlighed til dem som elsker at kunne samles. Nyd udsigten til gårdes bondedyr og de flotte marker. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
     image: 'Lejligheder/Hoeloftet_NordOest/hoeloftet_nord_living.webp',
     images: imageList('hoeloftet_nord_living', 4),
     images: [
@@ -177,6 +180,8 @@ export const apartments = [
   {
     slug: 'karlekammeret',
     title: 'Karlekammeret',
+    description:
+      'Karlekammeret er den perfekte lejlighed lige ud til gårdspladsen. Den er god til jer der gerne vil være tæt på gårdens ferciliteter og nemt kunne komme ud og nyde området. Nyd udsigten til gårdspladsen eller løbenænderne og slap af ved jere lille terasse. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
     image: '/Lejligheder/Karlekammeret/karlekammeret_living.webp',
     images: imageList('Karlekammeret', 4),
     images: [
@@ -240,6 +245,8 @@ export const apartments = [
   {
     slug: 'kornloftet-nord-vest',
     title: 'Kornloftet nord/vest',
+    description:
+      'Kornloftet nord/vest er en rummelig og hyggelig lejlighed, med udsigt til gårdens heste og smukke natur. De rumlige værelser og store stue, gør lejligheden til det perfekte opholdssted. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
     image: '/Lejligheder/Kornloftet_NordVest/kitchen.webp',
     images: imageList('Kornloftet_NordVest', 4),
     images: [
@@ -299,6 +306,8 @@ export const apartments = [
   {
     slug: 'kornloftet-syd-vest',
     title: 'Kornloftet syd/vest',
+    description:
+      'Kornloftet syd/vest er en lejlighed med en smuk udsigt til hestene og løbeænderne og bondekonens have, som virkelig fanger Nordgårdens idyl. Med badekar til afslapning og lænestol til læsning, rummer denne lejlighed alt til hygge. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
     image: '/Lejligheder/Kornloftet_SydVest/hero_lejlighed.webp',
     images: imageList('Kornloftet_SydVest', 4),
     images: [
@@ -362,6 +371,8 @@ export const apartments = [
   {
     slug: 'vognporten',
     title: 'Vognporten',
+    description:
+      'Vognporten er en stor lejlighed, med massere af karakter. Her har du direkte adgang til dine to små terasser, som ligger i baghaven og på gårdspladsen. Du har udstigning direkte til gårddyrene fra værelserne og du ligger i stueplanen, tæt på gårdens faciliteter. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
     image: '/Lejligheder/Vognporten/vognporten_living.webp',
     images: imageList('Vognporten', 4),
     images: [
