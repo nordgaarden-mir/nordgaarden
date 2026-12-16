@@ -5,6 +5,7 @@
 // (Forsiden har sin egen Hero med teksten nede i venstre hjørne.)
 import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.astro'
 import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
+import BackArrow from '@/components/J_Global/Komponenter/Knapper/BackArrow.astro'
 
 interface Props {
   title: string
@@ -12,15 +13,18 @@ interface Props {
   image?: string
   imageAlt?: string
   link?: { href: string; label: string }
+  // true = tilbage-pil oppe til venstre over overskriften (lejlighedssiderne)
+  back?: boolean
 }
 
-const { title, text, image, imageAlt = '', link } = Astro.props
+const { title, text, image, imageAlt = '', link, back = false } = Astro.props
 ---
 
 <section class:list={['page-hero', { 'page-hero--plain': !image }]}>
   {image && <img class="page-hero__image" src={image} alt={imageAlt} />}
 
   <div class="container page-hero__content">
+    {back && <BackArrow plain />}
     <SectionTitle as="h1">{title}</SectionTitle>
     {text && <p class="text-body page-hero__text">{text}</p>}
     {link && <TextLink href={link.href}>{link.label}</TextLink>}
@@ -77,6 +81,11 @@ const { title, text, image, imageAlt = '', link } = Astro.props
     max-width: 50ch;
   }
 
+  /* back: tilbage-pilen rykket op mod headeren (overskriften bliver, hvor den er) */
+  .page-hero__content > :global(.back-link) {
+    margin-top: -7rem;
+  }
+
   /* Mobil: overskriften på én linje, som i mobildesignet */
   @media (max-width: 600px) {
     .page-hero__content :global(h1) {
@@ -86,6 +95,11 @@ const { title, text, image, imageAlt = '', link } = Astro.props
     /* Uden billede (lejlighedssiderne): venstrestillet, som i mobildesignet */
     .page-hero--plain {
       padding-block: 3rem 2rem;
+    }
+
+    /* Mindre plads foroven på mobil – ellers bliver pilen skåret over */
+    .page-hero__content > :global(.back-link) {
+      margin-top: -2rem;
     }
 
     .page-hero--plain .page-hero__content {

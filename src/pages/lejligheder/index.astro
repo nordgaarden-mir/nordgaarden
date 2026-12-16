@@ -5,6 +5,7 @@ import ApartmentListSection from '@/components/D_Lejligheder/01_ApartmentListSec
 import InfoSection from '@/components/J_Global/Sektioner/InfoSection.astro'
 import HostSection from '@/components/J_Global/Sektioner/HostSection.astro'
 import { apartments, filters, stayTypes } from '@/data/lejligheder.js'
+import BackArrow from '@/components/J_Global/Komponenter/Knapper/BackArrow.astro'
 
 // Props til en React-ø bliver sendt med ud til browseren, så vi sender
 // kun de felter, kortene faktisk bruger – ikke alle billeder og tekster
@@ -27,6 +28,8 @@ const cards = apartments.map(({ slug, title, image, imageAlt, capacity, facts, t
     imageAlt="Køkken og spisebord i en af lejlighederne"
     link={{ href: '/booking', label: 'Book ophold' }}
   />
+
+  <BackArrow />
 
   <!-- client:load: filtrene skal virke med det samme, da de er højt oppe på siden -->
   <ApartmentListSection client:load apartments={cards} filters={filters} stayTypes={stayTypes} />

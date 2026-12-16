@@ -49,7 +49,7 @@ const stats = [
 ---
 
 <Layout title={`${apartment.title} – Nordgården`}>
-  <PageHero title={apartment.title} text={apartment.description} />
+  <PageHero title={apartment.title} text={apartment.description} back />
 
   <div class="container">
     <ImageGallery client:load images={apartment.images} title={apartment.title} />

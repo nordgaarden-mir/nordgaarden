@@ -18,15 +18,23 @@
   outline-offset: 3px;
 }
 
-/* ---------- Fane: aktiv = rød, inaktiv = grøn ---------- */
+/* ---------- Fane: som filterknapperne – gennemsigtig med kant, valgt = rød ----------
+   Brun kant og tekst, fordi fanerne står på lys baggrund (aktivitetsplanen) */
 .chip--tab {
-  border: 0;
-  background: var(--color-main-green);
-  color: var(--color-main-sand);
+  border: 1px solid var(--color-main-brown);
+  background: none;
+  color: var(--color-main-brown);
+  font-size: 18px;
+}
+
+.chip--tab:hover {
+  background: rgb(48 36 36 / 0.1); /* brun, 10 % */
 }
 
 .chip--tab[aria-selected='true'] {
+  border-color: var(--color-contrast-red);
   background: var(--color-contrast-red);
+  color: var(--color-main-sand);
 }
 
 /* ---------- Filter: valgt = rød, ikke valgt = kant ---------- */

@@ -11,6 +11,7 @@ import SectionTitle from '@/components/J_Global/Komponenter/Tekst/SectionTitle.a
 import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
 import ImageGallery from '@/components/J_Global/Komponenter/Billeder/ImageGallery.astro'
 import { stayPages } from '@/data/ophold.js'
+import BackArrow from '@/components/J_Global/Komponenter/Knapper/BackArrow.astro'
 
 
 export function getStaticPaths() {
@@ -33,6 +34,9 @@ const page = stay.page
     imageAlt="Sti langs fjorden med træer"
     link={{ href: '/booking', label: 'Book ophold' }}
   />
+
+  <!-- Til forsiden: /ophold er ikke en rigtig side, den sender bare videre -->
+  <BackArrow href="/" />
 
  <StaySection stay={stay} stays={stayPages} />
 
