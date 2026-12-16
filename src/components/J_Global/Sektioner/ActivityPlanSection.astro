@@ -133,6 +133,7 @@ const id = `plan-${Math.random().toString(36).slice(2, 8)}`
     flex-wrap: wrap;
     align-items: center;
     gap: 1.5rem 2.5rem;
+    justify-content: center;
   }
 
   .plan__tabs {
@@ -141,21 +142,23 @@ const id = `plan-${Math.random().toString(36).slice(2, 8)}`
     gap: 0.75rem;
   }
 
-  .plan__panel {
+    .plan__panel {
     display: grid;
-    grid-template-columns: 1fr 1.4fr;
+    grid-template-columns: 1.2fr 1fr;
     gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
+    align-items: center;               
+    width: 100%;
+    max-width: 60rem;                  
+    margin-inline: auto;               
   }
-
-  /* display: grid ovenfor ville ellers vinde over "hidden" */
+  
   .plan__panel[hidden] {
     display: none;
   }
 
   .plan__image {
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4/3;
     object-fit: cover;
     background: var(--color-grey);
   }
