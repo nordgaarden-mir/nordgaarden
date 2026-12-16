@@ -7,8 +7,9 @@ interface Props {
   title?: string
   // true = headeren ligger gennemsigtig ovenpå et hero-billede
   headerOverlay?: boolean
-  // Tilbage-link i headeren (bookingsiderne): { href: '/', label: 'Til forsiden' }
-  back?: { href: string; label: string; eyebrow?: boolean }
+  // Tilbage-pil i headeren (se BackArrow.astro):
+  // back = ét trin op i stien, back={{ href, label }} = egen sti (booking)
+  back?: boolean | { href?: string; label?: string; eyebrow?: boolean }
   // Footerens farve: "green" (standard) eller "dark" (booking og om os)
   footerTone?: 'green' | 'dark'
 }

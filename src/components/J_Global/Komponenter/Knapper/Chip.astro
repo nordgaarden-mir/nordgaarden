@@ -1,6 +1,6 @@
 ---
 // "Pille"-knap.
-// variant="tab":      bruges som fane (aktiv = rød, inaktiv = grøn). Den aktive
+// variant="tab":      bruges som fane (gennemsigtig med kant, valgt = rød). Den valgte
 //                     styres af aria-selected, som et script skifter.
 // variant="dropdown": en pille, der folder en liste ud. Bygget med
 //                     <details>/<summary>, så den virker helt uden JavaScript.
@@ -17,25 +17,23 @@ interface Props {
 const { variant = 'tab', label, ...rest } = Astro.props
 ---
 
-{
-  variant === 'dropdown' ? (
-    <details class="chip-dropdown">
-      <summary class="chip chip--outline caps">
-        {label}
-        <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
-          <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" />
-        </svg>
-      </summary>
-      <div class="chip-dropdown__panel">
-        <slot />
-      </div>
-    </details>
-  ) : (
-    <button type="button" class="chip chip--tab" {...rest}>
+{variant === 'dropdown' ? (
+  <details class="chip-dropdown">
+    <summary class="chip chip--outline caps">
+      {label}
+      <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+        <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </summary>
+    <div class="chip-dropdown__panel">
       <slot />
-    </button>
-  )
-}
+    </div>
+  </details>
+) : (
+  <button type="button" class="chip chip--tab" {...rest}>
+    <slot />
+  </button>
+)}
 
 <style>
   /* ---------- Dropdown (resten af stylingen ligger i Chip.css) ---------- */

@@ -1,12 +1,13 @@
 ---
 // Header med logo og burgermenu.
 // Menuen er et <dialog>: browseren klarer selv Esc-tast, fokus og baggrund.
-import BackLink from '@/components/G_Koncept/01_PageHero/BackLink.astro'
+import BackArrow from '@/components/J_Global/Komponenter/Knapper/BackArrow.astro'
 
 interface Props {
   overlay?: boolean
-  // Med back: tilbage-link til venstre og logoet i midten (bookingsiderne)
-  back?: { href: string; label: string; eyebrow?: boolean }
+  // Med back: tilbage-pil til venstre og logoet i midten
+  // true = ét trin op i stien, eller { href, label } = egen sti (booking)
+  back?: boolean | { href?: string; label?: string; eyebrow?: boolean }
 }
 
 const { overlay = false, back } = Astro.props
@@ -23,7 +24,7 @@ const links = [
 ---
 
 <header class:list={['header', { 'header--overlay': overlay, 'header--back': back }]}>
-  {back && <BackLink {...back} />}
+  {back && <BackArrow {...(back === true ? {} : back)} plain />}
   <a href="/" class="header__logo">
     Nordgården
   </a>

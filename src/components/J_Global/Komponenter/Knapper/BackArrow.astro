@@ -1,0 +1,83 @@
+---
+// "← Tilbage"-pil. Fører altid til siden ét trin op i stien, f.eks.
+// /lejligheder/karlekammeret → /lejligheder. Med href kan en side selv vælge
+// (opholdssiderne → forsiden, fordi /ophold ikke er en rigtig side). Klik på filtre, faner osv.
+// inde på siden ændrer ikke, hvor den fører hen.
+//
+// Sider med hero: sæt den lige under heroen i sidefilen
+//   <PageHero ... />
+//   <BackArrow />
+// …eller oppe til venstre i heroen: <PageHero ... back />
+//
+// Sider uden hero (booking): Layout får "back", og Header viser pilen
+//   <Layout back={{ href: '/booking', label: 'Forrige trin' }}>
+//
+// eyebrow: versaler med luft mellem bogstaverne (om os-siden)
+// plain: uden egen ramme – bruges af Header og af PageHero (back)
+interface Props {
+  href?: string
+  label?: string
+  eyebrow?: boolean
+  plain?: boolean
+}
+
+// Stien til siden over denne: fjern sidste del af adressen
+const parentPath = Astro.url.pathname.replace(/\/$/, '').replace(/\/[^/]*$/, '') || '/'
+
+// Navnet på den side, pilen fører til: "← Tilbage Lejligheder".
+// Ny side, pilen kan føre til? Skriv den her. Står den ikke her, står der bare "Tilbage".
+const pageNames: Record<string, string> = {
+  '/': 'Forsiden',
+  '/lejligheder': 'Lejligheder',
+}
+
+const { href = parentPath, eyebrow = false, plain = false } = Astro.props
+// Navnet slås op ud fra, hvor pilen fører hen – også når siden selv giver href
+const pageName = pageNames[href]
+const label = Astro.props.label ?? (pageName ? `Tilbage ${pageName}` : 'Tilbage')
+---
+
+{
+  plain ? (
+    <a href={href} class:list={['back-link', { 'back-link--eyebrow': eyebrow }]}>
+      <span aria-hidden="true">←&nbsp;</span>
+      {label}
+    </a>
+  ) : (
+    <div class="container back-arrow">
+      <a href={href} class:list={['back-link', { 'back-link--eyebrow': eyebrow }]}>
+        <span aria-hidden="true">←&nbsp;</span>
+        {label}
+      </a>
+    </div>
+  )
+}
+
+<style>
+  /* Under en hero: lidt luft over pilen */
+  .back-arrow {
+    padding-top: 1.5rem;
+  }
+
+  /* inline-block: pil og tekst er én linje tekst, så understregningen
+     går hele vejen under begge (mellemrummet er &nbsp; efter pilen) */
+  .back-link {
+    display: inline-block;
+    justify-self: start;
+    font-family: var(--font-heebo);
+    font-weight: 300;
+    font-size: 18px;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .back-link--eyebrow {
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+</style>
