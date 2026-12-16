@@ -26,15 +26,17 @@ const { categories } = Astro.props
 </section>
 
 <style>
+  /* max-width + .container (margin-inline: auto) = indholdet står i midten.
+     Samme bredde som i FaqHero, så toppen og spørgsmålene flugter */
   .faq__inner {
     display: grid;
     gap: clamp(3.5rem, 8vw, 6rem);
+    max-width: 58rem;
   }
 
   .faq__group {
     display: grid;
     gap: 1rem;
-    max-width: 58rem;
     scroll-margin-top: 1.5rem; /* lidt luft over overskriften, når man hopper hertil */
   }
 

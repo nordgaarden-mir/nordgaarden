@@ -18,7 +18,10 @@ const { categories } = Astro.props
 
 <section class="faq-hero">
   <div class="container faq-hero__inner">
-    <FaqHeroBlock />
+    <!-- Kun FAQ-bogstaverne er i den smalle blok – pillerne må bruge hele bredden -->
+    <div class="faq-hero__title">
+      <FaqHeroBlock />
+    </div>
 
     <nav aria-label="Emner" class="faq-hero__nav" data-faq-nav>
       <button type="button" class="chip chip--toggle faq-hero__toggle" aria-expanded="false" aria-controls="faq-emner" data-faq-toggle>
@@ -94,9 +97,18 @@ const { categories } = Astro.props
     gap: clamp(2rem, 4vw, 3.5rem);
   }
 
+  /* FAQ-bogstaverne: smal blok i midten. Samme bredde som i FaqSection,
+     så bogstaverne flugter med spørgsmålene */
+  .faq-hero__title {
+    width: 100%;
+    max-width: 58rem;
+    justify-self: center;
+  }
+
   .faq-hero__chips {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center; /* pillerne i midten */
     gap: 0.6rem;
     margin: 0;
     padding: 0;

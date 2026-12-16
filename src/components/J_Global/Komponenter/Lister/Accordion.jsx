@@ -31,42 +31,22 @@ export default function Accordion({ items, variant = 'default' }) {
           </summary>
 
           <div className="accordion__content">
-            {/* STYLING FOR FAQ TEKST opstilling og under*/}
-            {item.steps ? (
-              // Trappe: ét element pr. linje. --step er linjens nummer og bruges i CSS
-              <p className="text-body accordion__steps">
-                {item.text
-                  .split('\n')
-                  .filter((line) => line.trim() !== '')
-                  .map((line, lineIndex) => (
-                    <span
-                      // Nu kan teksten både have en undertitel og have trappe trin
-                      className={`accordion__line${line.trim().startsWith('# ') ? ' accordion__heading' : ''}`}
-                      style={{ '--step': lineIndex }}
-                      key={lineIndex}
-                    >
-                      {line.trim().replace(/^# /, '')}
-                    </span>
-                  ))}
-              </p>
-            ) : (
-              <p className="text-body">
-                {/* En linje, der starter med "# ", bliver til en lille titel */}
-                {item.text
-                  .trim()
-                  .split('\n')
-                  .map((line) => line.trim())
-                  .map((line, lineIndex) =>
-                    line.startsWith('# ') ? (
-                      <strong className="accordion__heading" key={lineIndex}>
-                        {line.slice(2)}
-                      </strong>
-                    ) : (
-                      `${line}\n`
-                    ),
-                  )}
-              </p>
-            )}
+            <p className="text-body">
+              {/* En linje, der starter med "# ", bliver til en lille titel */}
+              {item.text
+                .trim()
+                .split('\n')
+                .map((line) => line.trim())
+                .map((line, lineIndex) =>
+                  line.startsWith('# ') ? (
+                    <strong className="accordion__heading" key={lineIndex}>
+                      {line.slice(2)}
+                    </strong>
+                  ) : (
+                    `${line}\n`
+                  ),
+                )}
+            </p>
 
             {/* Link under teksten, f.eks. "Book ophold" (lejlighedssiden) */}
             {item.link && <TextLink href={item.link.href}>{item.link.label}</TextLink>}
