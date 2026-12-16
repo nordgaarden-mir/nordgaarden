@@ -4,17 +4,22 @@
 
 export const filters = [
   { id: 'familie', label: 'Familie' },
-  { id: 'dyr', label: 'Udsigt til dyrene' },
-  { id: 'sydvendt', label: 'Sydvendt' },
+  { id: '1-2personer', label: '1-2 Personer' },
+  { id: '2-3personer', label: '2-3 Personer' },
+  { id: '4-6personer', label: '4-6 Personer' },
+  { id: '7-8personer', label: '7-8 Personer' },
   { id: 'gaardhave', label: 'Adgang til gårdhaven/terrasse' },
+  { id: 'dyr', label: 'Udsigt til dyrene' },
   { id: 'stueetage', label: 'Stueetage' },
   { id: 'foerste-sal', label: 'Første sal' },
+  { id: 'østvendt', label: 'Østvendt' },
+  { id: 'sydvendt', label: 'Sydvendt' },
+  { id: 'nordvendt', label: 'Nordvendt' },
+  { id: 'vestvendt', label: 'Vestvendt' },
 ]
 
 // ---------- Fælles for alle lejligheder ----------
 
-// Det, der som udgangspunkt er i en lejlighed (bruges hvis en lejlighed
-// ikke har sin egen liste)
 const standardFeatures = [
   {
     icon: 'kitchen',
@@ -55,22 +60,20 @@ export const addons = [
 function imageList(slug, count) {
   return Array.from({ length: count }, (_, i) => ({
     src: `/images/${slug}-${i + 1}.jpg`,
-    alt: '', // TODO: beskriv billederne
+    alt: '',
   }))
 }
 
 // ---------- Lejlighederne ----------
-// rooms/bathrooms/beds/sofaBeds bruges til tallene øverst på lejlighedens side.
-// facts bruges på kortet i oversigten.
 
 // Lejlighed 1 - done
 
 export const apartments = [
   {
-    slug: 'holoftet-syd-vest',
-    title: 'Høloftet syd/vest',
+    slug: 'holoftet-syd-øst',
+    title: 'Høloftet syd/øst',
     description:
-      'Høloftet syd/vest er den perfekte lejlighed til total afslapning og ro. Nyd udsigten til bondekonens have og de smukke træer, som omkranser Nordgården. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
+      'Høloftet syd/øst er den perfekte lejlighed til total afslapning og ro. Nyd udsigten til bondekonens have og de smukke træer, som omkranser Nordgården. Lav mad i det fuldt udstyrede køkken, og slap af i stuen.',
     image: '/Lejligheder/Hoeloftet_sydvest/IMG_7515.JPEG',
     imageAlt: 'Køkken og stue med træbjælker i loftet',
     images: [
@@ -109,7 +112,15 @@ export const apartments = [
     bathrooms: 1,
     sofaBeds: 0,
     facts: ['Udsigt til markerne', '1. sal', '2 værelser', '6 senge'],
-    tags: ['familie', 'sydvendt', 'foerste-sal'],
+    tags: [
+      'familie',
+      'sydvendt',
+      'foerste-sal',
+      'østvendt',
+      '1-2personer',
+      '2-3personer',
+      '4-6personer',
+    ],
     features: [
       {
         icon: 'kitchen',
@@ -173,7 +184,17 @@ export const apartments = [
     bathrooms: 1,
     sofaBeds: 0,
     facts: ['Udsigt til dyrene', '1. sal', '2 værelser', '6 senge'],
-    tags: ['dyr', 'familie', 'foerste-sal', 'nordvendt'],
+    tags: [
+      'dyr',
+      'familie',
+      'foerste-sal',
+      'nordvendt',
+      '1-2personer',
+      '2-3personer',
+      '4-6personer',
+      'nordvendt',
+      'østvendt',
+    ],
   },
 
   // Lejlighed 3 - done
@@ -238,7 +259,17 @@ export const apartments = [
     bathrooms: 1,
     sofaBeds: 1,
     facts: ['Udsigt til gårdhaven', 'Stueetage', '2 værelser', '4 senge', '1 sovesofa'],
-    tags: ['familie', 'gaardhave', 'stueetage'],
+    tags: [
+      'familie',
+      'gaardhave',
+      'stueetage',
+      '1-2personer',
+      '2-3personer',
+      '4-6personer',
+      '7-8personer',
+      'sydvendt',
+      'vestvendt',
+    ],
   },
 
   // Lejlighed 4 - done
@@ -299,7 +330,16 @@ export const apartments = [
     beds: 4,
     sofaBeds: 1,
     facts: ['Nordvendt', '1. sal', '2 værelser', '4 senge', '1 sovesofa'],
-    tags: ['familie', 'nordvendt', 'foerste-sal'],
+    tags: [
+      'familie',
+      'nordvendt',
+      'foerste-sal',
+      '1-2personer',
+      '2-3personer',
+      '4-6personer',
+      '7-8personer',
+      'vestvendt',
+    ],
   },
 
   // Lejlighed 5 - done
@@ -364,7 +404,18 @@ export const apartments = [
     beds: 4,
     sofaBeds: 1,
     facts: ['Udsigt til dyrene', '1. sal', '2 værelser', '4 senge', '1 sovesofa'],
-    tags: ['familie', 'dyr', 'foerste-sal', '1 sovesofa'],
+    tags: [
+      'familie',
+      'dyr',
+      'foerste-sal',
+      '1 sovesofa',
+      '1-2personer',
+      '2-3personer',
+      '4-6personer',
+      '7-8personer',
+      'sydvendt',
+      'vestvendt',
+    ],
   },
 
   // Lejlighed 6
@@ -437,7 +488,17 @@ export const apartments = [
     beds: 5,
     sofaBeds: 1,
     facts: ['Adgang til gårdhaven', 'Stueetage', '2 værelser', '5 senge', '1 sovesofa'],
-    tags: ['familie', 'gaardhave', 'stueetage'],
+    tags: [
+      'familie',
+      'gaardhave',
+      'stueetage',
+      '1-2personer',
+      '2-3personer',
+      '4-6personer',
+      '7-8personer',
+      'nordvendt',
+      'vestvendt',
+    ],
   },
 ].map((apartment) => ({
   // Standardværdier for felter, en lejlighed ikke selv har udfyldt
