@@ -76,7 +76,8 @@ const decimals = value.includes(',') ? value.split(',')[1].length : 0
 <style>
   .stat {
     display: flex;
-    flex-direction: column-reverse; /* tallet vises over teksten, men læses efter */
+    flex-direction: column-reverse;
+    justify-content: flex-end;
     align-items: center;
     gap: 0.25rem;
     padding: 0.5rem 1rem;
@@ -89,5 +90,27 @@ const decimals = value.includes(',') ? value.split(',')[1].length : 0
     font-size: clamp(40px, 5vw, 56px);
     line-height: 1;
     font-variant-numeric: tabular-nums; /* alle cifre lige brede, så tallet ikke "hopper" */
+  }
+
+   
+  @media (max-width: 700px) {
+    .stat {
+      padding: 0.25rem;
+    }
+
+     .stats__list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+    }
+
+    .stat__value {
+      font-size: 28px;
+    }
+
+    .stat__label {
+      font-size: 13px;
+      hyphens: auto;
+    }
   }
 </style>
