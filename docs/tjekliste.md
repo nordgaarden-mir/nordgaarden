@@ -54,7 +54,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [x] Ret aktivitetsplanen på mobil
 - [x] Ret opholdsbillederne og teksten på mobil
 - [x] "Se planlagte aktiviteter her"-knap
-- [ ] Rette alt tekst på billederende
+- [x] Rette alt tekst på billederende
 
 ## Lejlighedsoversigt (`/lejligheder`)
 
@@ -62,11 +62,11 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [x] Titler mangler
 - [x] Ret informationen om hver lejlighed i hover-effekten, og tilføj priser
 - [x] Måske info under hver lejlighed
-- [ ] Filter: mangler knappen "Høloftet Nordvest"
+- [x] Filter: mangler knappen "Høloftet Nordvest"
 - [x] Filter: ret farven
-- [ ] Filter på mobil: skal ikke scrolle
+- [x] Filter på mobil: skal ikke scrolle
 - [x] Ret teksten under forklaringen af opholdene
-- [ ] Knappen "Skriv med bondekonen" skal ændres
+- [x] Knappen "Skriv med bondekonen" skal ændres
 - [x] Praktisk information som på forsiden
 
 ## Enkelt lejlighed (`/lejligheder/…`) - Helt done
@@ -78,7 +78,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 ## Aktiviteter
 
 - [x] Slet billederne over ugen på mobil.
-- [ ] Billeder mangler
+- [x] Billeder mangler
 - [x] Links til sociale medier
 - [x] Ret sektionen "Følg os": medieboksen skal have en anden farve end grøn
 

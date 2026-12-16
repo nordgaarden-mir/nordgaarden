@@ -32,15 +32,12 @@ const { variant = 'green' } = Astro.props
       </p>
 
       {
-        variant === 'green' ? (
-          <TextLink href={`mailto:${contact.email}`} color="red">
-            Send email
-          </TextLink>
-        ) : (
-          <Button href={`mailto:${contact.email}`} variant="outline">
-            Send email
-          </Button>
-        )
+                <TextLink
+        href={`mailto:${contact.email}`}
+        color={variant === 'dark' ? 'light' : 'red'}
+      >
+        Send email
+      </TextLink>
       }
     </div>
 
