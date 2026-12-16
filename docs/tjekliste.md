@@ -58,9 +58,9 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 ## Lejlighedsoversigt (`/lejligheder`)
 
-- [ ] Alle billeder skal ind
-- [ ] Titler mangler
-- [ ] Ret informationen om hver lejlighed i hover-effekten, og tilføj priser
+- [x] Alle billeder skal ind
+- [x] Titler mangler
+- [x] Ret informationen om hver lejlighed i hover-effekten, og tilføj priser
 - [ ] Måske info under hver lejlighed
 - [ ] Filter: mangler knappen "Høloftet Nordvest"
 - [ ] Filter: ret farven
@@ -71,10 +71,9 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 ## Enkelt lejlighed (`/lejligheder/…`)
 
-- [ ] "Tilbage til lejligheder"-knap øverst på siden (`Layout` har allerede `back={{ href: '/lejligheder', label: 'Tilbage til lejligheder' }}`, som bruges på Om os og i bookingen)
-- [ ] Skriv priser på lejlighederne (felt `prices` i `lejligheder.js` → dropdown "Priser")
-- [ ] Eventuelt et ekstra talpunkt
-- [ ] Ret galleriet, også på mobil (størrelsen er forkert)
+- [x] "Tilbage til lejligheder"-knap øverst på siden
+- [x] Skriv priser på lejlighederne
+- [x] Ret galleriet, også på mobil (størrelsen er forkert)
 
 ## Aktiviteter
 
@@ -109,6 +108,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [ ] Lejlighederne skal passe til antal gæster: tjek at `capacity` og antal senge (`beds` + `sofaBeds`) i `lejligheder.js` stemmer overens, og at filtreringen i trin 2 (`apartmentProblem` i `lib/booking.js`) bruger det rigtige tal
 - [ ] Antal af tilkøb skal passe til antal gæster: fx kan man kun vælge 5 morgenmadskurve, så den 6. gæst ikke får mad. Tilkøb pr. person (morgenmad, sengelinned, strikkekurv) skal have `max` = antal gæster, ligesom aktiviteterne allerede har (`weekActivities` i `lib/booking.js`)
 - [ ] Tilføj mulighed for køb af slutrengøring
+- [ ] Tilføje en billede karrusel til lejlighedsbookingen.
 
 **Trin 4 – Bekræftelse**
 
