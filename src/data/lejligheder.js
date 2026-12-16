@@ -6,7 +6,7 @@ export const filters = [
   { id: 'familie', label: 'Familie' },
   { id: 'dyr', label: 'Udsigt til dyrene' },
   { id: 'sydvendt', label: 'Sydvendt' },
-  { id: 'gaardhave', label: 'Udsigt til gårdhaven' },
+  { id: 'gaardhave', label: 'Adgang til gårdhaven/terrasse' },
   { id: 'stueetage', label: 'Stueetage' },
   { id: 'foerste-sal', label: 'Første sal' },
 ]
@@ -18,7 +18,7 @@ export const filters = [
 const standardFeatures = [
   {
     icon: 'kitchen',
-    title: 'Køkken',
+    title: 'Eget køkken',
     text: 'Fuldt udstyret køkken med de vigtigste ting, du skal bruge for at kunne lave lækker mad.',
   },
   { icon: 'shower', title: 'Badeværelse', text: '1 badeværelse' },
@@ -63,6 +63,8 @@ function imageList(slug, count) {
 // rooms/bathrooms/beds/sofaBeds bruges til tallene øverst på lejlighedens side.
 // facts bruges på kortet i oversigten.
 
+// Lejlighed 1 - done
+
 export const apartments = [
   {
     slug: 'holoftet-syd-vest',
@@ -73,23 +75,39 @@ export const apartments = [
     imageAlt: 'Køkken og stue med træbjælker i loftet',
     images: [
       {
-        src: '/images/holoftet-syd-vest-1.jpg',
-        alt: 'Køkken og stue med træbjælker og store vinduer',
+        src: '/Lejligheder/Hoeloftet_sydvest/IMG_7516.JPEG',
+        alt: 'Køkken',
       },
-      { src: '/images/holoftet-syd-vest-2.jpg', alt: 'Badeværelse med bruser og håndvask' },
       {
-        src: '/images/holoftet-syd-vest-3.jpg',
-        alt: 'Soveværelse med to enkeltsenge under skråvæggen',
+        src: '/Lejligheder/Hoeloftet_sydvest/kitchen_spiserbord_hoe_nord.JPEG',
+        alt: 'Spiseområde med spisebord og stole',
       },
-      ...imageList('holoftet-syd-vest', 8).slice(3), // TODO: billede 4–8
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/wc_hoeloftet_nord.webp',
+        alt: 'Badeværelse med toilet og bruser',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_sydvest/IMG_7513.JPEG',
+        alt: 'Brændeovn',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_sydvest/IMG_7515.JPEG',
+        alt: 'Brændeovn i stuen med sofa og lænestol',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_sydvest/IMG_5836.JPEG',
+        alt: 'Udsigt fra lejligheden til marken og træer',
+      },
+
+      ...imageList('holoftet-syd-vest', 5).slice(5), // TODO: billede 4–8
     ],
 
     capacity: 6,
     rooms: 2,
+    beds: 6,
     bathrooms: 1,
-    beds: 5,
-    sofaBeds: 1,
-    facts: ['Udsigt til marken', '1. sal', '2 værelser', '5 senge'],
+    sofaBeds: 0,
+    facts: ['Udsigt til markerne', '1. sal', '2 værelser', '6 senge'],
     tags: ['familie', 'sydvendt', 'foerste-sal'],
     features: [
       {
@@ -104,71 +122,311 @@ export const apartments = [
     ],
   },
 
-  // TODO: Lejlighed 2–6 er pladsholdere – navne, tekster, billeder og tal skal skiftes ud
+  // Lejlighed 2 - done
   {
     slug: 'holoftet-nord-ost',
     title: 'Høloftet nord/øst',
     image: 'Lejligheder/Hoeloftet_NordOest/hoeloftet_nord_living.webp',
     images: imageList('hoeloftet_nord_living', 4),
-    capacity: 4,
-    rooms: 1,
+    images: [
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/IMG_0589.webp',
+        alt: 'Køkken og spiseområde med spisebord og stole',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/IMG_0724.webp',
+        alt: 'Køkken',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/IMG_0577.webp',
+        alt: 'Badeværelse med bruser',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/wc_hoeloftet_nord.webp',
+        alt: 'Badeværelse med toilet',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/IMG_0583.webp',
+        alt: 'Soveværelse med 2 enkeltsenge og vindue',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/IMG_0730.webp',
+        alt: 'Soveværelse med 1 dobbeltseng og 1 enkeltseng og vindue',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/IMG_0725.webp',
+        alt: 'Stue med sofa',
+      },
+      {
+        src: '/Lejligheder/Hoeloftet_NordOest/IMG_0592.webp',
+        alt: 'Udsigt fra lejligheden til marken og træer',
+      },
+
+      ...imageList('holoftet-syd-vest', 5).slice(5), // TODO: billede 4–8
+    ],
+    capacity: 6,
+    rooms: 2,
+    beds: 6,
     bathrooms: 1,
-    beds: 3,
     sofaBeds: 0,
-    facts: ['Udsigt til dyrene', 'Stueetage', '1 værelse', '3 senge'],
-    tags: ['dyr', 'stueetage'],
+    facts: ['Udsigt til dyrene', '1. sal', '2 værelser', '6 senge'],
+    tags: ['dyr', 'familie', 'foerste-sal', 'nordvendt'],
   },
+
+  // Lejlighed 3 - done
   {
     slug: 'karlekammeret',
     title: 'Karlekammeret',
     image: '/Lejligheder/Karlekammeret/karlekammeret_living.webp',
     images: imageList('Karlekammeret', 4),
-    capacity: 4,
+    images: [
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0773 2.webp',
+        alt: 'Køkken og spiseområde med spisebord og stole',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0775 2.webp',
+        alt: 'Spiseområde og stue fra køkkenet',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0769 2.webp',
+        alt: 'Køkken',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0772 2 (1).webp',
+        alt: 'Stue',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0767 2.webp',
+        alt: 'Badeværelse med vask og toilet',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0768 2.webp',
+        alt: 'Bruser',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0635.webp',
+        alt: 'væresle med 1 dobbeltseng og 1 enkeltseng og terrassedør',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0646.webp',
+        alt: '1 dobbeltseng med terrassedør og udsigt til gårdhaven',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0640.webp',
+        alt: 'skab, seng og baby madras',
+      },
+      {
+        src: '/Lejligheder/Karlekammeret/IMG_0642.webp',
+        alt: 'Udsigt til gårdhaven fra lejligheden',
+      },
+      {
+        src: '/Bondegaard/Gaard/gaard_bagside.webp',
+        alt: 'Udsigt til gårdhaven fra lejligheden',
+      },
+
+      ...imageList('holoftet-syd-vest', 5).slice(5), // TODO: billede 4–8
+    ],
+    capacity: 8,
     rooms: 2,
+    beds: 3,
     bathrooms: 1,
-    beds: 4,
     sofaBeds: 1,
-    facts: ['Udsigt til gårdhaven', 'Stueetage', '2værelser', '4 senge'],
+    facts: ['Udsigt til gårdhaven', 'Stueetage', '2 værelser', '4 senge', '1 sovesofa'],
     tags: ['familie', 'gaardhave', 'stueetage'],
   },
+
+  // Lejlighed 4 - done
   {
     slug: 'kornloftet-nord-vest',
     title: 'Kornloftet nord/vest',
     image: '/Lejligheder/Kornloftet_NordVest/kitchen.webp',
     images: imageList('Kornloftet_NordVest', 4),
-    capacity: 2,
-    rooms: 1,
+    images: [
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/kornloftet_nord_living2.webp',
+        alt: 'Køkken og spiseområde med spisebord og stole',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0809 2.webp',
+        alt: 'Køkken',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/kornloftet_nord_living.webp',
+        alt: 'Spiseområde og stue fra køkkenet',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0812 2.webp',
+        alt: 'Stue og udsigt',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0810 2.webp',
+        alt: 'Stude med 2 sofaer',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0686.webp',
+        alt: 'Soveværelse med 2 enkeltsenge og vindue',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0688.webp',
+        alt: 'Soveværelse med 2 enkeltsenge og vindue',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0675.webp',
+        alt: 'Badeværelse med toilet',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0676 (1).webp',
+        alt: 'Bruser',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_NordVest/IMG_0807 2.webp',
+        alt: 'Bruser',
+      },
+
+      ...imageList('holoftet-syd-vest', 5).slice(5), // TODO: billede 4–8
+    ],
+    capacity: 8,
+    rooms: 2,
     bathrooms: 1,
-    beds: 2,
-    sofaBeds: 0,
-    facts: ['Sydvendt', '1. sal', '2 værelse', '5 senge'],
+    beds: 4,
+    sofaBeds: 1,
+    facts: ['Nordvendt', '1. sal', '2 værelser', '4 senge', '1 sovesofa'],
     tags: ['familie', 'nordvendt', 'foerste-sal'],
   },
+
+  // Lejlighed 5 - done
   {
     slug: 'kornloftet-syd-vest',
     title: 'Kornloftet syd/vest',
     image: '/Lejligheder/Kornloftet_SydVest/hero_lejlighed.webp',
     images: imageList('Kornloftet_SydVest', 4),
-    capacity: 6,
+    images: [
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0795 2.webp',
+        alt: 'Køkken og spiseområde med spisebord og stole',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0787 2.webp',
+        alt: 'Køkken og spiseområde med spisebord og stole',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0785 2.webp',
+        alt: 'Stueområde',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0791 2.webp',
+        alt: 'Badeværelse med toilet',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0666.webp',
+        alt: 'Soveværelse med 2 enkeltsenge og vindue',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0667.webp',
+        alt: 'Soveværelse med 1 dobbeltseng og 1 enkeltseng og vindue',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0651.webp',
+        alt: 'Badeværelse med badekar og toilet',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0654.webp',
+        alt: 'Udsigt fra lejligheden til marken og træer',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0800 2.webp',
+        alt: 'Soveværelse med 1 dobbeltseng og 1 enkeltseng og vindue',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0789 2.webp',
+        alt: 'Badeværelse med badekar og toilet',
+      },
+      {
+        src: '/Lejligheder/Kornloftet_SydVest/IMG_0661.webp',
+        alt: 'Garderobe',
+      },
+
+      ...imageList('holoftet-syd-vest', 5).slice(5), // TODO: billede 4–8
+    ],
+    capacity: 8,
     rooms: 2,
     bathrooms: 1,
-    beds: 5,
+    beds: 4,
     sofaBeds: 1,
-    facts: ['Udsigt til dyrene', '1. sal', '2 værelser', '5 senge'],
-    tags: ['familie', 'dyr', 'foerste-sal'],
+    facts: ['Udsigt til dyrene', '1. sal', '2 værelser', '4 senge', '1 sovesofa'],
+    tags: ['familie', 'dyr', 'foerste-sal', '1 sovesofa'],
   },
+
+  // Lejlighed 6
   {
     slug: 'vognporten',
     title: 'Vognporten',
     image: '/Lejligheder/Vognporten/vognporten_living.webp',
     images: imageList('Vognporten', 4),
-    capacity: 4,
-    rooms: 2,
+    images: [
+      {
+        src: '/Lejligheder/Vognporten/IMG_0748 2.webp',
+        alt: 'Køkken og spiseområde med spisebord og stole',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0753.webp',
+        alt: 'Køkken',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0746 2.webp',
+        alt: 'Badeværelse med bruser',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0745 2.webp',
+        alt: 'Spiseområde',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0749 2.webp',
+        alt: 'Spiseområde',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0595.webp',
+        alt: 'Soveværelse med 2 enkeltsenge og vindue',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0609.webp',
+        alt: 'Soveværelse med 1 dobbeltseng og 1 enkeltseng og vindue',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0615.webp',
+        alt: 'Stue med sofa',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0738.webp',
+        alt: 'Udsigt fra lejligheden til marken og træer',
+      },
+      {
+        src: '/Lejligheder/Vognporten/vognporten_living.webp',
+        alt: 'Stue med sofa',
+      },
+      {
+        src: '/Lejligheder/Vognporten/IMG_0758.webp',
+        alt: 'Udsigt fra lejligheden til marken og træer',
+      },
+      {
+        src: '/Bondegaard/Gaard/gaard_bagside3.webp',
+        alt: 'Udsigt fra lejligheden til marken og træer',
+      },
+      {
+        src: '/Bondegaard/Gaard/gaard_bagside2.webp',
+        alt: 'Udsigt fra lejligheden til marken og træer',
+      },
+
+      ...imageList('holoftet-syd-vest', 5).slice(5), // TODO: billede 4–8
+    ],
+    capacity: 7,
+    rooms: 3,
     bathrooms: 1,
-    beds: 4,
-    sofaBeds: 0,
-    facts: ['Udsigt til gårdhaven', 'Stueetage', '2 værelser', '4 senge'],
-    tags: ['gaardhave', 'stueetage'],
+    beds: 5,
+    sofaBeds: 1,
+    facts: ['Adgang til gårdhaven', 'Stueetage', '2 værelser', '5 senge', '1 sovesofa'],
+    tags: ['familie', 'gaardhave', 'stueetage'],
   },
 ].map((apartment) => ({
   // Standardværdier for felter, en lejlighed ikke selv har udfyldt
