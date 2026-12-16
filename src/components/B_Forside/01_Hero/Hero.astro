@@ -25,12 +25,11 @@ import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
 
 <style>
   .hero {
-    position: relative; /* så billede og overlay kan placeres i forhold til sektionen */
+    position: relative; 
     display: flex;
-    align-items: flex-end; /* indholdet i bunden */
     min-height: clamp(480px, 52vw, 760px);
     padding-block: 6rem 2.5rem;
-    background: var(--color-grey); /* vises indtil billedet er lagt ind */
+    background: var(--color-grey); 
     overflow: hidden;
   }
 
@@ -52,14 +51,16 @@ import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
 
   .hero__content {
     position: relative;
-    z-index: 1; /* ovenpå overlay */
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
+    z-index: 1; 
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+     align-self: end;
+    justify-self: end;
   }
 
+  .hero_text {
+    grid-row:2;
+  }
   .hero__title {
     font-family: var(--font-serif);
     font-style: italic;
@@ -72,5 +73,8 @@ import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.astro'
   .hero__links {
     display: flex;
     gap: 2rem;
+    grid-row:3;
+    align-self: end;
+    justify-self: end;
   }
 </style>
