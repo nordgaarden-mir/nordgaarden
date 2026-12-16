@@ -19,28 +19,13 @@
   font-weight: 400;
 }
 
-.stay-detail__link {
-  justify-self: start; /* kun så bred som teksten */
-
+/* Linket (TextLink): kun så bredt som teksten. Farven kommer fra tone */
+.stay-detail > .textlink {
+  justify-self: start;
   margin-top: 0.5rem;
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: 1px;
-}
-/* linje under bliver en smule tykkere ved hover over  */
-.stay-detail__link:hover {
-  text-decoration-thickness: 2px;
 }
 
-/* tone="red": rød titel og link (på lys baggrund, forsiden) */
-.stay-detail--red .stay-detail__title,
-.stay-detail--red .stay-detail__link {
-  color: var(--color-contrast-red);
-}
-
-/* tone="light": sandfarvet link (på mørk baggrund, opholdssiden) */
-.stay-detail--light .stay-detail__link {
-  color: var(--color-main-sand);
-}
-.stay-detail--light .stay-detail__link:hover {
+/* tone="red": rød titel (på lys baggrund, forsiden) */
+.stay-detail--red .stay-detail__title {
   color: var(--color-contrast-red);
 }

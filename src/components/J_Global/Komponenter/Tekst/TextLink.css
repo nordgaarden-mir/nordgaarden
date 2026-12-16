@@ -1,0 +1,23 @@
+/* Styling til TextLink – deles af TextLink.astro og TextLink.jsx,
+   så de altid ser ens ud. Ret her, så ændres begge. */
+
+.textlink {
+  line-height: 1.1;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+.textlink:hover {
+  text-decoration-thickness: 2px;
+  color: var(--color-contrast-red);
+}
+
+.textlink--light {
+  color: var(--color-main-sand);
+}
+.textlink--red {
+  color: var(--color-contrast-red);
+}
+.textlink--dark {
+  color: var(--color-main-brown);
+}
