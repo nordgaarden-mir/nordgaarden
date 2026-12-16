@@ -10,7 +10,11 @@
 //
 // TODO: Uge 48–2 er pladsholdere – skal skrives af værten.
 
-const weekend = (friday, saturday, sunday = 'Tjek ud senest kl. 12, med en afsked fra bondekonen.') => [
+const weekend = (
+  friday,
+  saturday,
+  sunday = 'Tjek ud senest kl. 12, med en afsked fra bondekonen.',
+) => [
   { title: 'Fredag: Ankomst', text: friday },
   ...saturday,
   { title: 'Søndag: Afrejse', text: sunday },
@@ -39,8 +43,11 @@ export const weeks = [
         note: 'Kl. 20 – tilmelding ikke påkrævet',
       },
     ]),
-    back: image('uge-47-1', 'Strikket sjal over en stol ved et spisebord med kaffe'),
-    front: image('uge-47-2', 'Opslået bog og en kop kaffe på et træbord'),
+    back: { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+    front: {
+      src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+      alt: 'Kop sort kaffe på en ternet dyne',
+    },
   },
   {
     year: 2026,
@@ -57,8 +64,11 @@ export const weeks = [
         price: 200, // pr. person – TODO: rigtig pris
       },
     ]),
-    back: image('uge-48-1', ''),
-    front: image('uge-48-2', ''),
+    back: { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+    front: {
+      src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+      alt: 'Kop sort kaffe på en ternet dyne',
+    },
   },
   {
     year: 2026,
@@ -76,8 +86,11 @@ export const weeks = [
         note: 'Kl. 19 – tilmelding ikke påkrævet',
       },
     ]),
-    back: image('uge-49-1', ''),
-    front: image('uge-49-2', ''),
+    back: { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+    front: {
+      src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+      alt: 'Kop sort kaffe på en ternet dyne',
+    },
   },
   {
     year: 2026,
@@ -94,8 +107,11 @@ export const weeks = [
         price: 200, // pr. person – TODO: rigtig pris
       },
     ]),
-    back: image('uge-50-1', ''),
-    front: image('uge-50-2', ''),
+    back: { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+    front: {
+      src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+      alt: 'Kop sort kaffe på en ternet dyne',
+    },
   },
   {
     year: 2026,
@@ -112,8 +128,11 @@ export const weeks = [
         note: 'Kl. 20 – tilmelding ikke påkrævet',
       },
     ]),
-    back: image('uge-51-1', ''),
-    front: image('uge-51-2', ''),
+    back: { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+    front: {
+      src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+      alt: 'Kop sort kaffe på en ternet dyne',
+    },
   },
   {
     year: 2026,
@@ -124,8 +143,11 @@ export const weeks = [
         text: 'Dyrene skal også have julemad. Kom med ud kl. 10.',
       },
     ]),
-    back: image('uge-52-1', ''),
-    front: image('uge-52-2', ''),
+    back: { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+    front: {
+      src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+      alt: 'Kop sort kaffe på en ternet dyne',
+    },
   },
   {
     year: 2027,
@@ -138,24 +160,38 @@ export const weeks = [
         price: 200, // pr. person – TODO: rigtig pris
       },
     ]),
-    back: image('uge-2-1', ''),
-    front: image('uge-2-2', ''),
+    back: { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+    front: {
+      src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+      alt: 'Kop sort kaffe på en ternet dyne',
+    },
   },
 ]
 
 // Billeder til collagen "Billeder fra tidligere aktiviteter".
 // Collagen er tegnet til 8 billeder – flere billeder fortsætter mønstret nedad.
 export const collageImages = [
-  image('collage-1', 'Gummistøvler foran en tændt pejs'),
-  image('collage-2', 'Strikketøj i lys uld'),
-  image('collage-3', 'Et glas hvidvin og gummistøvler på en terrasse'),
-  image('collage-4', 'Et sort, krøllet får bliver fodret'),
-  image('collage-5', 'Strikket sweater med mønster'),
-  image('collage-6', 'Opslået bog og en kop kaffe på et træbord'),
-  image('collage-7', 'Gårdens sorte labrador ligger på ryggen og griner'),
-  image('collage-8', 'Fyrfadslys og kopper på et bord ved aftenhygge'),
+  { src: '/Bondegaard/Dyr/shaunTheSheep_selfie.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+  {
+    src: '/Stemningsbilleder/Ude/vinterbadning.webp',
+    alt: 'Sort får, der spiser hø på en frostklædt mark',
+  },
+  { src: '/Stemningsbilleder/Ude/bariniarbejde.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+  {
+    src: '/Stemningsbilleder/Inde/kaffeiskoed.webp',
+    alt: 'Sort får, der spiser hø på en frostklædt mark',
+  },
+  { src: '/Stemningsbilleder/Ude/baer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+  {
+    src: '/Bondegaard/Dyr/sheeps_above.webp',
+    alt: 'Sort får, der spiser hø på en frostklædt mark',
+  },
+  { src: '/Natur/badebrosommer.webp', alt: 'Kop sort kaffe på en ternet dyne' },
+  {
+    src: '/Stemningsbilleder/Ude/ridetur.webp',
+    alt: 'Sort får, der spiser hø på en frostklædt mark',
+  },
 ]
-
 
 // Aktiviteter med en pris kan tilkøbes i bookingen – én liste pr. uge
 export const activityWeeks = weeks.map((week) => ({
