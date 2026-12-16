@@ -187,6 +187,6 @@ export const stayTypes = [
   {
     title: 'Ophold i ferielejlighed med program',
     text: 'Vælg et af vores tema-ophold, f.eks. venneophold eller bondegårdsferie, hvor bondekonen har planlagt aktiviteterne for jer.',
-    link: { href: '/ophold', label: 'Se tema-ophold' },
+    link: { href: '/ophold/almindeligt', label: 'Se tema-ophold' },
   },
 ]
