@@ -28,7 +28,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 **Book din getaway**
 
-- [ ] Tallene skal stå pænt i tablet-størrelse
+- [x] Tallene skal stå pænt i tablet-størrelse
 
 **Anmeldelser**
 
@@ -108,6 +108,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [ ] Bookingopsummeringen skal være mindre, så man kan følge med
 - [ ] Lejlighederne skal passe til antal gæster: tjek at `capacity` og antal senge (`beds` + `sofaBeds`) i `lejligheder.js` stemmer overens, og at filtreringen i trin 2 (`apartmentProblem` i `lib/booking.js`) bruger det rigtige tal
 - [ ] Antal af tilkøb skal passe til antal gæster: fx kan man kun vælge 5 morgenmadskurve, så den 6. gæst ikke får mad. Tilkøb pr. person (morgenmad, sengelinned, strikkekurv) skal have `max` = antal gæster, ligesom aktiviteterne allerede har (`weekActivities` i `lib/booking.js`)
+- [ ] Tilføj mulighed for køb af slutrengøring
 
 **Trin 4 – Bekræftelse**
 
