@@ -42,7 +42,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 - [x] Link til Rejseplanen
 
-## 🛏 Ophold (`/ophold/…`)
+## 🛏 Ophold (`/ophold/…`) - Helt done
 
 - [x] "Se et andet ophold" som dropdown magen til forsidens
 - [x] Dropdownen er lidt for lille
@@ -50,11 +50,11 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [x] Billeder mangler (mange `page`-billeder peger på `/images/…`, som ikke findes)
 - [x] Ret teksterne på siden og under hvert tema
 - [x] Info-tal på mobil skal stå på én linje
-- [ ] Aktivitetsplanen skal være mindre – ret farver og aktiviteter
-- [ ] Ret aktivitetsplanen på mobil
-- [ ] Ret opholdsbillederne og teksten på mobil
+- [x] Aktivitetsplanen skal være mindre – ret farver og aktiviteter
+- [x] Ret aktivitetsplanen på mobil
+- [x] Ret opholdsbillederne og teksten på mobil
 - [x] "Se planlagte aktiviteter her"-knap
-- [ ] Rette alt tekst på billedernde
+- [ ] Rette alt tekst på billederende
 
 ## Lejlighedsoversigt (`/lejligheder`)
 
@@ -69,7 +69,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [ ] Knappen "Skriv med bondekonen" skal ændres
 - [x] Praktisk information som på forsiden
 
-## Enkelt lejlighed (`/lejligheder/…`)
+## Enkelt lejlighed (`/lejligheder/…`) - Helt done
 
 - [x] "Tilbage til lejligheder"-knap øverst på siden
 - [x] Skriv priser på lejlighederne
@@ -82,11 +82,11 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [x] Links til sociale medier
 - [x] Ret sektionen "Følg os": medieboksen skal have en anden farve end grøn
 
-## FAQ
+## FAQ - Helt done
 
 - [x] Rigtige tekster i stedet for lorem ipsum
 - [x] Bredden og centreringen af spørgsmålene
-- [ ] Fjern understregningen fra tekst, der er klikket på
+- [x] Fjern understregningen fra tekst, der er klikket på
 - [x] Ingen filter valgt, når man kommer ind på siden
 
 ## Om os
@@ -119,6 +119,6 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [ ] Knap tilbage til forsiden nederst
 - [ ] Knapperne skal matche resten af sitet
 
-## Footer
+## Footer - Helt done
 
-- [ ] Lav footeren på mobil
+- [x] Lav footeren på mobil

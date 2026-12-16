@@ -1,7 +1,6 @@
 ---
 // Billede på den ene side, tekst på den anden.
 // Teksten sendes ind via <slot />, så siden selv bestemmer indholdet.
-// reverse = billedet til højre. decor = ternet mønster bag billedet.
 // tone = baggrund: "dark" (brun, standard) eller "sand" (lys, om os-siden).
 // imageRatio = billedets format, fx "3 / 4" (højt) eller "3 / 2" (bredt).
 interface Props {
@@ -65,20 +64,18 @@ const {
     background: var(--color-grey);
   }
 
-  /* Ternet "plaid" lavet med to gentagne striber – ingen billedfil */
+  
   .split__media--decor {
     padding: 2rem 0 0 2.5rem;
   }
 
+   /* decor: baggrundsbillede bag billedet */
   .split__media--decor::before {
-    content: '';
-    position: absolute;
-    inset: 0 30% 10% 0;
-    z-index: -1;
-    background:
-      repeating-linear-gradient(90deg, rgb(113 36 28 / 0.45) 0 2px, transparent 2px 24px),
-      repeating-linear-gradient(0deg, rgb(113 36 28 / 0.45) 0 2px, transparent 2px 24px),
-      #4a3633;
+    content: '';          
+    position: absolute; 
+    inset: 0 10% 10% 0;   
+    z-index: -1;          
+    background: url('/Stemningsbilleder/Inde/baggrundeffekt.png') center / cover no-repeat;
   }
 
   .split__text {
