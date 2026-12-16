@@ -99,7 +99,7 @@ const allStays = [
           ],
         },
       ],
-      // TODO: Galleriet er kopieret fra Venneophold – vælg billeder til dette ophold
+
       gallery: [
         {
           src: '/Lejligheder/Kornloftet_SydVest/IMG_0803 2.webp',
@@ -160,7 +160,7 @@ const allStays = [
       plans: [
         {
           name: 'Kreativitet og hygge',
-          image: '/Aktiviter/Efteraar/strik_kaffe.webp',
+          image: '/Stemningsbilleder/Inde/strikpaagulv.JPEG',
           imageAlt: 'Entré med bænk, tæppe og gummistøvler',
           items: [
             {

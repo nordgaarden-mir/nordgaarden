@@ -47,9 +47,9 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [x] "Se et andet ophold" som dropdown magen til forsidens
 - [x] Dropdownen er lidt for lille
 - [x] Menu og knapper linker direkte til et ophold (ingen redirect)
-- [ ] Billeder mangler (mange `page`-billeder peger på `/images/…`, som ikke findes)
+- [x] Billeder mangler (mange `page`-billeder peger på `/images/…`, som ikke findes)
 - [x] Ret teksterne på siden og under hvert tema
-- [ ] Info-tal på mobil skal stå på én linje
+- [x] Info-tal på mobil skal stå på én linje
 - [ ] Aktivitetsplanen skal være mindre – ret farver og aktiviteter
 - [ ] Ret aktivitetsplanen på mobil
 - [ ] Ret opholdsbillederne og teksten på mobil
