@@ -39,6 +39,12 @@ const allStays = [
     theme: false,
     image: '/Stemningsbilleder/Inde/sengmgulteppe.webp',
     imageAlt: 'Hovedpude og sengegavl i en af lejlighederne',
+    lead: 'Almindeligt ophold er til dig, der bare skal bruge et sted af være.',
+    body: [
+      'Trænger du til en tur på landt eller har du planer i de nærlæggende områder?',
+      'Med et almindeligt ophold, kommer og går du som du vil. Vælg blot den lejlighed der passer til dine behov.',
+      'Læs mere her hvis du vil mere om dette type ophold.',
+    ],
     summary:
       'Her kan du helt selv styre og skræddersy det perfekte ophold for dig. Du skal blot vælge en dato, lejlighed og antal gæster – og så nyde roen ved naturen.',
     included: [coffee],
@@ -79,6 +85,7 @@ const allStays = [
           name: 'Simpel tidsplan',
           image: '/Stemningsbilleder/Inde/gang_gummistoevler_spejl.JPEG',
           imageAlt: 'Entré med bænk, tæppe og gummistøvler',
+
           items: [
             {
               title: 'Ankomstdag: Ankomst',
@@ -368,7 +375,7 @@ const allStays = [
     id: 'bondegaardsferie',
     title: 'Bondegårdsferie',
     theme: true,
-    image: '/images/ophold-bondegaard.jpg',
+    image: '/Bondegaard/Dyr/runnyDucks.webp',
     imageAlt: 'Et får bliver fodret med hånden',
     lead: 'Tag familien under armen og nyd en ferie i bondekonens tegn.',
     body: [
