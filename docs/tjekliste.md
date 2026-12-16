@@ -10,7 +10,6 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [ ] Knapper og hover-effekter skal være ens overalt
 - [ ] Ret farven på chevron-pilene
 - [x] Tjek mobilvisning på Netlify (rigtig telefon)
-- [ ]
 
 ## Forside
 
@@ -33,7 +32,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 **Anmeldelser**
 
-- [ ] Ret på mobil
+- [x] Ret på mobil
 
 **Praktisk information**
 
@@ -41,7 +40,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 **Find vej**
 
-- [ ] Link til Rejseplanen
+- [x] Link til Rejseplanen
 
 ## 🛏 Ophold (`/ophold/…`)
 
@@ -79,7 +78,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 ## Aktiviteter
 
-- [ ] Slet billederne over ugen
+- [ ] Slet billederne over ugen på mobil.
 - [ ] Billeder mangler
 - [ ] Links til sociale medier
 - [ ] Ret sektionen "Følg os": medieboksen skal have en anden farve end grøn
@@ -107,6 +106,8 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [ ] Man skal kunne fravælge det, man har valgt
 - [ ] Billeder til tilkøb mangler
 - [ ] Bookingopsummeringen skal være mindre, så man kan følge med
+- [ ] Lejlighederne skal passe til antal gæster: tjek at `capacity` og antal senge (`beds` + `sofaBeds`) i `lejligheder.js` stemmer overens, og at filtreringen i trin 2 (`apartmentProblem` i `lib/booking.js`) bruger det rigtige tal
+- [ ] Antal af tilkøb skal passe til antal gæster: fx kan man kun vælge 5 morgenmadskurve, så den 6. gæst ikke får mad. Tilkøb pr. person (morgenmad, sengelinned, strikkekurv) skal have `max` = antal gæster, ligesom aktiviteterne allerede har (`weekActivities` i `lib/booking.js`)
 
 **Trin 4 – Bekræftelse**
 

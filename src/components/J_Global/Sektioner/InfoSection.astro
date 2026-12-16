@@ -18,25 +18,16 @@ const steps = [
   'Vælg aktiviteter eller tilkøb – ikke nødvendigt for at færdiggøre en booking – og hvor mange der overnatter.',
   'Færdiggør din booking ved at betale halvdelen af beløbet.',
 ]
-// De fem info-blokke. Bruges både til kolonnerne (computer) og dropdownen (mobil),
-// så teksten kun står ét sted. HTML er tilladt (links).
+
+
 const infoItems = [
   {
     title: 'Før booking',
     paragraphs: [
-      'Læs om de forskellige typer ophold. Du kan også tjekke vores ferielejligheder ud under "Se lejligheder" for at finde den helt rette lejlighed.',
+      'Læs om de forskellige typer <a href="/ophold/almideligt">ophold</a> . Du kan også tjekke vores ferielejligheder ud under <a href="/lejligheder">lejligheder</a>  for at finde den helt rette lejlighed.',
     ],
   },
-  {
-    title: 'Helligdage og ferier',
-    paragraphs: ['Sommerferien er forbeholdt bondegårdsferie.'],
-  },
-  {
-    title: 'Har du spørgsmål?',
-    paragraphs: [
-      `Se under <a href="/faq">FAQ</a> eller skriv en mail direkte til bondekonen <a href="mailto:${contact.email}">her</a>.`,
-    ],
-  },
+
   {
     title: 'Priser',
     paragraphs: [
@@ -49,10 +40,22 @@ const infoItems = [
     title: 'Ankomst & udtjekning',
     paragraphs: [
       'Indtjekning er fra kl. 15.00.',
-      'Udtjekning er kl. 10.00 på hverdage og kl. 11.00 i weekender.',
+      'Udtjekning er kl. 10.00',
       'Du er velkommen til at blive i fællesområdet eller haven indtil kl. 12.00.',
+      'Parkeringsplads tilgængelig, samt handicap parkering.'
     ],
   },
+    {
+    title: 'Helligdage, ferier og sæsonbooking',
+    paragraphs: ['Ophold med "tema" kan bookes fra 1. november–31. marts med booking af mindst 2 overnatninger.',
+'Bondegårdsferie kan bookes i skolernes ferier og udvalgte dage fra 1. maj til slutningen af august.',
+'Ferielejlighed med eget program kan bookes hele året.',
+'Skoleferier:',
+'Sommerferie uge 27–32: 3 eller 6 overnatninger, check-in søndag og onsdag.',
+'Efterårs- og påskeferie: 2 x 3 overnatninger. Juletemaweekender: 2 overnatninger.',
+'Uge 26 kan ikke bookes, fordi gården gøres klar til sommerferien.'],
+  },
+
 ]
 ---
 
@@ -73,9 +76,11 @@ const infoItems = [
             ))
           }
         </ol>
+        
         <TextLink href="/booking" color={tone === 'dark' ? 'light' : 'dark'}>
           Gå til booking
         </TextLink>
+        
       </InfoBlock>
 
             <!-- Computer: to kolonner med blokkene -->
@@ -134,16 +139,22 @@ const infoItems = [
     line-height: 1;
   }
 
-  .info__grid {
+   .info__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 3rem clamp(1.5rem, 4vw, 4rem);
+    gap: 3rem 0; 
+  }
+   
+  .info__grid > :first-child {
+    padding-right: clamp(1.5rem, 3vw, 2.5rem);
   }
 
-  .info__column {
+   .info__column {
     display: grid;
     gap: 2rem;
     align-content: start;
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
+    border-left: 1px solid currentColor;
   }
 
   .info__steps {
@@ -151,7 +162,7 @@ const infoItems = [
     gap: 1rem;
     margin: 0 0 1.5rem;
     padding: 0;
-    list-style: none; /* vi laver selv tallene i serif-font */
+    list-style: none; 
   }
 
   .info__steps li {
@@ -165,16 +176,28 @@ const infoItems = [
     font-size: 24px;
   }
 
-    /* Dropdowns kun på mobil – kolonnerne kun på computer */
+  
+
+   
   .info__mobile {
     display: none;
   }
 
   
 
-  @media (max-width: 900px) {
+   @media (max-width: 900px) {
     .info__grid {
       grid-template-columns: 1fr;
+    }
+
+   
+    .info__column {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .info__grid > :first-child {
+      padding-right: 0;
     }
   }
 
