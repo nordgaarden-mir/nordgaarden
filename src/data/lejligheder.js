@@ -83,6 +83,7 @@ export const apartments = [
       },
       ...imageList('holoftet-syd-vest', 8).slice(3), // TODO: billede 4–8
     ],
+
     capacity: 6,
     rooms: 2,
     bathrooms: 1,
