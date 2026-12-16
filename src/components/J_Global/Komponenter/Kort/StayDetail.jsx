@@ -3,6 +3,7 @@
 // - Opholdssiden: uden titel og med "Find lejlighed her"
 // aria-live gør, at skærmlæsere læser den nye tekst op, når man vælger
 // et andet ophold i vælgeren på forsiden.
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.jsx'
 import './StayDetail.css'
 
 export default function StayDetail({
@@ -33,10 +34,9 @@ export default function StayDetail({
         </p>
       )}
 
-      <a className="text-link stay-detail__link" href={linkHref}>
+      <TextLink href={linkHref} color={tone} srText={linkSrText}>
         {linkLabel}
-        <span className="visually-hidden"> {linkSrText}</span>
-      </a>
+      </TextLink>
     </div>
   )
 }

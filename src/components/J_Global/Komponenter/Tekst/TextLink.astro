@@ -1,6 +1,9 @@
 ---
 // Understreget serif-link, f.eks. "Læs mere her", "Send email", "Book ophold".
 // Et link behøver ikke JavaScript, derfor .astro og ikke React.
+// Til .jsx-filer: brug TextLink.jsx (samme styling, fra TextLink.css).
+import './TextLink.css'
+
 interface Props {
   href: string
   color?: 'light' | 'red' | 'dark'
@@ -16,25 +19,3 @@ const { href, color = 'light', srText } = Astro.props
   {srText && <span class="visually-hidden"> {srText}</span>}
 </a>
 
-<style>
-  .textlink {
-    line-height: 1.1;
-    text-underline-offset: 0.15em;
-    text-decoration-thickness: 1px;
-  }
-
-  .textlink:hover {
-    text-decoration-thickness: 2px;
-    color: var(--color-contrast-red);
-  }
-
-  .textlink--light {
-    color: var(--color-main-sand);
-  }
-  .textlink--red {
-    color: var(--color-contrast-red);
-  }
-  .textlink--dark {
-    color: var(--color-main-brown);
-  }
-</style>

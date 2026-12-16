@@ -44,10 +44,9 @@
   text-align: right;
 }
 
-.accordion__link {
+/* Linket (TextLink) i et punkt – lidt mindre end standard */
+.accordion__content .textlink {
   font-size: 26px;
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: 1px;
 }
 
 @media (max-width: 600px) {

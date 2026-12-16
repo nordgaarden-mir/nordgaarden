@@ -1,5 +1,5 @@
 /* Dropdown til at vælge ophold. Bruges på forsiden (StaySection.jsx)
-   og på opholdssiderne (C_Ophold/02_StaySection/StaySection.astro). */
+   og på opholdssiderne (C_Ophold/01_StaySection/StaySection.astro). */
 
 .stay-select {
   display: grid;

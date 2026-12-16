@@ -6,6 +6,7 @@
 // variant="compact": mindre titler, og det åbne punkt bliver rødt (FAQ-siden)
 //
 // Uden client:-direktiv bliver den bare til HTML – <details> virker alligevel.
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.jsx'
 import './Accordion.css'
 
 export default function Accordion({ items, variant = 'default' }) {
@@ -66,6 +67,9 @@ export default function Accordion({ items, variant = 'default' }) {
                   )}
               </p>
             )}
+
+            {/* Link under teksten, f.eks. "Book ophold" (lejlighedssiden) */}
+            {item.link && <TextLink href={item.link.href}>{item.link.label}</TextLink>}
           </div>
         </details>
       ))}
