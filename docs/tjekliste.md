@@ -46,10 +46,10 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 ## 🛏 Ophold (`/ophold/…`)
 
 - [x] "Se et andet ophold" som dropdown magen til forsidens
-- [ ] Dropdownen er lidt for lille
+- [x] Dropdownen er lidt for lille
 - [x] Menu og knapper linker direkte til et ophold (ingen redirect)
 - [ ] Billeder mangler (mange `page`-billeder peger på `/images/…`, som ikke findes)
-- [ ] Ret teksterne på siden og under hvert tema
+- [x] Ret teksterne på siden og under hvert tema
 - [ ] Info-tal på mobil skal stå på én linje
 - [ ] Aktivitetsplanen skal være mindre – ret farver og aktiviteter
 - [ ] Ret aktivitetsplanen på mobil
