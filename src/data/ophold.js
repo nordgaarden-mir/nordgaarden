@@ -15,7 +15,7 @@
 //   included    – "Inkluderer" (ikon + tekst). Teksterne skal stå præcis sådan,
 //                 for tilkøb i bookingen tjekker, om fx "Morgenmadskurv" er med.
 //   price       – fast pris for hele opholdet (tema-ophold)
-//   pricePerNight – pris pr. nat (almindeligt ophold)
+//   pricePerNight – pris pr. nat (basisophold)
 //   nights, arrivalDays, season, minGuests – regler for kalenderen i bookingen
 //                 (se forklaringen i src/lib/booking.js)
 //   page        – indhold, der kun står på opholdets egen side. null = ingen side.
@@ -34,15 +34,15 @@ const weekend = { nights: 2, arrivalDays: [5], minGuests: 2 }
 
 const allStays = [
   {
-    id: 'almindeligt',
-    title: 'Almindeligt ophold',
+    id: 'basisophold', // bruges i URL'en: /ophold/basisophold
+    title: 'Basisophold',
     theme: false,
     image: '/Stemningsbilleder/Inde/sengmgulteppe.webp',
-    imageAlt: 'Hovedpude og sengegavl i en af lejlighederne',
-    lead: 'Almindeligt ophold er til dig, der bare skal bruge et sted af være.',
+    imageAlt: 'Seng med broderet pude og natbord med lampe, kaffekop og notesbog',
+    lead: 'Basisophold er til dig, der bare skal bruge et sted at være.',
     body: [
       'Trænger du til en tur på landt eller har du planer i de nærlæggende områder?',
-      'Med et almindeligt ophold, kommer og går du som du vil. Vælg blot den lejlighed der passer til dine behov.',
+      'Med et basisophold, kommer og går du som du vil. Vælg blot den lejlighed der passer til dine behov.',
       'Læs mere her hvis du vil mere om dette type ophold.',
     ],
     summary:
@@ -59,22 +59,22 @@ const allStays = [
       images: {
         back: {
           src: '/Stemningsbilleder/Inde/sengudengejl.JPEG',
-          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+          alt: 'Soveværelse med redt seng, natbordslampe og et indrammet billede på væggen',
         },
         front: {
           src: '/Stemningsbilleder/Inde/kaffeidyne.webp',
-          alt: 'Åben bog og en kop kaffe i sort-hvid',
+          alt: 'Kop sort kaffe på en ternet dyne',
         },
       },
-      lead: 'Med et almindeligt ophold kan du helt selv sture og vælge hvad der skal inkluderes i dit ophold. Du skal blot vælge en dato, lejlighed og antal gæster.',
+      lead: 'Med et basisophold kan du helt selv styre og vælge hvad der skal inkluderes i dit ophold. Du skal blot vælge en dato, lejlighed og antal gæster.',
       body: [
         'Nyd roen på landet, gå en tur eller noget helt tredje? Valget er dit. Du kan tilkøbe aktiviteter, morgenmadskurv og meget andet, så du kan skrædersydde dit ophold, helt som du ønsker det.',
       ],
       booking: {
         title: 'Hvornår kan det bookes?',
         image: '/Stemningsbilleder/Inde/sengidagslys.webp',
-        imageAlt: 'Redt seng med en bog paa sengebordet',
-        lead: 'Et almindeligt ophold kan bookes hele året rundt og kan være fra 1 nat til flere uger. ',
+        imageAlt: 'Broderet pude på sengen ved et natbord med lampe og kaffekop',
+        lead: 'Et basisophold kan bookes hele året rundt og kan være fra 1 nat til flere uger. ',
         body: [
           'Der kan være enkelte perioder, i forbindelse med højtider og ferier hvor "Bondegårdsferie" har fortrinsret. Kontakt bondekonen, hvis du har spørgsmål, eller læs under "praktisk information" på forsiden, hvis du vil vide mere.',
           'Ankomst fredag kl. 15 og udtjek på afrejse dag kl. 10.',
@@ -84,7 +84,7 @@ const allStays = [
         {
           name: 'Simpel tidsplan',
           image: '/Stemningsbilleder/Inde/gang_gummistoevler_spejl.JPEG',
-          imageAlt: 'Entré med bænk, tæppe og gummistøvler',
+          imageAlt: 'Entré med spejl, træbænk med tæppe og gummistøvler',
 
           items: [
             {
@@ -103,10 +103,10 @@ const allStays = [
       gallery: [
         {
           src: '/Lejligheder/Kornloftet_SydVest/IMG_0803 2.webp',
-          alt: 'Venner spiller kort ved levende lys',
+          alt: 'Spiseplads med træbord under to lamper og vinduer ud mod haven',
         },
-        { src: '/Stemningsbilleder/Inde/heaklet.webp', alt: 'Strikkepinde i hvidt garn' },
-        { src: '/Bondegaard/Dyr/findus_eyecontact.webp', alt: 'Kop kaffe på et ternet tæppe' },
+        { src: '/Stemningsbilleder/Inde/heaklet.webp', alt: 'Hænder, der hækler med cremefarvet garn' },
+        { src: '/Bondegaard/Dyr/findus_eyecontact.webp', alt: 'Stribet kat i græs med visne blade, der kigger op i kameraet' },
       ],
     },
   },
@@ -116,7 +116,7 @@ const allStays = [
     title: 'Venneophold',
     theme: true,
     image: '/Stemningsbilleder/Inde/aktivspilogvin3.webp',
-    imageAlt: 'En åben bog og en kop kaffe på et træbord',
+    imageAlt: 'Brætspil, vin og tændte stearinlys på et træbord',
     lead: 'Trænger du og en ven til en lille pause fra den travle hverdag?',
     body: [
       'Måske ville en tur på landet, omgivet af rolige omgivelser, natur, dyr og stilhed være noget for jer.',
@@ -134,12 +134,12 @@ const allStays = [
       quote: 'Trænger du og dine venner til et afbræk med hyggelige stunder og tid til hinanden?',
       images: {
         back: {
-          src: '/Stemningsbilleder/Inde/bogpaabord.JPEG ',
-          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+          src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+          alt: 'Åben bog og kop kaffe på et træbord med et hvidt sjal over stoleryggen',
         },
         front: {
           src: '/Stemningsbilleder/Inde/aktivspilogvin3.webp',
-          alt: 'Åben bog og en kop kaffe i sort-hvid',
+          alt: 'Brætspil, vin og tændte stearinlys på et træbord',
         },
       },
       lead: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
@@ -150,7 +150,7 @@ const allStays = [
       booking: {
         title: 'Hvornår kan det bookes?',
         image: '/Stemningsbilleder/Inde/sengidagslys.webp',
-        imageAlt: 'Redt seng med en bog paa sengebordet',
+        imageAlt: 'Broderet pude på sengen ved et natbord med lampe og kaffekop',
         lead: 'Venneweekender kan bookes fra 1. november til 31. marts og er altid 2 overnatninger for minimum 2 personer.',
         body: [
           'Hvis man vil forlænge eller forkorte sit ophold, kan man lave en forespørgsel hos bondekonen, inden man booker. Ellers er udgangspunktet for denne type ophold en weekend.',
@@ -161,7 +161,7 @@ const allStays = [
         {
           name: 'Kreativitet og hygge',
           image: '/Stemningsbilleder/Inde/strikpaagulv.JPEG',
-          imageAlt: 'Entré med bænk, tæppe og gummistøvler',
+          imageAlt: 'Person i strikket trøje, der strikker med træpinde',
           items: [
             {
               title: 'Fredag: Ankomst',
@@ -184,7 +184,7 @@ const allStays = [
         {
           name: 'Outdoor og hygge',
           image: '/Natur/Koholm mosen.webp',
-          imageAlt: 'Sti gennem naturen ved fjorden',
+          imageAlt: 'Grusvej mellem marker og træer i sollys',
           items: [
             {
               title: 'Fredag: Ankomst',
@@ -207,11 +207,11 @@ const allStays = [
       ],
       gallery: [
         {
-          src: ' /Stemningsbilleder/Ude/aegikurvhold.webp',
-          alt: 'Venner spiller kort ved levende lys',
+          src: '/Stemningsbilleder/Ude/aegikurvhold.webp',
+          alt: 'Kurv med friske æg i forskellige farver',
         },
-        { src: '/Aktiviter/Sommer/iceCream.webp', alt: 'Strikkepinde i hvidt garn' },
-        { src: '/Tilbudspakker/IMG_0949.webp', alt: 'Kop kaffe på et ternet tæppe' },
+        { src: '/Aktiviter/Sommer/iceCream.webp', alt: 'Fire hænder, der holder hver sin store softice' },
+        { src: '/Tilbudspakker/IMG_0949.webp', alt: 'Kurv med smør, brød, pølse, syltetøj og æg' },
       ],
     },
   },
@@ -221,7 +221,7 @@ const allStays = [
     title: 'Outdoor ophold',
     theme: true,
     image: '/Natur/tur på Skuldelev ås.webp',
-    imageAlt: 'Sti gennem naturen ved vandet',
+    imageAlt: 'Trampesti gennem højt græs langs et hegn',
     lead: 'Frisk luft, vandreture og bål.',
     body: [
       'Kom ud i naturen omkring Nordgården og oplev det mange faciliteter som området tilbyder.',
@@ -237,8 +237,8 @@ const allStays = [
     page: {
       quote: 'Pak vandreskoene, outdoor geart og fiskestængerne til et ophold tæt på naturen.',
       images: {
-        back: { src: '/Natur/sivbred.webp', alt: 'Et får bliver fodret med hånden' },
-        front: { src: '/Natur/gummistoevler.webp', alt: 'To heste ved hegnet' },
+        back: { src: '/Natur/sivbred.webp', alt: 'Tagrør ved vandet under en grå himmel' },
+        front: { src: '/Natur/gummistoevler.webp', alt: 'Gummistøvler på en grussti' },
       },
       lead: 'Med naturen for døren, tilbyder Nordgården mange muligheder for aktiviteter hvor naturen er i fokus.',
       body: [
@@ -248,7 +248,7 @@ const allStays = [
       booking: {
         title: 'Hvornår kan det bookes?',
         image: '/Stemningsbilleder/Inde/sengidagslys.webp',
-        imageAlt: 'Redt seng med en bog paa sengebordet',
+        imageAlt: 'Broderet pude på sengen ved et natbord med lampe og kaffekop',
         lead: 'Outdoor ophold kan bookes hele året rundt, med forbehold for ændringer i den inkluderet pakke.',
         body: [
           'I sommerperioden kan der være begrænskinger for sengelinnet og håndklæder, grundet andre ophold på Nordgården.',
@@ -259,7 +259,7 @@ const allStays = [
         {
           name: 'outdoor weekend',
           image: '/Natur/shelter.webp',
-          imageAlt: 'shelterplads med bålsted',
+          imageAlt: 'Shelter med bænke og borde mellem træerne',
           items: [
             { title: 'Fredag: Ankomst', text: 'Kaffe og kage kl. 16 i gården.' },
             {
@@ -278,9 +278,9 @@ const allStays = [
         },
       ],
       gallery: [
-        { src: '/Natur/efteraarsfarver.webp', alt: 'Gårdens sorte labrador' },
-        { src: '/Natur/gaavedvandet.webp', alt: 'Sort får på marken' },
-        { src: '/Natur/møllekrogen 2.webp', alt: 'Gummistøvler foran pejsen' },
+        { src: '/Natur/efteraarsfarver.webp', alt: 'Træer i efterårsfarver omkring en grøn eng' },
+        { src: '/Natur/gaavedvandet.webp', alt: 'Gummistøvle på en mudret sti i græsset' },
+        { src: '/Natur/møllekrogen 2.webp', alt: 'Grussti langs fjorden en solrig dag' },
       ],
     },
   },
@@ -290,7 +290,7 @@ const allStays = [
     title: 'Ro til to',
     theme: true,
     image: '/Aktiviter/Vinter/gameNight.webp',
-    imageAlt: 'To glas vin og levende lys på et bord',
+    imageAlt: 'Brætspil, hvidvin og stearinlys på et bord om aftenen',
     lead: 'Tid til hinanden – langt fra hverdagen.',
     body: [
       'Sæt hverdagen på pause og vælg hinanden for en weekend. Find roen og afslapningen, på en gård hvor I kun skal tage stillig til det I har lyst til.',
@@ -308,11 +308,11 @@ const allStays = [
       images: {
         back: {
           src: '/Stemningsbilleder/Inde/sengudenkaffekop.webp',
-          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+          alt: 'Seng med puder og natbord med lampe',
         },
         front: {
           src: '/Stemningsbilleder/Inde/spilfor2.webp',
-          alt: 'Åben bog og en kop kaffe i sort-hvid',
+          alt: 'To glas hvidvin og stearinlys ved et brætspil',
         },
       },
       lead: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
@@ -323,7 +323,7 @@ const allStays = [
       booking: {
         title: 'Hvornår kan det bookes?',
         image: '/Stemningsbilleder/Inde/sengidagslys.webp',
-        imageAlt: 'Redt seng med en bog paa sengebordet',
+        imageAlt: 'Broderet pude på sengen ved et natbord med lampe og kaffekop',
         lead: 'Ro til to kan bookes fra 1. november til 31. marts og er altid 2 overnatninger for minimum 2 personer.',
         body: [
           'Hvis man vil forlænge eller forkorte sit ophold, kan man lave en forespørgsel hos bondekonen, inden man booker. Ellers er udgangspunktet for denne type ophold en weekend.',
@@ -334,7 +334,7 @@ const allStays = [
         {
           name: 'Ro til to weekend',
           image: '/Tilbudspakker/IMG_0792 2.webp',
-          imageAlt: 'Entré med bænk, tæppe og gummistøvler',
+          imageAlt: 'Kurv med rødvin og to glas på en stribet dyne',
           items: [
             {
               title: 'Fredag: Ankomst',
@@ -363,10 +363,10 @@ const allStays = [
       gallery: [
         {
           src: '/Stemningsbilleder/Inde/Kaffekop på metalildsted med brænde 1.png',
-          alt: 'Venner spiller kort ved levende lys',
+          alt: 'Brændeovn med ild og en kop kaffe ved brændet',
         },
-        { src: '/Tilbudspakker/IMG_0797 2.webp', alt: 'Strikkepinde i hvidt garn' },
-        { src: '/Natur/efteraarstrae.webp', alt: 'Kop kaffe på et ternet tæppe' },
+        { src: '/Tilbudspakker/IMG_0797 2.webp', alt: 'Kurv med vin, nøgler og velkomstmappe på køkkenbordet' },
+        { src: '/Natur/efteraarstrae.webp', alt: 'Træ med gule efterårsblade foran et tegltag' },
       ],
     },
   },
@@ -376,7 +376,7 @@ const allStays = [
     title: 'Bondegårdsferie',
     theme: true,
     image: '/Bondegaard/Dyr/runnyDucks.webp',
-    imageAlt: 'Et får bliver fodret med hånden',
+    imageAlt: 'To løbeænder, der går mellem blade ved et drivhus',
     lead: 'Tag familien under armen og nyd en ferie i bondekonens tegn.',
     body: [
       'Med et fuldt program skal I ikke forholde jer til andet end indtjekning – resten klarer bondekonen.',
@@ -394,16 +394,16 @@ const allStays = [
       images: {
         back: {
           src: '/Bondegaard/Gaard/gaard_bagside4.webp',
-          alt: 'Et får bliver fodret med hånden',
+          alt: 'Gårdens hvide bygning og et stort træ under blå himmel',
         },
-        front: { src: '/Bondegaard/Dyr/runnyDucks.webp', alt: 'To heste ved hegnet' },
+        front: { src: '/Bondegaard/Dyr/runnyDucks.webp', alt: 'To løbeænder, der går mellem blade ved et drivhus' },
       },
       lead: 'Med et fuldt program skal I ikke forholde jer til andet end indtjekning.',
       body: ['Fodr dyrene, hils på gårdens mange pelsede beboere og nyd roen på landet.'],
       booking: {
         title: 'Hvornår kan det bookes?',
         image: '/Stemningsbilleder/Inde/sengidagslys.webp',
-        imageAlt: 'Redt seng med en bog paa sengebordet',
+        imageAlt: 'Broderet pude på sengen ved et natbord med lampe og kaffekop',
         lead: 'Bondegårdsferie kan bookes i sommerferien og udvalgte weekender fra maj til Oktober.',
         body: [
           'Bondegårdsferie er altid 2 overnatninger for minimum 2 personer. Ferien er for alle som vil komme tættere på bondegårdslivet og aktiviteterne svinger fra årstiden.',
@@ -413,7 +413,7 @@ const allStays = [
         {
           name: 'Bondegårdsweekend',
           image: '/Aktiviter/Sommer/pandekager.webp',
-          imageAlt: 'Ponyer der græsser',
+          imageAlt: 'Barn, der ser på pandekager blive bagt over bål i haven',
           items: [
             { title: 'Fredag: Ankomst', text: 'Kaffe og kage kl. 16 i gården.' },
             {
@@ -440,9 +440,9 @@ const allStays = [
         },
       ],
       gallery: [
-        { src: '/Bondegaard/Dyr/chicken_fodring.webp', alt: 'Gårdens sorte labrador' },
-        { src: '/Stemningsbilleder/Ude/ridetur.webp', alt: 'Sort får på marken' },
-        { src: '/Stemningsbilleder/Inde/tearteubagt.webp', alt: 'Gummistøvler foran pejsen' },
+        { src: '/Bondegaard/Dyr/chicken_fodring.webp', alt: 'Høns, der spiser i hønsehuset' },
+        { src: '/Stemningsbilleder/Ude/ridetur.webp', alt: 'Barn rider på en pony, mens en voksen går ved siden af på en landevej' },
+        { src: '/Stemningsbilleder/Inde/tearteubagt.webp', alt: 'Ubagt rabarbertærte i en hvid tærteform' },
       ],
     },
   },
@@ -452,7 +452,7 @@ const allStays = [
     title: 'Digital detox',
     theme: true,
     image: '/Stemningsbilleder/Inde/bogogstol.webp',
-    imageAlt: 'Gummistøvler foran en pejs',
+    imageAlt: 'Åben bog og kop kaffe på et spisebord ved vinduet',
     lead: 'Læg telefonen og find roen på landet.',
     body: [
       'En weekend uden skærme. Med natur, dyr og tid til at være til stede.',
@@ -470,11 +470,11 @@ const allStays = [
       images: {
         back: {
           src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
-          alt: 'Åben bog på et bord med et strikket sjal over stoleryggen',
+          alt: 'Åben bog og kop kaffe på et træbord med et hvidt sjal over stoleryggen',
         },
         front: {
           src: '/Stemningsbilleder/Inde/fodder1.webp',
-          alt: 'Åben bog og en kop kaffe i sort-hvid',
+          alt: 'Fødder i uldsokker på en stribet dyne',
         },
       },
       lead: 'Kom helt ned i gear med et digital detox ophold, hvor I holder fokus på roen og naturen omkring jer.',
@@ -485,7 +485,7 @@ const allStays = [
       booking: {
         title: 'Hvornår kan det bookes?',
         image: '/Stemningsbilleder/Inde/sengidagslys.webp',
-        imageAlt: 'Redt seng med en bog paa sengebordet',
+        imageAlt: 'Broderet pude på sengen ved et natbord med lampe og kaffekop',
         lead: 'Digital detox kan bookes fra 1. november til 31. marts og er altid 2 overnatninger for minimum 2 personer.',
         body: [
           'Hvis man vil forlænge eller forkorte sit ophold, kan man lave en forespørgsel hos bondekonen, inden man booker. Ellers er udgangspunktet for denne type ophold en weekend.',
@@ -496,7 +496,7 @@ const allStays = [
         {
           name: 'Detox weekend',
           image: '/Bondegaard/Dyr/sheep_hay.webp',
-          imageAlt: 'Dyr der spiser',
+          imageAlt: 'Sort får, der spiser hø på en frostklædt mark',
           items: [
             {
               title: 'Fredag: Ankomst',
@@ -521,10 +521,10 @@ const allStays = [
       gallery: [
         {
           src: '/Aktiviter/Efteraar/suduko_strik.webp',
-          alt: 'Venner spiller kort ved levende lys',
+          alt: 'Sudokuhæfte, notesbog og hækletøj på et træbord',
         },
-        { src: '/Stemningsbilleder/Ude/vinterbadning.webp', alt: 'Strikkepinde i hvidt garn' },
-        { src: '/Tilbudspakker/IMG_0817 2.webp', alt: 'Kop kaffe på et ternet tæppe' },
+        { src: '/Stemningsbilleder/Ude/vinterbadning.webp', alt: 'Bænk med håndklæder og en kurv på badebroen ved fjorden' },
+        { src: '/Tilbudspakker/IMG_0817 2.webp', alt: 'Morgenmadskurv med ost, brød, pølse, syltetøj og æg' },
       ],
     },
   },

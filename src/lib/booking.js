@@ -109,7 +109,7 @@ export function canDepart(stay, arrival, key, booked) {
 
 // Hvad sker der, når man klikker på en dato? Returnerer de nye datoer.
 //  - Tema-ophold: klik = ankomst, og hjemrejsen sættes automatisk.
-//  - Almindeligt: første klik = ankomst, andet klik = hjemrejse.
+//  - Basisophold: første klik = ankomst, andet klik = hjemrejse.
 export function pickDate(stay, dates, key, today, booked) {
   const { arrival, departure } = dates
 

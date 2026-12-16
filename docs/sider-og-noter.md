@@ -127,7 +127,7 @@ PageHero, opholdet (billeder + tekst + "Se et andet ophold"), "Inkluderet i et o
 - **StayDetail** er en React-komponent uden `client:`. Den bliver til ren HTML.
 
 ### Ophold samlet ét sted
-- **Alle 6 ophold ligger i én liste i `ophold.js`.** Det er Almindeligt, Venneophold, Outdoor, Parophold, Bondegårdsferie og Digital detox.
+- **Alle 6 ophold ligger i én liste i `ophold.js`.** Det er Basisophold, Venneophold, Outdoor, Parophold, Bondegårdsferie og Digital detox.
 - **Hvem henter hvad:**
   - Forsiden henter `themeStays`.
   - Opholdssiderne henter `stayPages`.
@@ -235,7 +235,7 @@ PageHero, aktivitetsplan med ugevælger ("‹ Uge 47 ›"), "Billeder fra tidlig
 - **Alle 6 ophold** står i listen.
 - **Kalenderen følger opholdets regler:**
   - Tema-ophold kan kun starte en fredag og varer 2 nætter. Ét klik vælger fredag til søndag.
-  - Ved almindeligt ophold er første klik ankomst og andet klik hjemrejse.
+  - Ved basisophold er første klik ankomst og andet klik hjemrejse.
   - Man kan ikke vælge en periode hen over en optaget nat.
   - Sæsoner: Venneophold kan bookes 1. nov. – 31. marts, og Bondegårdsferie kun om sommeren.
 - **Farver:** grå er ledig, rød er ikke tilgængelig, mørkegrøn er særlige ophold, og lysegrøn er valgt. Dage, der ikke kan vælges, er overstreget.
