@@ -12,8 +12,12 @@ export const contact = {
 
 // TODO: Rigtige links til Nordgårdens profiler
 export const socials = [
-  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/' },
-  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/' },
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/feriepaanordgaarden/' },
+  {
+    label: 'Instagram',
+    icon: 'instagram',
+    href: 'https://www.instagram.com/nordgaardenferiepaalandet/?hl=da/',
+  },
 ]
 
 // Genveje i footeren.

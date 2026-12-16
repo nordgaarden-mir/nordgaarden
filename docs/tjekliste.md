@@ -7,17 +7,17 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 ## Gennemgående (alle sider)
 
 - [x] Mobil-redesign generelt ("not good" på alle sider) – del op i konkrete punkter
-- [ ] Knapper og hover-effekter skal være ens overalt
-- [ ] Ret farven på chevron-pilene
+- [x] Knapper og hover-effekter skal være ens overalt
+- [x] Ret farven på chevron-pilene
 - [x] Tjek mobilvisning på Netlify (rigtig telefon)
 
 ## Forside
 
 **Skræddersyet ophold**
 
-- [ ] Billede til Ro til to
-- [ ] Billede til Bondegårdsferie (peger på `/images/ophold-bondegaard.jpg`, som ikke findes)
-- [ ] Ret teksten
+- [x] Billede til Ro til to
+- [x] Billede til Bondegårdsferie (peger på `/images/ophold-bondegaard.jpg`, som ikke findes)
+- [x] Ret teksten
 
 **Oplev mere på landet**
 
@@ -61,11 +61,11 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [x] Alle billeder skal ind
 - [x] Titler mangler
 - [x] Ret informationen om hver lejlighed i hover-effekten, og tilføj priser
-- [ ] Måske info under hver lejlighed
+- [x] Måske info under hver lejlighed
 - [ ] Filter: mangler knappen "Høloftet Nordvest"
-- [ ] Filter: ret farven
+- [x] Filter: ret farven
 - [ ] Filter på mobil: skal ikke scrolle
-- [ ] Ret teksten under forklaringen af opholdene
+- [x] Ret teksten under forklaringen af opholdene
 - [ ] Knappen "Skriv med bondekonen" skal ændres
 - [x] Praktisk information som på forsiden
 
@@ -77,17 +77,17 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 ## Aktiviteter
 
-- [ ] Slet billederne over ugen på mobil.
+- [x] Slet billederne over ugen på mobil.
 - [ ] Billeder mangler
-- [ ] Links til sociale medier
-- [ ] Ret sektionen "Følg os": medieboksen skal have en anden farve end grøn
+- [x] Links til sociale medier
+- [x] Ret sektionen "Følg os": medieboksen skal have en anden farve end grøn
 
 ## FAQ
 
-- [ ] Rigtige tekster i stedet for lorem ipsum
-- [ ] Bredden og centreringen af spørgsmålene
+- [x] Rigtige tekster i stedet for lorem ipsum
+- [x] Bredden og centreringen af spørgsmålene
 - [ ] Fjern understregningen fra tekst, der er klikket på
-- [ ] Ingen filter valgt, når man kommer ind på siden
+- [x] Ingen filter valgt, når man kommer ind på siden
 
 ## Om os
 

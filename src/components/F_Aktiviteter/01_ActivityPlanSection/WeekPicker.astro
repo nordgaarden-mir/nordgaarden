@@ -56,13 +56,13 @@ const { week } = Astro.props
   .week-picker__arrow {
     display: grid;
     place-items: center;
-    width: 44px; /* stort nok klikområde, selvom pilen er smal */
+    width: 44px; 
     height: 44px;
     margin-bottom: 0.75rem;
     padding: 0;
     background: none;
     border: 0;
-    color: var(--color-contrast-red);
+    color: var(--color-main-sand);
     cursor: pointer;
   }
 
@@ -75,7 +75,7 @@ const { week } = Astro.props
   }
 
   .week-picker__arrow:hover:not([aria-disabled='true']) {
-    color: var(--color-main-sand);
+    color: var(--color-main-green);
   }
 
   .week-picker__arrow:focus-visible {
