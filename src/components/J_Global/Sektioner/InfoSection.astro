@@ -19,7 +19,6 @@ const steps = [
   'Færdiggør din booking ved at betale halvdelen af beløbet.',
 ]
 
-
 const infoItems = [
   {
     title: 'Før booking',
@@ -42,20 +41,21 @@ const infoItems = [
       'Indtjekning er fra kl. 15.00.',
       'Udtjekning er kl. 10.00',
       'Du er velkommen til at blive i fællesområdet eller haven indtil kl. 12.00.',
-      'Parkeringsplads tilgængelig, samt handicap parkering.'
+      'Parkeringsplads tilgængelig, samt handicap parkering.',
     ],
   },
-    {
+  {
     title: 'Helligdage, ferier og sæsonbooking',
-    paragraphs: ['Ophold med "tema" kan bookes fra 1. november–31. marts med booking af mindst 2 overnatninger.',
-'Bondegårdsferie kan bookes i skolernes ferier og udvalgte dage fra 1. maj til slutningen af august.',
-'Ferielejlighed med eget program kan bookes hele året.',
-'Skoleferier:',
-'Sommerferie uge 27–32: 3 eller 6 overnatninger, check-in søndag og onsdag.',
-'Efterårs- og påskeferie: 2 x 3 overnatninger. Juletemaweekender: 2 overnatninger.',
-'Uge 26 kan ikke bookes, fordi gården gøres klar til sommerferien.'],
+    paragraphs: [
+      'Ophold med "tema" kan bookes fra 1. november–31. marts med booking af mindst 2 overnatninger.',
+      'Bondegårdsferie kan bookes i skolernes ferier og udvalgte dage fra 1. maj til slutningen af august.',
+      'Ferielejlighed med eget program kan bookes hele året.',
+      'Skoleferier:',
+      'Sommerferie uge 27–32: 3 eller 6 overnatninger, check-in søndag og onsdag.',
+      'Efterårs- og påskeferie: 2 x 3 overnatninger. Juletemaweekender: 2 overnatninger.',
+      'Uge 26 kan ikke bookes, fordi gården gøres klar til sommerferien.',
+    ],
   },
-
 ]
 ---
 
@@ -67,27 +67,26 @@ const infoItems = [
     <div class="info__grid">
       <InfoBlock title="Hvordan booker man?" size="sm">
         <ol class="info__steps">
-          {
-            steps.map((step, index) => (
-              <li>
-                <span class="info__number">{String(index + 1).padStart(2, '0')}</span>
-                <span class="text-body-sm">{step}</span>
-              </li>
-            ))
-          }
+          {steps.map((step, index) => (
+            <li>
+              <span class="info__number">{String(index + 1).padStart(2, '0')}</span>
+              <span class="text-body-sm">{step}</span>
+            </li>
+          ))}
         </ol>
-        
+
         <TextLink href="/booking" color={tone === 'dark' ? 'light' : 'dark'}>
           Gå til booking
         </TextLink>
-        
       </InfoBlock>
 
-            <!-- Computer: to kolonner med blokkene -->
+      <!-- Computer: to kolonner med blokkene -->
       <div class="info__column info__desktop">
         {infoItems.slice(0, 3).map((item) => (
           <InfoBlock title={item.title} size="sm">
-            {item.paragraphs.map((p) => <p class="text-body-sm" set:html={p} />)}
+            {item.paragraphs.map((p) => (
+              <p class="text-body-sm" set:html={p} />
+            ))}
           </InfoBlock>
         ))}
       </div>
@@ -95,7 +94,9 @@ const infoItems = [
       <div class="info__column info__desktop">
         {infoItems.slice(3).map((item) => (
           <InfoBlock title={item.title} size="sm">
-            {item.paragraphs.map((p) => <p class="text-body-sm" set:html={p} />)}
+            {item.paragraphs.map((p) => (
+              <p class="text-body-sm" set:html={p} />
+            ))}
           </InfoBlock>
         ))}
       </div>
@@ -105,14 +106,24 @@ const infoItems = [
         {infoItems.map((item, index) => (
           <details class="accordion__item">
             <summary class="accordion__summary">
-              <span class="text-number accordion__number">{String(index + 1).padStart(2, '0')}</span>
+              <span class="text-number accordion__number">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               <span class="accordion__title">{item.title}</span>
-              <svg class="accordion__icon" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true">
+              <svg
+                class="accordion__icon"
+                width="14"
+                height="8"
+                viewBox="0 0 14 8"
+                aria-hidden="true"
+              >
                 <path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" />
               </svg>
             </summary>
             <div class="accordion__content">
-              {item.paragraphs.map((p) => <p class="text-body" set:html={p} />)}
+              {item.paragraphs.map((p) => (
+                <p class="text-body" set:html={p} />
+              ))}
             </div>
           </details>
         ))}
@@ -139,17 +150,17 @@ const infoItems = [
     line-height: 1;
   }
 
-   .info__grid {
+  .info__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 3rem 0; 
+    gap: 3rem 0;
   }
-   
+
   .info__grid > :first-child {
     padding-right: clamp(1.5rem, 3vw, 2.5rem);
   }
 
-   .info__column {
+  .info__column {
     display: grid;
     gap: 2rem;
     align-content: start;
@@ -160,9 +171,15 @@ const infoItems = [
   .info__steps {
     display: grid;
     gap: 1rem;
-    margin: 0 0 1.5rem;
+    margin: 0;
     padding: 0;
-    list-style: none; 
+    list-style: none;
+  }
+
+  /* "Gå til booking" nederst i kolonnen, så det flugter med bunden af de
+     andre kolonner (Parkeringsplads …) – uanset skærmbredde */
+  .info__grid > :global(:first-child > .textlink) {
+    margin-top: auto;
   }
 
   .info__steps li {
@@ -176,21 +193,15 @@ const infoItems = [
     font-size: 24px;
   }
 
-  
-
-   
   .info__mobile {
     display: none;
   }
 
-  
-
-   @media (max-width: 900px) {
+  @media (max-width: 900px) {
     .info__grid {
       grid-template-columns: 1fr;
     }
 
-   
     .info__column {
       padding-left: 0;
       border-left: 0;

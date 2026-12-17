@@ -32,7 +32,8 @@ export default function Accordion({ items, variant = 'default' }) {
 
           <div className="accordion__content">
             <p className="text-body">
-              {/* En linje, der starter med "# ", bliver til en lille titel */}
+              {/* En linje, der starter med "# ", bliver til en lille titel.
+                  Links skrives som HTML i teksten: <a href="/ophold">HER</a> */}
               {item.text
                 .trim()
                 .split('\n')
@@ -43,7 +44,9 @@ export default function Accordion({ items, variant = 'default' }) {
                       {line.slice(2)}
                     </strong>
                   ) : (
-                    `${line}\n`
+                    // dangerouslySetInnerHTML = React's set:html, så links virker.
+                    // Sikkert her, fordi teksten kommer fra vores egne datafiler
+                    <span key={lineIndex} dangerouslySetInnerHTML={{ __html: `${line}\n` }} />
                   ),
                 )}
             </p>
