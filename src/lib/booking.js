@@ -131,33 +131,66 @@ export function formatPrice(amount) {
   return `${amount.toLocaleString('da-DK')},-`
 }
 
+// Er tilkøbet allerede med i opholdet? (fx morgenmad og sengelinned i tema-ophold)
+// addon.includedName skal stå præcis sådan i opholdets "included" i ophold.js.
+// Bruges både af tilkøbssiden (AddonStep) og af kvitteringen (bookingLines).
+export function isIncluded(stay, addon) {
+  return Boolean(
+    stay && addon.includedName && stay.included?.some((item) => item.label === addon.includedName),
+  )
+}
+
 // Linjerne i opsummeringen: { qty, label, price }
 // Hvert trin lægger sin del til: ophold → lejlighed → tilkøb (trin 3)
 export function bookingLines(stay, booking, apartment = null, addons = []) {
   if (!stay) return []
   const lines = []
 
+  const { arrival, departure } = booking
+  const nights = stay.nights ?? (arrival && departure ? nightsBetween(arrival, departure) : 0)
+
   if (stay.nights) {
     lines.push({ qty: 1, label: stay.title, price: stay.price })
+    const extraGuests = Math.max(0, booking.guests - stay.minGuests)
+    if (extraGuests > 0 && stay.extraGuestPrice) {
+      lines.push({
+        qty: extraGuests,
+        label: 'Ekstra gæster',
+        price: extraGuests * stay.extraGuestPrice,
+      })
+    }
   } else {
-    const { arrival, departure } = booking
-    const nights = arrival && departure ? nightsBetween(arrival, departure) : 0
     lines.push(
       nights === 0
-        ? { qty: 1, label: stay.title, price: null } // pris kommer, når datoerne er valgt
+        ? { qty: 1, label: stay.title, price: null }
         : { qty: nights, label: `${stay.title} (nætter)`, price: nights * stay.pricePerNight },
     )
   }
 
-  // Lejligheden er med i opholdets pris (TODO: forskellige priser pr. lejlighed?)
-  if (apartment) lines.push({ qty: 1, label: apartment.title, price: 0 })
+  if (apartment) lines.push({ qty: 1, label: `${apartment.title} (inkluderet)`, price: 0 })
 
-  // Tilkøb: booking.addons er { id: antal }, f.eks. { 'velkomstkurv-roed': 1 }
+  // Tilkøb: booking.addons er { id: antal }, f.eks. { 'velkomstkurv-roed': 1 }.
+  // Inkluderede tilkøb står også på kvitteringen: én pr. gæst, til 0 kr.
   for (const addon of addons) {
-    const qty = booking.addons?.[addon.id] ?? 0
-    if (qty > 0) lines.push({ qty, label: addon.title, price: qty * addon.price })
-  }
+    const included = isIncluded(stay, addon)
+    const qty = included ? booking.guests : (booking.addons?.[addon.id] ?? 0)
 
+    if (qty > 0) {
+      // Tilkøb pr. dag (morgenmad) ganges med antal nætter
+      const days = addon.perDay ? nights : 1
+
+      // Ekstra oplysninger i parentesen, fx "(2 nætter, inkluderet i ophold)"
+      const details = []
+      if (addon.perDay) details.push(`${days} ${days === 1 ? 'nat' : 'nætter'}`)
+      if (included) details.push('inkluderet')
+
+      lines.push({
+        qty,
+        label: details.length > 0 ? `${addon.title} (${details.join(', ')})` : addon.title,
+        price: included ? 0 : qty * addon.price * days,
+      })
+    }
+  }
   return lines
 }
 
@@ -189,10 +222,8 @@ export function apartmentProblem(apartment, booking, apartmentBookings) {
   return null
 }
 
-/* ---------------- Gem mellem trinene ---------------- */
+/* ---------------- Tilbageknap som gemmer stien, ligesom en browser ---------------- */
 
-// sessionStorage: huskes, mens fanen er åben – også når man skifter side.
-// Lukker man fanen, starter bookingen forfra.
 const STORAGE_KEY = 'nordgaarden-booking'
 
 export const emptyBooking = {

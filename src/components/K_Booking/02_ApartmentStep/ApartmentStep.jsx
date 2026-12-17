@@ -58,10 +58,8 @@ export default function ApartmentStep({
     window.location.href = nextHref
   }
 
-  // Pilen "›" øverst gør det samme som Fortsæt
   useNextLink(continueToNext)
 
-  // Er man kommet direkte hertil uden at vælge ophold og datoer?
   if (ready && (!stay || !booking.arrival || !booking.departure)) {
     return (
       <div className="booking-missing">
@@ -71,6 +69,7 @@ export default function ApartmentStep({
     )
   }
 
+  const roomyApartments = apartments.filter((a) => a.capacity >= booking.guests)
   return (
     <div className="booking-panel">
       <section className="booking-step booking-step--sand" aria-labelledby="step-title">
@@ -79,7 +78,7 @@ export default function ApartmentStep({
         </h2>
 
         <div className="booking-step__list">
-          {apartments.map((a, index) => (
+          {roomyApartments.map((a, index) => (
             <ApartmentOption
               key={a.slug}
               apartment={a}

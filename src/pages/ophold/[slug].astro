@@ -32,7 +32,7 @@ const page = stay.page
     text="Vælg imellem flere af vores opholdstilbud, for at skræddersy den perfekte weekend til dine behov."
     image="/Herobilleder/hero_moellekroen_croped.webp"
     imageAlt="Sti langs fjorden med træer"
-    link={{ href: '/booking', label: 'Book ophold' }}
+    link={{ href: `/booking?ophold=${stay.id}`, label: 'Book ophold' }}
   />
 
   <!-- Til forsiden: /ophold er ikke en rigtig side, den sender bare videre -->
@@ -63,7 +63,7 @@ const page = stay.page
     {page.booking.body.map((paragraph) => (
       <p class="text-body">{paragraph}</p>
     ))}
-    <TextLink href="/booking">Book ophold</TextLink>
+    <TextLink href={`/booking?ophold=${stay.id}`}>Book ophold</TextLink>
   </SplitSection>
 
   <ActivityPlanSection plans={page.plans} />

@@ -1,8 +1,3 @@
-// Trin 1: vælg ophold (venstre) + datoer og antal gæster (højre).
-//
-// useBooking henter og gemmer valgene i sessionStorage, så trin 2–4 kan
-// læse dem igen.
-import { useMemo, useState } from 'react'
 import StayOption from './StayOption.jsx'
 import BookingSidebar from '@/components/K_Booking/Komponenter/BookingSidebar.jsx'
 import ContinueButton, { useNextLink } from '@/components/K_Booking/Komponenter/ContinueButton.jsx'
@@ -19,13 +14,14 @@ import {
 } from '@/lib/booking.js'
 import '@/components/K_Booking/Komponenter/BookingPanel.css'
 import './StayStep.css'
+import { useEffect, useMemo, useState } from 'react'
 
 export default function StayStep({ stays, apartmentCount, specialDates, guestLimits, nextHref }) {
-  const { booking, setBooking, today } = useBooking()
+  const { booking, setBooking, today, ready } = useBooking()
   const [hint, setHint] = useState('')
 
   // Optagne datoer hentes fra Supabase (se useAvailability.js).
-  // Skal stå FØR useMemo nedenfor, som bruger bookedDates.
+
   const { bookedDates } = useAvailability(apartmentCount)
 
   // Lister → Set/Map, så det er hurtigt at slå en dato op
@@ -66,7 +62,17 @@ export default function StayStep({ stays, apartmentCount, specialDates, guestLim
     setHint(message) // efter update, som ellers rydder beskeden
   }
 
-  // Man kan vælge datoer uden ophold, men ikke komme videre uden
+  //Husker opholdet man kommer fra og vælger det
+  useEffect(() => {
+    if (!ready) return
+    const id = new URLSearchParams(window.location.search).get('ophold')
+    const fromLink = stays.find((s) => s.id === id)
+    if (fromLink && fromLink.id !== booking.stayId) selectStay(fromLink)
+
+    if (id) window.history.replaceState(null, '', window.location.pathname)
+  }, [ready])
+
+  // Default tekts til brugeren.
   function continueToNext() {
     if (!stay) return setHint('Vælg et ophold i listen for at fortsætte.')
     if (!booking.arrival) return setHint('Vælg en ankomstdato i kalenderen.')
@@ -75,7 +81,6 @@ export default function StayStep({ stays, apartmentCount, specialDates, guestLim
     window.location.href = nextHref
   }
 
-  // Pilen "›" øverst gør det samme som Fortsæt
   useNextLink(continueToNext)
 
   return (
