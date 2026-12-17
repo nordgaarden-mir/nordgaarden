@@ -31,8 +31,8 @@ export const faqCategories = [
         
         Uden for skoleferierne er her ekstra stille. 
 
-         Er du i titvl om hvilket ophold der ville passe til 
-         dig/jer så kig HER 
+         Er du i tvivl om hvilket ophold der ville passe til 
+         dig/jer så kig <a href="/ophold">HER</a> 
 
          eller kontakt Bondekonen.`,
       },
