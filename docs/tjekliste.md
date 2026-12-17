@@ -190,8 +190,8 @@ Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger,
 
 ### 1. Fejl – skal rettes først
 
-| #   | Opgave                                                         | Side        | Sværhed |
-| --- | -------------------------------------------------------------- | ----------- | ------- |
+| #   | Opgave                                                            | Side        | Sværhed |
+| --- | ----------------------------------------------------------------- | ----------- | ------- |
 | 1   | ✅ Høloftet Nord mangler billede på Netlify                       | Lejligheder | 🟢      |
 | 2   | ✅ Ret stien på tilbageknappen og "Udforsk mere"                  | Forside     | 🟢      |
 | 3   | ✅ Tjek alle links på sitet                                       | Alle        | 🟡      |
@@ -199,8 +199,8 @@ Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger,
 | 5   | ✅ Ophold er valgt på forhånd, når man kommer fra en opholdsside  | Booking     | 🟡      |
 | 6   | ✅ Lejlighederne skal passe til antal gæster (`capacity` / senge) | Booking     | 🟡      |
 | 7   | ✅ Antal tilkøb pr. person må højst være antal gæster             | Booking     | 🟡      |
-| 8   | Opdatér opholdene efter antal personer                         | Booking     | 🟡      |
-| 9   | Man skal kunne fravælge det, man har valgt                     | Booking     | 🟡      |
+| 8   | ✅ Opdatér opholdene efter antal personer                         | Booking     | 🟡      |
+| 9   | Man skal kunne fravælge det, man har valgt                        | Booking     | 🟡      |
 
 ### 2. Hurtige gevinster – tekst og CSS
 
@@ -217,7 +217,7 @@ Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger,
 | 18  | Trin 4: byt tekst og kvittering + knap tilbage til forsiden | Booking               | 🟢      |
 | 19  | Trin 4: knapperne skal matche resten af sitet               | Booking               | 🟢      |
 | 20  | Titel og undertekst på opholdssiden                         | Ophold                | 🟢      |
-| 21  | Gør "Hvornår kan det bookes?" mindre                        | Ophold                | 🟢      |
+| 21  | ✅ Gør "Hvornår kan det bookes?" mindre                     | Ophold                | 🟢      |
 | 22  | Dyner/puder-tekst og sengetøj som tilkøb                    | Lejligheder           | 🟢      |
 | 23  | Aktivitets-disclaimer                                       | Aktiviteter           | 🟢      |
 | 24  | Max-bredde på hele siden + tekst på mobil                   | Forside / Lejligheder | 🟢      |
@@ -231,9 +231,9 @@ Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger,
 
 | #   | Opgave                                              | Side        | Sværhed |
 | --- | --------------------------------------------------- | ----------- | ------- |
-| 30  | Beslut og omskriv venneophold                       | Ophold      | 🟡      |
+| 30  | ✅ Beslut og omskriv venneophold                    | Ophold      | 🟡      |
 | 31  | Kalenderen folder sig sammen på desktop             | Booking     | 🟡      |
-| 32  | ✅ Køb af slutrengøring                                | Booking     | 🟡      |
+| 32  | ✅ Køb af slutrengøring                             | Booking     | 🟡      |
 | 33  | "Find vej" i footeren med bølgede kanter            | Forside     | 🟡      |
 | 34  | Aktivitetsbilleder i grid + flugt med aktiviteterne | Aktiviteter | 🟡      |
 | 35  | Billedkarrusel med zoom i bookingen                 | Booking     | 🔴      |

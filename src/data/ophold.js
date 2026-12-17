@@ -14,11 +14,11 @@ const allStays = [
     theme: false,
     image: '/Stemningsbilleder/Inde/sengmgulteppe.webp',
     imageAlt: 'Seng med broderet pude og natbord med lampe, kaffekop og notesbog',
-    lead: 'Basisophold er til dig, der bare skal bruge et sted at være.',
+    lead: 'Basisophold er til dig, der bare skal bruge et sted at være uden for mangeforpligtelser.',
     body: [
-      'Trænger du til en tur på landt eller har du planer i de nærlæggende områder?',
+      'Trænger du til en tur på landet eller har du planer i de nærlæggende områder?',
       'Med et basisophold, kommer og går du som du vil. Vælg blot den lejlighed der passer til dine behov.',
-      'Læs mere her hvis du vil mere om dette type ophold.',
+      'Læs mere her hvis det kunne være noget for dig.',
     ],
     summary:
       'Her kan du helt selv styre og skræddersy det perfekte ophold for dig. Du skal blot vælge en dato, lejlighed og antal gæster – og så nyde roen ved naturen.',
@@ -30,7 +30,7 @@ const allStays = [
     season: null,
     minGuests: 1,
     page: {
-      quote: 'Mangler du set sted at slå hoved fra?',
+      quote: 'Mangler du et sted at slå hovedet fra?',
       images: {
         back: {
           src: '/Stemningsbilleder/Inde/sengudengejl.JPEG',
@@ -43,7 +43,7 @@ const allStays = [
       },
       lead: 'Med et basisophold kan du helt selv styre og vælge hvad der skal inkluderes i dit ophold. Du skal blot vælge en dato, lejlighed og antal gæster.',
       body: [
-        'Nyd roen på landet, gå en tur eller noget helt tredje? Valget er dit. Du kan tilkøbe aktiviteter, morgenmadskurv og meget andet, så du kan skrædersydde dit ophold, helt som du ønsker det.',
+        'Nyd roen på landet, gå en tur eller noget helt tredje? Valget er dit. Aktiviteter, morgenmadskurve og meget andet kan tilkøbes ved booking, så du kan skrædersyg dit ophold, præcis som du ønsker det.',
       ],
       booking: {
         title: 'Hvornår kan det bookes?',
@@ -52,24 +52,28 @@ const allStays = [
         lead: 'Et basisophold kan bookes hele året rundt og kan være fra 1 nat til flere uger. ',
         body: [
           'Der kan være enkelte perioder, i forbindelse med højtider og ferier hvor "Bondegårdsferie" har fortrinsret. Kontakt bondekonen, hvis du har spørgsmål, eller læs under "praktisk information" på forsiden, hvis du vil vide mere.',
-          'Ankomst fredag kl. 15 og udtjek på afrejse dag kl. 10.',
+          'Ankomst fredag kl. 15 og udtjek på afrejsedag kl. 10.',
         ],
       },
       plans: [
         {
           name: 'Simpel tidsplan',
-          image: '/Stemningsbilleder/Inde/gang_gummistoevler_spejl.JPEG',
+          image: '/Herobilleder/Hero_omos_croped.jpeg',
           imageAlt: 'Entré med spejl, træbænk med tæppe og gummistøvler',
 
           items: [
             {
               title: 'Ankomstdag: Ankomst',
-              text: 'Velkomst, udlevering af nøglerne til din lejlighed tidligst kl 15 og en kort rundvisning af Nordgården',
+              text: 'Velkomst, udlevering af nøglerne til din lejlighed tidligst kl. 15:00 og en kort rundvisning af Nordgården',
+            },
+            {
+              title: 'Dit ophold: Fri leg',
+              text: 'Nyd roen på landet, gå en tur eller noget helt tredje? Kun fantasien sætter grænser og ellers kan aktiviteter mm. tilkøbes når du booker.',
             },
 
             {
               title: 'Afrejsedag: Afrejse',
-              text: 'Tjek ud kl 10, med en afsked fra bondekonen.',
+              text: 'Udtjekning ud kl. 10:00, aflevering af nøglerne og en afsked fra bondekonen.',
             },
           ],
         },
@@ -77,15 +81,15 @@ const allStays = [
 
       gallery: [
         {
-          src: '/Lejligheder/Kornloftet_SydVest/IMG_0803 2.webp',
+          src: '/Lejligheder/Vognporten/IMG_0748 2.webp',
           alt: 'Spiseplads med træbord under to lamper og vinduer ud mod haven',
         },
         {
-          src: '/Stemningsbilleder/Inde/heaklet.webp',
+          src: '/Stemningsbilleder/Inde/runnyDucks_croped.webp',
           alt: 'Hænder, der hækler med cremefarvet garn',
         },
         {
-          src: '/Bondegaard/Dyr/findus_eyecontact.webp',
+          src: '/Bondegaard/Gaard/gaard_bagside2.webp',
           alt: 'Stribet kat i græs med visne blade, der kigger op i kameraet',
         },
       ],
@@ -101,11 +105,9 @@ const allStays = [
     lead: 'Trænger du og en ven til en lille pause fra den travle hverdag?',
     body: [
       'Måske ville en tur på landet, omgivet af rolige omgivelser, natur, dyr og stilhed være noget for jer.',
-      'På et venneophold er der mulighed for et program, der passer til jer. Måske vil I fordybe jer i noget kreativt eller ud på en vandretur?',
-      'Læs mere for at se de to typer ophold vi tilbyder.',
+      'På et venneophold er der mulighed for at deltage i forskellige aktiviteter. Måske I vil fordybe jer i noget kreativt eller ud på en vandretur?',
     ],
-    summary:
-      'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
+    summary: 'En tur på landet kan måske være det perfekte afbræk hverdagen sammen med en ven. ',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
     priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
@@ -115,18 +117,17 @@ const allStays = [
       quote: 'Trænger du og dine venner til et afbræk med hyggelige stunder og tid til hinanden?',
       images: {
         back: {
-          src: '/Stemningsbilleder/Inde/bogpaabord.JPEG',
+          src: '/Aktiviter/Vinter/strik_sokker.webp',
           alt: 'Åben bog og kop kaffe på et træbord med et hvidt sjal over stoleryggen',
         },
         front: {
-          src: '/Stemningsbilleder/Inde/aktivspilogvin3.webp',
+          src: '/Natur/gummistoevler.webp',
           alt: 'Brætspil, vin og tændte stearinlys på et træbord',
         },
       },
-      lead: 'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
+      lead: 'En tur på landet kan måske være det perfekte afbræk hverdagen sammen med en god ven.',
       body: [
-        'Fordyb jer i noget kreativt, gå en tur i naturen eller sammensæt et program, der passer til jer.',
-        'Se de to typer venneophold, vi tilbyder, længere nede på siden.',
+        'Fordyb jer sammen i noget kreativt eller kom ud i den nærliggende natur. Slap helt af og nyd hinandens selskab.',
       ],
       booking: {
         title: 'Hvornår kan det bookes?',
@@ -140,8 +141,7 @@ const allStays = [
       },
       plans: [
         {
-          name: 'Kreativitet og hygge',
-          image: '/Stemningsbilleder/Inde/strikpaagulv.JPEG',
+          image: '/Aktiviter/Foraar/llamaWide.webp',
           imageAlt: 'Person i strikket trøje, der strikker med træpinde',
           items: [
             {
@@ -149,12 +149,12 @@ const allStays = [
               text: 'Velkomst, udlevering af nøglerne til jeres lejlighed kl 15. Kaffe og kage kl 16',
             },
             {
-              title: 'Lørdag: Kreativ formiddag',
-              text: 'Kl. 10 finder vi de kreative materialer frem. Fordyb jer i et lille projekt med plads til idéer, samtaler og hyggeligt samvær.',
+              title: 'Lørdag: Kreativ formiddag eller en vandretur til den nærliggende fjord',
+              text: 'Kl. 10 finder vi de kreative materialer frem. Eller tag en tur ud i naturen med en planlagt rute og gå en tur langs fjorden.',
             },
             {
-              title: 'Lørdag: Hygge og håndarbejde',
-              text: 'Kl. 16 fortsætter vi med håndarbejde og rolige kreative sysler. Nyd en hyggelig stund sammen i jeres eget tempo.',
+              title: 'Lørdag: Hygge og håndarbejde eller en gåtur i byområdet og omegn',
+              text: 'Kl. 16 fortsætter vi med håndarbejde og rolige kreative sysler eller tag en tur ud i byområdet og omegn, hvor I kan opleve de lokale seværdigheder.',
             },
             {
               title: 'Søndag: Afrejse',
@@ -162,40 +162,20 @@ const allStays = [
             },
           ],
         },
-        {
-          name: 'Outdoor og hygge',
-          image: '/Natur/Koholm mosen.webp',
-          imageAlt: 'Grusvej mellem marker og træer i sollys',
-          items: [
-            {
-              title: 'Fredag: Ankomst',
-              text: 'Velkomst, udlevering af nøglerne til jeres lejlighed og kaffe & kage kl. 16.',
-            },
-            {
-              title: 'Lørdag: Vandretur',
-              text: 'Kl. 10 går vi en tur langs fjorden og gennem naturen omkring Nordgården.',
-            },
-            {
-              title: 'Lørdag: Bål og aftenhygge',
-              text: 'Kl. 18 tænder vi op i bålstedet. Tag en trøje med og nyd aftenen udenfor.',
-            },
-            {
-              title: 'Søndag: Afrejse',
-              text: 'Tjek ud kl. 10, med en afsked fra bondekonen.',
-            },
-          ],
-        },
       ],
       gallery: [
         {
-          src: '/Stemningsbilleder/Ude/aegikurvhold.webp',
+          src: '/Stemningsbilleder/Inde/aktivspilogvin2.webp',
           alt: 'Kurv med friske æg i forskellige farver',
         },
         {
           src: '/Aktiviter/Sommer/iceCream.webp',
           alt: 'Fire hænder, der holder hver sin store softice',
         },
-        { src: '/Tilbudspakker/IMG_0949.webp', alt: 'Kurv med smør, brød, pølse, syltetøj og æg' },
+        {
+          src: '/Bondegaard/Gaard/udsigt_bagside.webp',
+          alt: 'Kurv med smør, brød, pølse, syltetøj og æg',
+        },
       ],
     },
   },
@@ -271,7 +251,7 @@ const allStays = [
 
   {
     id: 'ro-til-to',
-    title: 'Ro til to',
+    title: 'Ro for to',
     theme: true,
     image: '/Aktiviter/Vinter/gameNight.webp',
     imageAlt: 'Brætspil, hvidvin og stearinlys på et bord om aftenen',
