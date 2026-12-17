@@ -4,7 +4,10 @@ export default function StayOption({ stay, number, selected, onSelect }) {
   const titleId = `stay-${stay.id}`
 
   return (
-    <article className={`stay-option${selected ? ' stay-option--selected' : ''}`} aria-labelledby={titleId}>
+    <article
+      className={`stay-option${selected ? ' stay-option--selected' : ''}`}
+      aria-labelledby={titleId}
+    >
       <p className="stay-option__number" aria-hidden="true">
         {String(number).padStart(2, '0')}
       </p>
@@ -16,7 +19,6 @@ export default function StayOption({ stay, number, selected, onSelect }) {
           {stay.title}
         </h3>
         <p className="stay-option__text">{stay.summary}</p>
-
         <p className="stay-option__label caps">Inkluderer:</p>
         <ul className="stay-option__included">
           {stay.included.map((item) => (

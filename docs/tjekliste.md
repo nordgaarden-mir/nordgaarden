@@ -200,18 +200,18 @@ Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger,
 | 6   | ✅ Lejlighederne skal passe til antal gæster (`capacity` / senge) | Booking     | 🟡      |
 | 7   | ✅ Antal tilkøb pr. person må højst være antal gæster             | Booking     | 🟡      |
 | 8   | ✅ Opdatér opholdene efter antal personer                         | Booking     | 🟡      |
-| 9   | Man skal kunne fravælge det, man har valgt                        | Booking     | 🟡      |
+| 9   | ✅ Man skal kunne fravælge det, man har valgt                     | Booking     | 🟡      |
 
 ### 2. Hurtige gevinster – tekst og CSS
 
 | #   | Opgave                                                      | Side                  | Sværhed |
 | --- | ----------------------------------------------------------- | --------------------- | ------- |
 | 10  | Weekendtekst ved specialophold i kalenderen                 | Booking               | 🟢      |
-| 11  | "Læs mere info"-knap                                        | Booking               | 🟢      |
+| 11  | ✅ "Læs mere info"-knap                                     | Booking               | 🟢      |
 | 12  | Gør kalenderen mindre, og ret kalenderknappen               | Booking               | 🟢      |
 | 13  | Gør bookingopsummeringen mindre                             | Booking               | 🟢      |
 | 14  | Gå direkte videre efter valgt ophold (eller scroll)         | Booking               | 🟢      |
-| 15  | Billeder til tilkøb                                         | Booking               | 🟢      |
+| 15  | ✅ Billeder til tilkøb                                      | Booking               | 🟢      |
 | 16  | Trin 4: landekode på telefonnummer                          | Booking               | 🟢      |
 | 17  | Trin 4: smallere formular og logo                           | Booking               | 🟢      |
 | 18  | Trin 4: byt tekst og kvittering + knap tilbage til forsiden | Booking               | 🟢      |

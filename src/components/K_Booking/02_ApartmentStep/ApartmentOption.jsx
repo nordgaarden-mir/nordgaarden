@@ -15,7 +15,12 @@ export default function ApartmentOption({ apartment, number, selected, problem, 
         {apartment.title}
       </h3>
 
-      <img className="apartment-option__image" src={apartment.image} alt={apartment.imageAlt} loading="lazy" />
+      <img
+        className="apartment-option__image"
+        src={apartment.image}
+        alt={apartment.imageAlt}
+        loading="lazy"
+      />
 
       <div className="apartment-option__body">
         <p className="apartment-option__label caps">Lejligheden:</p>
@@ -27,7 +32,7 @@ export default function ApartmentOption({ apartment, number, selected, problem, 
         </ul>
 
         <a className="apartment-option__link" href={`/lejligheder/${apartment.slug}`}>
-          Se lejligheden<span className="visually-hidden"> {apartment.title}</span>
+          Læs mere her info her<span className="visually-hidden"> {apartment.title}</span>
         </a>
 
         <button

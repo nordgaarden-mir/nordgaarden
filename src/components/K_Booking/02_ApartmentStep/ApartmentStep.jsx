@@ -51,6 +51,13 @@ export default function ApartmentStep({
     }
   }
 
+  // Nulstil valgt lejlighed
+  function clearApartment() {
+    update({
+      apartment: null,
+    })
+  }
+
   function continueToNext() {
     if (!booking.departure) return setHint('Vælg datoer i kalenderen.')
     if (!apartment) return setHint('Vælg en lejlighed i listen for at fortsætte.')
@@ -85,7 +92,13 @@ export default function ApartmentStep({
               number={index + 1}
               selected={a.slug === booking.apartment}
               problem={apartmentProblem(a, booking, apartmentBookings)}
-              onSelect={() => update({ apartment: a.slug })}
+              onSelect={() => {
+                if (a.slug === booking.apartment) {
+                  clearApartment()
+                } else {
+                  update({ apartment: a.slug })
+                }
+              }}
             />
           ))}
         </div>

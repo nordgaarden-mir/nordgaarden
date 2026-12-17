@@ -62,6 +62,15 @@ export default function StayStep({ stays, apartmentCount, specialDates, guestLim
     setHint(message) // efter update, som ellers rydder beskeden
   }
 
+  // Nulstil valgt ophold
+  function clearStay() {
+    update({
+      stayId: null,
+      arrival: null,
+      departure: null,
+    })
+  }
+
   //Husker opholdet man kommer fra og vælger det
   useEffect(() => {
     if (!ready) return
@@ -97,7 +106,13 @@ export default function StayStep({ stays, apartmentCount, specialDates, guestLim
               stay={s}
               number={index + 1}
               selected={s.id === booking.stayId}
-              onSelect={() => selectStay(s)}
+              onSelect={() => {
+                if (s.id === booking.stayId) {
+                  clearStay()
+                } else {
+                  selectStay(s)
+                }
+              }}
             />
           ))}
         </div>
