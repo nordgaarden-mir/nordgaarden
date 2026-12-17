@@ -21,7 +21,21 @@ export const faqCategories = [
         # Ferielejlighed med eget program
         Med et ophold i ferielejlighed med eget program er man på egen hånd - her står man altså selv for sine aktiviteter. men vi er selvfølgelig behjælpelige med forslag til ture ud i det omkring liggende område.  Det er de voksnes ansvar at børnene kun deltager i de aktiviteter der høre til det ophold man har booket. `,
       },
-      // { title: 'Kan man kun booke bondegårdsferie som børnefamilie?', text: loremShort },
+      {
+        title: 'Kan man kun booke bondegårdsferie som børnefamilie?',
+        text: `Nej, alle er velkomne. 
+        
+        Mange af vores gæster er børnefamilier, 
+        men I kan lige så vel komme som par, 
+        veninder eller en gruppe voksne.
+        
+        Uden for skoleferierne er her ekstra stille. 
+
+         Er du i titvl om hvilket ophold der ville passe til 
+         dig/jer så kig HER 
+
+         eller kontakt Bondekonen.`,
+      },
       {
         title: 'Kan man kun booke et ophold med tema?',
         text: `Nej, man kan booke lejlighederne hele året rundt, 
