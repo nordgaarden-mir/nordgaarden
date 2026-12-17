@@ -59,22 +59,21 @@ const {
 
   .split__media img {
     width: 100%;
-    aspect-ratio: var(--split-ratio);
+    height: 500px;
     object-fit: cover;
     background: var(--color-grey);
   }
 
-  
   .split__media--decor {
     padding: 2rem 0 0 2.5rem;
   }
 
-   /* decor: baggrundsbillede bag billedet */
+  /* decor: baggrundsbillede bag billedet */
   .split__media--decor::before {
-    content: '';          
-    position: absolute; 
-    inset: 0 10% 10% 0;   
-    z-index: -1;          
+    content: '';
+    position: absolute;
+    inset: 0 10% 10% 0;
+    z-index: -1;
     background: url('/Stemningsbilleder/Inde/baggrundeffekt.png') center / cover no-repeat;
   }
 

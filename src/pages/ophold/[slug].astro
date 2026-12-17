@@ -1,5 +1,4 @@
 ---
-
 import Layout from '@/layouts/Layout.astro'
 import PageHero from '@/components/J_Global/Sektioner/PageHero.astro'
 import StaySection from '@/components/C_Ophold/01_StaySection/StaySection.astro'
@@ -13,7 +12,6 @@ import ImageGallery from '@/components/J_Global/Komponenter/Billeder/ImageGaller
 import { stayPages } from '@/data/ophold.js'
 import BackArrow from '@/components/J_Global/Komponenter/Knapper/BackArrow.astro'
 
-
 export function getStaticPaths() {
   return stayPages.map((stay) => ({
     params: { slug: stay.id },
@@ -23,13 +21,12 @@ export function getStaticPaths() {
 
 const { stay } = Astro.props
 const page = stay.page
-
 ---
 
 <Layout title={`${stay.title} – Nordgården`} headerOverlay>
   <PageHero
-    title="Vælg det rette ophold"
-    text="Vælg imellem flere af vores opholdstilbud, for at skræddersy den perfekte weekend til dine behov."
+    title="Ophold"
+    text="Book dit udvalgte ophold her på siden eller undersøg vores andre ophold vi tilbyder."
     image="/Herobilleder/hero_moellekroen_croped.webp"
     imageAlt="Sti langs fjorden med træer"
     link={{ href: `/booking?ophold=${stay.id}`, label: 'Book ophold' }}
@@ -38,7 +35,7 @@ const page = stay.page
   <!-- Til forsiden: /ophold er ikke en rigtig side, den sender bare videre -->
   <BackArrow href="/" />
 
- <StaySection stay={stay} stays={stayPages} />
+  <StaySection stay={stay} stays={stayPages} />
 
   <!-- Inkluderet i et ophold -->
   <section class="included" id="inkluderet">
