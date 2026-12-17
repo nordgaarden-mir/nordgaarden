@@ -6,21 +6,35 @@ export const guestLimits = { min: 1, max: 8 }
 
 export const apartmentBookings = {}
 
-const basketNote =
-  '*Kurven skal bestilles min. 24 timer før ophold og kan ikke tilkøbes efter ankomst'
-
 export const addons = [
   {
     id: 'morgenmadskurv',
     title: 'Morgenmadskurv',
     image: '/Tilbudspakker/IMG_0827 2.webp',
     imageAlt: 'Kurv med æg, smør og brød',
-    text: 'Tilkøb en morgenmadskurv. Kom ned og hent den hos bondekonen mellem kl. 8:00 og 10:00. Hjemmebagte boller, marmelade og æg fra gården.',
-    note: basketNote,
-    price: 150,
+    text: 'Tilkøb en morgenmadskurv. Kom ned og hent den i bondekonens køkkenmellem 7 og 7:30. Kurven indeholder: Hjemmebagte boller, marmelade, ost, pålæg, smør, havregryn og cornflakes, æg fra gården og mælk og juice.',
+    note: [
+      '*Prisen er pr. person pr. dag og skal bestilles min. 24 timer før ophold og kan ikke tilkøbes efter ankomst',
+    ],
+    price: 125,
     perPerson: true,
-    max: 5,
+    perDay: true,
+    max: 50,
     includedName: 'Morgenmadskurv',
+  },
+  {
+    id: 'morgenmadskurv til børn',
+    title: 'Morgenmadskurv til børn',
+    image: '/Stemningsbilleder/Ude/morgenboller.webp',
+    imageAlt: 'Kurv med æg, smør og brød',
+    text: 'Kurven indeholder en bolle, frisk æg, pålæg, marmelade og juice. *OBS* kurven skal tilkøbes i kombination med en almindelig morgemmadskurv',
+    note: [
+      'Prisen er pr. barn pr. dag. og skal tilkøbes med en alm. morgemadskurv, mindst 24 timer før ophold og kan ikke tilkøbes efter ankomst',
+    ],
+    price: 75,
+    perPerson: true,
+    perDay: true,
+    max: 50,
   },
   {
     id: 'strikkekurv',
@@ -31,7 +45,7 @@ export const addons = [
     note: ['*Kurven skal bestilles ved booking'],
     price: 300,
     perPerson: true,
-    max: 8,
+    max: 30,
   },
   {
     id: 'velkomstkurv-roed',
@@ -39,10 +53,10 @@ export const addons = [
     image: '/Tilbudspakker/IMG_0783.webp',
     imageAlt: 'Kurv med en flaske rødvin og to glas',
     text: 'En velkomstkurv med rødvin, glas og lidt godt til ganen, som står klar i lejligheden.',
-    note: basketNote,
+    note: ['*Kurven skal bestilles min. 24 timer før ophold og kan ikke tilkøbes efter ankomst'],
     price: 150,
     perPerson: true,
-    max: 3,
+    max: 30,
   },
   {
     id: 'velkomstkurv-hvid',
@@ -50,10 +64,10 @@ export const addons = [
     image: '/Tilbudspakker/hvidvin.webp',
     imageAlt: 'Kurv med en flaske hvidvin og to glas',
     text: 'En velkomstkurv med hvidvin, glas og lidt godt til ganen, som står klar i lejligheden.',
-    note: basketNote,
+    note: ['*Kurven skal bestilles min. 24 timer før ophold og kan ikke tilkøbes efter ankomst'],
     price: 150,
     perPerson: true,
-    max: 3,
+    max: 30,
   },
   {
     id: 'sengelinned',
@@ -64,7 +78,7 @@ export const addons = [
     note: '',
     price: 75,
     perPerson: true,
-    max: 8,
+    max: 50,
     includedName: 'Sengelinned og håndklæder',
   },
   {
@@ -79,23 +93,13 @@ export const addons = [
     max: 2,
   },
   {
-    id: 'Outdoor-aktivitet',
-    title: 'Outdoor aktivitetsplan',
-    image: '/Natur/Koholm mosen.webp',
+    id: 'slutrengøring',
+    title: 'Slutrengøring',
+    image: '/Bondegaard/Gaard/trilleboer_hay.webp',
     imageAlt: 'Naturbillede med fjord og skov',
-    text: 'Tilføj en outdoor aktivitetsplan til et "venneophold". Vi tilbyder forskellige aktiviteter såsom vandreture, cykler og fisketure.',
-    note: '*Hele opholdet for er 2 personer. Tilføjes flere personer vil prisen stige med 150 kr. pr. person.',
-    price: 750,
-    max: 2,
-  },
-  {
-    id: 'Kreativ-aktivitet',
-    title: 'Kreativ aktivitetsplan',
-    image: '/Stemningsbilleder/Inde/strikpaagulv.JPEG',
-    imageAlt: 'ben med garn og strikkepinde',
-    text: 'Tilføj en kreativ aktivitetsplan til et "venneophold". Vi tilbyder forskellige aktiviteter såsom strikke og hækle samt andre kreative aktiviteter.',
-    note: '*Hele opholdet for er 2 personer. Tilføjes flere personer vil prisen stige med 150 kr. pr. person.',
-    price: 750,
-    max: 2,
+    text: 'Tilføj slutrengøring til dit ophold og nyd sin weekedn stressfri og brug din weekend effektivt som du vil.',
+    note: '*Tilkøb en per lejlighed.',
+    price: 150,
+    max: 6,
   },
 ]

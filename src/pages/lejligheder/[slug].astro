@@ -31,12 +31,25 @@ const infoItems = [
 
 const stats = [
   { value: String(apartment.capacity), label: 'Maks gæster' },
+ 
   { value: String(apartment.rooms), label: apartment.rooms === 1 ? 'Værelse' : 'Værelser' },
-  {
-    value: String(apartment.bathrooms),
-    label: apartment.bathrooms === 1 ? 'Badeværelse' : 'Badeværelser',
-  },
-  { value: String(apartment.beds), label: apartment.beds === 1 ? 'Seng' : 'Senge' },
+
+
+  { value: String(apartment.bathrooms), label: apartment.bathrooms === 1 ? 'Badeværelse' : 'Badeværelser' },
+  ...((apartment.bathtub ?? 0)  > 0
+    ? [
+        {
+          value: String(apartment.bathtub),
+          label: apartment.bathtub === 1 ? 'Badekar' : 'Badekar',
+        },
+      ]
+    : []),
+
+ {
+          value: String(apartment.fireplace),
+          label: apartment.fireplace === 1 ? 'Brændeovn' : 'Brændeovne',
+        },
+      { value: String(apartment.beds), label: apartment.beds === 1 ? 'Seng' : 'Senge' },
   ...(apartment.sofaBeds > 0
     ? [
         {

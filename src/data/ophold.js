@@ -1,40 +1,15 @@
-// ALLE ophold samlet ét sted. Bruges af:
-//   - forsiden (sektionen "Skræddersyet ophold")   → kun tema-ophold
-//   - /ophold/<id> (opholdets egen side)            → kun ophold med "page"
-//   - bookingen (trin 1 "Vælg ophold")              → alle
-//
-// Nyt ophold = ét nyt objekt i listen herunder. Så kommer det automatisk med
-// på forsiden, i bookingen og – hvis det har "page" – får det sin egen side.
-//
-// Felter:
-//   id          – bruges i URL'en (/ophold/venneophold) og i bookingen
-//   theme       – true = tema-ophold med program (vises på forsiden)
-//   image       – billedet på forsiden og i bookingen
-//   lead, body  – teksten på forsiden
-//   summary     – den korte tekst i bookingen
-//   included    – "Inkluderer" (ikon + tekst). Teksterne skal stå præcis sådan,
-//                 for tilkøb i bookingen tjekker, om fx "Morgenmadskurv" er med.
-//   price       – fast pris for hele opholdet (tema-ophold)
-//   pricePerNight – pris pr. nat (basisophold)
-//   nights, arrivalDays, season, minGuests – regler for kalenderen i bookingen
-//                 (se forklaringen i src/lib/booking.js)
-//   page        – indhold, der kun står på opholdets egen side. null = ingen side.
-//
-// TODO: Outdoor, Parophold og Digital detox: tekster, priser, sæson og egen side.
-
-// Det, de fleste tema-ophold inkluderer
+// Alle opholdsinfo samlet
 const coffee = { icon: 'cup', label: 'Kaffe og kage ved ankomst' }
 const breakfast = { icon: 'basket', label: 'Morgenmadskurv' }
 const linen = { icon: 'linen', label: 'Sengelinned og håndklæder' }
 const apartment = { icon: 'house', label: 'Lejlighed – vælg under booking' }
 const program = { icon: 'calendar', label: 'Aktivitetsprogram' }
 
-// Weekend: ankomst fredag, 2 nætter, mindst 2 personer
-const weekend = { nights: 2, arrivalDays: [5], minGuests: 2 }
+const weekend = { nights: 2, arrivalDays: [5], minGuests: 2, extraGuestPrice: 350 }
 
 const allStays = [
   {
-    id: 'basisophold', // bruges i URL'en: /ophold/basisophold
+    id: 'basisophold',
     title: 'Basisophold',
     theme: false,
     image: '/Stemningsbilleder/Inde/sengmgulteppe.webp',
@@ -49,7 +24,7 @@ const allStays = [
       'Her kan du helt selv styre og skræddersy det perfekte ophold for dig. Du skal blot vælge en dato, lejlighed og antal gæster – og så nyde roen ved naturen.',
     included: [coffee],
     pricePerNight: 1150,
-    priceNote: '*Prisen inkluderer kun lejligheden. Program og tilkøb vælger du selv.',
+    priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
     nights: null,
     arrivalDays: null,
     season: null,
@@ -105,8 +80,14 @@ const allStays = [
           src: '/Lejligheder/Kornloftet_SydVest/IMG_0803 2.webp',
           alt: 'Spiseplads med træbord under to lamper og vinduer ud mod haven',
         },
-        { src: '/Stemningsbilleder/Inde/heaklet.webp', alt: 'Hænder, der hækler med cremefarvet garn' },
-        { src: '/Bondegaard/Dyr/findus_eyecontact.webp', alt: 'Stribet kat i græs med visne blade, der kigger op i kameraet' },
+        {
+          src: '/Stemningsbilleder/Inde/heaklet.webp',
+          alt: 'Hænder, der hækler med cremefarvet garn',
+        },
+        {
+          src: '/Bondegaard/Dyr/findus_eyecontact.webp',
+          alt: 'Stribet kat i græs med visne blade, der kigger op i kameraet',
+        },
       ],
     },
   },
@@ -127,7 +108,7 @@ const allStays = [
       'Vælg imellem to af vores venneophold, og find de helt rette aktiviteter for dig og din ven.',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
-    priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
+    priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
     ...weekend,
     season: { from: '11-01', to: '03-31', label: '1. november – 31. marts' },
     page: {
@@ -210,7 +191,10 @@ const allStays = [
           src: '/Stemningsbilleder/Ude/aegikurvhold.webp',
           alt: 'Kurv med friske æg i forskellige farver',
         },
-        { src: '/Aktiviter/Sommer/iceCream.webp', alt: 'Fire hænder, der holder hver sin store softice' },
+        {
+          src: '/Aktiviter/Sommer/iceCream.webp',
+          alt: 'Fire hænder, der holder hver sin store softice',
+        },
         { src: '/Tilbudspakker/IMG_0949.webp', alt: 'Kurv med smør, brød, pølse, syltetøj og æg' },
       ],
     },
@@ -231,7 +215,7 @@ const allStays = [
       'Frisk luft, vandreture langs fjorden og aftener ved bålet. Bondekonen har planlagt weekenden, så I bare skal tage støvlerne på.',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
-    priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
+    priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
     ...weekend,
     season: null,
     page: {
@@ -300,7 +284,7 @@ const allStays = [
       'Tid til hinanden – langt fra hverdagen. En rolig weekend for to med god mad, gåture og hygge.',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
-    priceNote: '',
+    priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
     ...weekend,
     season: null,
     page: {
@@ -365,7 +349,10 @@ const allStays = [
           src: '/Stemningsbilleder/Inde/Kaffekop på metalildsted med brænde 1.png',
           alt: 'Brændeovn med ild og en kop kaffe ved brændet',
         },
-        { src: '/Tilbudspakker/IMG_0797 2.webp', alt: 'Kurv med vin, nøgler og velkomstmappe på køkkenbordet' },
+        {
+          src: '/Tilbudspakker/IMG_0797 2.webp',
+          alt: 'Kurv med vin, nøgler og velkomstmappe på køkkenbordet',
+        },
         { src: '/Natur/efteraarstrae.webp', alt: 'Træ med gule efterårsblade foran et tegltag' },
       ],
     },
@@ -386,7 +373,7 @@ const allStays = [
       'Tag familien under armen og nyd en ferie i bondekonens tegn. Med et fuldt program, hvor du ikke skal forholde dig til andet end ind- og udtjekning.',
     included: [breakfast, linen, apartment, program],
     price: 3500,
-    priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
+    priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
     ...weekend,
     season: { from: '06-26', to: '08-09', label: 'sommerferien (26. juni – 9. august)' },
     page: {
@@ -396,7 +383,10 @@ const allStays = [
           src: '/Bondegaard/Gaard/gaard_bagside4.webp',
           alt: 'Gårdens hvide bygning og et stort træ under blå himmel',
         },
-        front: { src: '/Bondegaard/Dyr/runnyDucks.webp', alt: 'To løbeænder, der går mellem blade ved et drivhus' },
+        front: {
+          src: '/Bondegaard/Dyr/runnyDucks.webp',
+          alt: 'To løbeænder, der går mellem blade ved et drivhus',
+        },
       },
       lead: 'Med et fuldt program skal I ikke forholde jer til andet end indtjekning.',
       body: ['Fodr dyrene, hils på gårdens mange pelsede beboere og nyd roen på landet.'],
@@ -441,8 +431,14 @@ const allStays = [
       ],
       gallery: [
         { src: '/Bondegaard/Dyr/chicken_fodring.webp', alt: 'Høns, der spiser i hønsehuset' },
-        { src: '/Stemningsbilleder/Ude/ridetur.webp', alt: 'Barn rider på en pony, mens en voksen går ved siden af på en landevej' },
-        { src: '/Stemningsbilleder/Inde/tearteubagt.webp', alt: 'Ubagt rabarbertærte i en hvid tærteform' },
+        {
+          src: '/Stemningsbilleder/Ude/ridetur.webp',
+          alt: 'Barn rider på en pony, mens en voksen går ved siden af på en landevej',
+        },
+        {
+          src: '/Stemningsbilleder/Inde/tearteubagt.webp',
+          alt: 'Ubagt rabarbertærte i en hvid tærteform',
+        },
       ],
     },
   },
@@ -462,7 +458,7 @@ const allStays = [
       'Læg telefonen og find roen på landet. En weekend uden skærme – med natur, dyr og tid til at være til stede.',
     included: [coffee, breakfast, linen, apartment],
     price: 3500,
-    priceNote: '*Prisen inkluderer 2 gæster og kan stige ved flere gæster',
+    priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
     ...weekend,
     season: null,
     page: {
@@ -517,14 +513,20 @@ const allStays = [
           ],
         },
       ],
-      // TODO: Galleriet er kopieret fra Venneophold – vælg billeder til dette ophold
+
       gallery: [
         {
           src: '/Aktiviter/Efteraar/suduko_strik.webp',
           alt: 'Sudokuhæfte, notesbog og hækletøj på et træbord',
         },
-        { src: '/Stemningsbilleder/Ude/vinterbadning.webp', alt: 'Bænk med håndklæder og en kurv på badebroen ved fjorden' },
-        { src: '/Tilbudspakker/IMG_0817 2.webp', alt: 'Morgenmadskurv med ost, brød, pølse, syltetøj og æg' },
+        {
+          src: '/Stemningsbilleder/Ude/vinterbadning.webp',
+          alt: 'Bænk med håndklæder og en kurv på badebroen ved fjorden',
+        },
+        {
+          src: '/Tilbudspakker/IMG_0817 2.webp',
+          alt: 'Morgenmadskurv med ost, brød, pølse, syltetøj og æg',
+        },
       ],
     },
   },
@@ -541,7 +543,7 @@ export const stays = allStays.map((stay) => ({
   ...stay,
   priceText: priceText(stay),
   // "Læs mere her" på forsiden: egen side, hvis den findes – ellers bookingen
-  href: stay.page ? `/ophold/${stay.id}` : '/booking',
+  href: stay.page ? `/ophold/${stay.id}` : `/booking?ophold=${stay.id}`,
 }))
 
 export const themeStays = stays.filter((stay) => stay.theme)

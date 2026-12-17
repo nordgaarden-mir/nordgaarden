@@ -1,19 +1,4 @@
 ---
-// "← Tilbage"-pil. Fører altid til siden ét trin op i stien, f.eks.
-// /lejligheder/karlekammeret → /lejligheder. Med href kan en side selv vælge
-// (opholdssiderne → forsiden, fordi /ophold ikke er en rigtig side). Klik på filtre, faner osv.
-// inde på siden ændrer ikke, hvor den fører hen.
-//
-// Sider med hero: sæt den lige under heroen i sidefilen
-//   <PageHero ... />
-//   <BackArrow />
-// …eller oppe til venstre i heroen: <PageHero ... back />
-//
-// Sider uden hero (booking): Layout får "back", og Header viser pilen
-//   <Layout back={{ href: '/booking', label: 'Forrige trin' }}>
-//
-// eyebrow: versaler med luft mellem bogstaverne (om os-siden)
-// plain: uden egen ramme – bruges af Header og af PageHero (back)
 interface Props {
   href?: string
   label?: string
@@ -21,40 +6,68 @@ interface Props {
   plain?: boolean
 }
 
-// Stien til siden over denne: fjern sidste del af adressen
+
 const parentPath = Astro.url.pathname.replace(/\/$/, '').replace(/\/[^/]*$/, '') || '/'
 
-// Navnet på den side, pilen fører til: "← Tilbage Lejligheder".
-// Ny side, pilen kan føre til? Skriv den her. Står den ikke her, står der bare "Tilbage".
+
 const pageNames: Record<string, string> = {
   '/': 'Forsiden',
   '/lejligheder': 'Lejligheder',
 }
 
 const { href = parentPath, eyebrow = false, plain = false } = Astro.props
-// Navnet slås op ud fra, hvor pilen fører hen – også når siden selv giver href
 const pageName = pageNames[href]
 const label = Astro.props.label ?? (pageName ? `Tilbage ${pageName}` : 'Tilbage')
+const followHistory = !Astro.url.pathname.startsWith('/booking')
 ---
 
 {
   plain ? (
-    <a href={href} class:list={['back-link', { 'back-link--eyebrow': eyebrow }]}>
+       <a
+      href={href}
+      class:list={['back-link', { 'back-link--eyebrow': eyebrow }]}
+      data-back-history={followHistory || undefined}
+    >
       <span aria-hidden="true">←&nbsp;</span>
-      {label}
+      <span data-back-label>{label}</span>
     </a>
   ) : (
     <div class="container back-arrow">
-      <a href={href} class:list={['back-link', { 'back-link--eyebrow': eyebrow }]}>
-        <span aria-hidden="true">←&nbsp;</span>
-        {label}
-      </a>
+         <a
+      href={href}
+      class:list={['back-link', { 'back-link--eyebrow': eyebrow }]}
+      data-back-history={followHistory || undefined}
+    >
+      <span aria-hidden="true">←&nbsp;</span>
+      <span data-back-label>{label}</span>
+    </a>
     </div>
   )
 }
 
+
+<script>
+
+  const cameFrom = document.referrer ? new URL(document.referrer) : null
+
+  if (cameFrom && cameFrom.origin === location.origin) {
+    document.querySelectorAll<HTMLAnchorElement>('[data-back-history]').forEach((link) => {
+    
+        const name = cameFrom.pathname.startsWith('/booking')
+        ? 'booking'
+        : sessionStorage.getItem(`pageName:${cameFrom.pathname}`)
+
+      if (name) {
+        link.querySelector('[data-back-label]')!.textContent = `Tilbage til ${name}`
+      }       link.addEventListener('click', (event) => {
+        event.preventDefault() 
+        history.back() 
+      })
+    })
+  }
+</script>
+
 <style>
-  /* Under en hero: lidt luft over pilen */
   .back-arrow {
     padding-top: 1.5rem;
   }

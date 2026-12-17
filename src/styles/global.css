@@ -187,6 +187,16 @@ body {
   line-height: 1.4;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* Browseren giver overskrifter og afsnit margin – vi styrer afstande selv med gap */
 h1,
 h2,

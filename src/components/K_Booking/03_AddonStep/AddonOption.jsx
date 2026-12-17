@@ -12,7 +12,9 @@ export default function AddonOption({ addon, number, qty, included, onChange }) 
           {String(number).padStart(2, '0')}
         </p>
       )}
-      {addon.image && <img className="addon__image" src={addon.image} alt={addon.imageAlt} loading="lazy" />}
+      {addon.image && (
+        <img className="addon__image" src={addon.image} alt={addon.imageAlt} loading="lazy" />
+      )}
 
       <h4 id={titleId} className="addon__title">
         {addon.title}
@@ -22,6 +24,8 @@ export default function AddonOption({ addon, number, qty, included, onChange }) 
       <p className="addon__price">
         {formatPrice(addon.price)}
         {addon.perPerson && ' pr. person'}
+        {/* perDay: prisen ganges med antal nætter i kvitteringen (se bookingLines) */}
+        {addon.perDay && ' pr. dag'}
       </p>
 
       {included ? (
@@ -32,11 +36,20 @@ export default function AddonOption({ addon, number, qty, included, onChange }) 
         </button>
       ) : (
         <div className="addon__stepper" role="group" aria-label={`Antal ${addon.title}`}>
-          <button type="button" onClick={() => onChange(qty - 1)} aria-label={qty === 1 ? 'Fjern' : 'Færre'}>
+          <button
+            type="button"
+            onClick={() => onChange(qty - 1)}
+            aria-label={qty === 1 ? 'Fjern' : 'Færre'}
+          >
             −
           </button>
           <span aria-live="polite">{qty}</span>
-          <button type="button" onClick={() => onChange(qty + 1)} disabled={qty >= addon.max} aria-label="Flere">
+          <button
+            type="button"
+            onClick={() => onChange(qty + 1)}
+            disabled={qty >= addon.max}
+            aria-label="Flere"
+          >
             +
           </button>
         </div>

@@ -1,6 +1,6 @@
 export const concept = {
   title: 'Konceptet bag',
-  image: '/images/om-familien.jpg',
+  image: '/Stemningsbilleder/Inde/nordgården-familie.png',
   imageAlt: 'Familien på Nordgården ligger i det høje græs',
   body: [
     'Nordgården er en lille, familiedrevet feriegård i Fjordlandet, ved Skuldelev i Hornsherred. Her er stemningen uformel og værtskabet personligt, og gæsterne bliver budt velkommen af Bondekonen. Det er den titel, Sarah, der driver gården, bruger om sig selv.',
