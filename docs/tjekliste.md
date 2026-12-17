@@ -95,30 +95,140 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [ ] Sort-hvide billeder
 - [ ] Billedet i bunden skal hænge sammen med footeren
 
-## Booking
+## Booking - Stor opgave!
 
 **Trin 1–3**
 
-- [ ] Gør kalenderen lidt mindre, og ret kalenderknappen
-- [ ] Opdatér opholdene efter antal personer
-- [ ] Gå direkte videre efter valgt ophold, eller skal man scrolle ned?
-- [ ] Man skal kunne fravælge det, man har valgt
-- [ ] Billeder til tilkøb mangler
-- [ ] Bookingopsummeringen skal være mindre, så man kan følge med
-- [ ] Lejlighederne skal passe til antal gæster: tjek at `capacity` og antal senge (`beds` + `sofaBeds`) i `lejligheder.js` stemmer overens, og at filtreringen i trin 2 (`apartmentProblem` i `lib/booking.js`) bruger det rigtige tal
-- [ ] Antal af tilkøb skal passe til antal gæster: fx kan man kun vælge 5 morgenmadskurve, så den 6. gæst ikke får mad. Tilkøb pr. person (morgenmad, sengelinned, strikkekurv) skal have `max` = antal gæster, ligesom aktiviteterne allerede har (`weekActivities` i `lib/booking.js`)
-- [ ] Tilføj mulighed for køb af slutrengøring
-- [ ] Tilføje en billede karrusel til lejlighedsbookingen.
+- [ ] 🟢 Gør kalenderen lidt mindre, og ret kalenderknappen
+- [ ] 🟡 Opdatér opholdene efter antal personer
+- [ ] 🟢 Gå direkte videre efter valgt ophold, eller skal man scrolle ned?
+- [ ] 🟡 Man skal kunne fravælge det, man har valgt
+- [ ] 🟢 Billeder til tilkøb mangler
+- [ ] 🟢 Bookingopsummeringen skal være mindre, så man kan følge med
+- [ ] 🟡 Lejlighederne skal passe til antal gæster: tjek at `capacity` og antal senge (`beds` + `sofaBeds`) i `lejligheder.js` stemmer overens, og at filtreringen i trin 2 (`apartmentProblem` i `lib/booking.js`) bruger det rigtige tal
+- [ ] 🟡 Antal af tilkøb skal passe til antal gæster: fx kan man kun vælge 5 morgenmadskurve, så den 6. gæst ikke får mad. Tilkøb pr. person (morgenmad, sengelinned, strikkekurv) skal have `max` = antal gæster, ligesom aktiviteterne allerede har (`weekActivities` i `lib/booking.js`)
+- [ ] 🟡 Tilføj mulighed for køb af slutrengøring
+- [ ] 🔴 Tilføje en billede karrusel til lejlighedsbookingen (samme punkt som i feedback-runden nedenfor)
 
 **Trin 4 – Bekræftelse**
 
-- [ ] Landekode på telefonnummer
-- [ ] Formularen kan godt være smallere
-- [ ] Logo mangler
-- [ ] Byt rundt på tekst og kvittering
-- [ ] Knap tilbage til forsiden nederst
-- [ ] Knapperne skal matche resten af sitet
+- [ ] 🟢 Landekode på telefonnummer
+- [ ] 🟢 Formularen kan godt være smallere
+- [ ] 🟢 Logo mangler
+- [ ] 🟢 Byt rundt på tekst og kvittering
+- [ ] 🟢 Knap tilbage til forsiden nederst
+- [ ] 🟢 Knapperne skal matche resten af sitet
 
 ## Footer - Helt done
 
 - [x] Lav footeren på mobil
+
+---
+
+# Sværhedgradsliste
+
+## Booking
+
+- [ ] 🟡 Desktop: kalenderen folder sig sammen, når man har valgt en dato, så man kan følge kvitteringen – men den kan foldes ud igen
+- [ ] 🟡 Vælger man "Book" på en opholdsside, skal opholdet allerede være valgt i bookingen (fx `/booking?ophold=venneophold`, som trin 1 læser)
+- [ ] 🔴 Lejlighedsbillederne i bookingen som karrusel, med mulighed for at zoome ind
+- [ ] 🟢 Lejligheder i bookingen: ret knappen til "Læs mere info"
+- [ ] 🟢 Kalenderen: skriv ved specialophold, at de kun kan bookes en hel weekend, 2 nætter – ikke på hverdage
+- [ ] 🟡 Udregn priser for specialophold: grundpris for 2 personer og 2 nætter + pris for ekstra personer
+
+## Forside
+
+- [ ] 🟢 Knap der fører til "Find vej"
+- [ ] 🟡 Ryk "Find vej" ned til footeren og giv den bølgede kanter
+- [ ] 🟢 Max-bredde på hele siden, så den ikke strækker sig på meget store skærme
+- [ ] 🟢 Ret stien på tilbageknappen
+- [ ] 🟢 Ret stien på "Udforsk mere"-knappen
+- [ ] 🟡 Tjek alle links på hele sitet, og at de fører det rigtige sted hen
+- [ ] 🟢 Ret ikonerne
+- [ ] 🟢 Praktisk info / bookingvejledning skal have mere luft
+- [ ] 🟢 Skræddersyet ophold: filterstregerne skal have farven kontrast-blå
+
+## Lejligheder
+
+- [ ] 🟢 Find ud af, hvorfor Høloftet Nord mangler billede på Netlify (tjek at stien starter med `/`, og at store/små bogstaver passer præcis med filnavnet – Netlify skelner, det gør Windows ikke)
+- [ ] 🟢 Byt om på rækkefølgen i oversigten, så Høloftet Syd står længere nede
+- [ ] 🟢 Filterknappen på mobil er for stor – gør den mindre og giv mere afstand til billederne
+- [ ] 🟢 Max-bredde på teksten på mobil, så den er lettere at læse
+- [ ] 🟢 Skriv, at der er dyner og puder, men at sengetøj kan tilkøbes i bookingen
+
+## Ophold
+
+- [ ] 🟢 Ret titlen til "Opholdsoversigt" eller "Ophold"
+- [ ] 🟢 Ret underteksten til: "Læs om dit valgte ophold her på siden, eller undersøg de andre ophold, vi tilbyder."
+- [ ] 🟡 Venneophold: drop de to typer og gør det mere kønsneutralt med fokus på aktivitetssiden
+- [ ] 🟢 Gør "Hvornår kan det bookes?" sektion mindre
+- [ ] 🟢 Udvid "Inkluderet", så det også viser, hvad der er i lejlighederne
+
+## Aktiviteter
+
+- [ ] 🟡 Billederne i et grid
+- [ ] 🟢 Billede i "Følg os"-boksen
+- [ ] 🟢 Skift billederne under ugetallet (`back`/`front` i `aktiviteter.js`)
+- [ ] 🟢 Disclaimer: "Aktiviteterne er valgfrie, men nogle kræver tilmelding på forhånd."
+- [ ] 🟡 Aktiviteterne skal flugte bedre med billederne
+
+## Om os
+
+- [ ] 🟢 Billeder skal gøre sort/hvid, inden de sættes ind.
+- [ ] 🟢 Billeder mangler (`/images/…`-stier i `historie.js` og `om-nordgaarden.astro`)
+
+---
+
+# Prioriteringsliste
+
+Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger, så de hurtige gevinster, og til sidst de store opgaver.
+
+### 1. Fejl – skal rettes først
+
+| #   | Opgave                                                         | Side        | Sværhed |
+| --- | -------------------------------------------------------------- | ----------- | ------- |
+| 1   | Høloftet Nord mangler billede på Netlify                       | Lejligheder | 🟢      |
+| 2   | Ret stien på tilbageknappen og "Udforsk mere"                  | Forside     | 🟢      |
+| 3   | Tjek alle links på sitet                                       | Alle        | 🟡      |
+| 4   | Udregn priser for specialophold (ekstra personer)              | Booking     | 🟡      |
+| 5   | Ophold er valgt på forhånd, når man kommer fra en opholdsside  | Booking     | 🟡      |
+| 6   | Lejlighederne skal passe til antal gæster (`capacity` / senge) | Booking     | 🟡      |
+| 7   | Antal tilkøb pr. person må højst være antal gæster             | Booking     | 🟡      |
+| 8   | Opdatér opholdene efter antal personer                         | Booking     | 🟡      |
+| 9   | Man skal kunne fravælge det, man har valgt                     | Booking     | 🟡      |
+
+### 2. Hurtige gevinster – tekst og CSS
+
+| #   | Opgave                                                      | Side                  | Sværhed |
+| --- | ----------------------------------------------------------- | --------------------- | ------- |
+| 10  | Weekendtekst ved specialophold i kalenderen                 | Booking               | 🟢      |
+| 11  | "Læs mere info"-knap                                        | Booking               | 🟢      |
+| 12  | Gør kalenderen mindre, og ret kalenderknappen               | Booking               | 🟢      |
+| 13  | Gør bookingopsummeringen mindre                             | Booking               | 🟢      |
+| 14  | Gå direkte videre efter valgt ophold (eller scroll)         | Booking               | 🟢      |
+| 15  | Billeder til tilkøb                                         | Booking               | 🟢      |
+| 16  | Trin 4: landekode på telefonnummer                          | Booking               | 🟢      |
+| 17  | Trin 4: smallere formular og logo                           | Booking               | 🟢      |
+| 18  | Trin 4: byt tekst og kvittering + knap tilbage til forsiden | Booking               | 🟢      |
+| 19  | Trin 4: knapperne skal matche resten af sitet               | Booking               | 🟢      |
+| 20  | Titel og undertekst på opholdssiden                         | Ophold                | 🟢      |
+| 21  | Gør "Hvornår kan det bookes?" mindre                        | Ophold                | 🟢      |
+| 22  | Dyner/puder-tekst og sengetøj som tilkøb                    | Lejligheder           | 🟢      |
+| 23  | Aktivitets-disclaimer                                       | Aktiviteter           | 🟢      |
+| 24  | Max-bredde på hele siden + tekst på mobil                   | Forside / Lejligheder | 🟢      |
+| 25  | Filterknap på mobil + rækkefølge i oversigten               | Lejligheder           | 🟢      |
+| 26  | Farve på filterstreger, ikoner, luft i praktisk info        | Forside               | 🟢      |
+| 27  | Knap til "Find vej"                                         | Forside               | 🟢      |
+| 28  | Billeder: om os, ugetal, "Følg os"                          | Om os / Aktiviteter   | 🟢      |
+| 29  | Udvid "Inkluderet"                                          | Ophold                | 🟢      |
+
+### 3. Større opgaver
+
+| #   | Opgave                                              | Side        | Sværhed |
+| --- | --------------------------------------------------- | ----------- | ------- |
+| 30  | Beslut og omskriv venneophold                       | Ophold      | 🟡      |
+| 31  | Kalenderen folder sig sammen på desktop             | Booking     | 🟡      |
+| 32  | Køb af slutrengøring                                | Booking     | 🟡      |
+| 33  | "Find vej" i footeren med bølgede kanter            | Forside     | 🟡      |
+| 34  | Aktivitetsbilleder i grid + flugt med aktiviteterne | Aktiviteter | 🟡      |
+| 35  | Billedkarrusel med zoom i bookingen                 | Booking     | 🔴      |
