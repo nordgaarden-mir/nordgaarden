@@ -1,10 +1,8 @@
-export const bookedDates = []
+// Optagede datoer hentes fra Supabase (se components/K_Booking/Komponenter/useAvailability.js)
 
 export const specialDates = []
 
 export const guestLimits = { min: 1, max: 8 }
-
-export const apartmentBookings = {}
 
 export const addons = [
   {

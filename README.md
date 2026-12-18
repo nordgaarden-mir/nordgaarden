@@ -10,42 +10,34 @@ Astro + React · Supabase · Netlify · GitHub · VS Code
 flowchart TD
     HOME["/ – Forside"]
 
-    STAY["/ophold – Ophold & tilbud"]
-    STAY_VEN["/ophold/venneophold"]
-    STAY_FAMILY["/ophold/familieophold"]
+    STAYS["/ophold – videresender til første ophold"]
+    STAY["/ophold/[slug] – ét ophold<br/>basisophold, venneophold, outdoor,<br/>ro-til-to, bondegaardsferie, digital-detox"]
 
-    APARTMENTS["/lejligheder"]
-    APARTMENT["/lejligheder/[slug]"]
+    APARTMENTS["/lejligheder – Lejligheder"]
+    APARTMENT["/lejligheder/[slug] – én lejlighed"]
 
     ACTIVITIES["/aktiviteter"]
     ABOUT["/om-nordgaarden"]
     FAQ["/faq"]
 
-    HOME --> STAY
-    STAY --> STAY_VEN
-    STAY --> STAY_FAMILY
+    B1["/booking – 1. Ophold og datoer"]
+    B2["/booking/lejlighed – 2. Lejlighed"]
+    B3["/booking/tilkob – 3. Tilkøb"]
+    B4["/booking/bekraeftelse – 4. Bekræftelse"]
 
-    HOME --> APARTMENTS
-    APARTMENTS --> APARTMENT
-
+    HOME --> STAYS --> STAY
+    HOME --> APARTMENTS --> APARTMENT
     HOME --> ACTIVITIES
     HOME --> ABOUT
     HOME --> FAQ
 
-    STAY -. planlagt .-> APARTMENTS
-    APARTMENTS -. planlagt .-> ACTIVITIES
+    HOME --> B1
+    STAY -- "Book (ophold valgt på forhånd)" --> B1
+    APARTMENT --> B1
+    B1 --> B2 --> B3 --> B4
 ```
 
-**Prioriteter** 
-
-1. Opsætning af alle mapper og komponenter (se projektstruktur)
-2. Påbegynd basalkodning med Claude
-3. Tilrettelser og dynamiske elementer
-4. Oprettelse af Supabase
-5. Billeder og finpudsning
-6. Supabase tilknyttelse og udsift af demokode.
-
-Når dynamic routes som `/ophold/[slug]` og `/lejligheder/[slug]` oprettes, viser de individuelle ophold eller lejligheder baseret på URL'ens slug.
+`/ophold/[slug]` og `/lejligheder/[slug]` er dynamiske ruter. De bygges ud fra `src/data/ophold.js` og `src/data/lejligheder.js`, så der kommer én side pr. ophold og pr. lejlighed.
 
 ### Projektstruktur
 
@@ -56,34 +48,33 @@ flowchart TD
     PAGES[src/pages]
     LAYOUTS[src/layouts]
     COMPONENTS[src/components]
+    DATA[src/data]
     LIB[src/lib]
     STYLES[src/styles]
 
     SRC --> PAGES
     SRC --> LAYOUTS
     SRC --> COMPONENTS
+    SRC --> DATA
     SRC --> LIB
     SRC --> STYLES
 
-    PAGES --> INDEX["index.astro – /"]
-    PAGES -. fremtidige sider .-> ROUTES["ophold/, lejligheder/, aktiviteter/, faq/"]
-
+    PAGES --> ROUTES["index, ophold/, lejligheder/, aktiviteter,<br/>om-nordgaarden, faq/, booking/"]
     LAYOUTS --> LAYOUT[Layout.astro]
-
-    COMPONENTS --> HEADER[A_Header]
-    COMPONENTS --> HOME[B_Forside]
-    COMPONENTS --> STAY[C_Ophold]
-    COMPONENTS --> APARTMENTS[D_Lejligheder]
-    COMPONENTS --> APARTMENT[E_Lejlighed]
-    COMPONENTS --> ACTIVITIES[F_Aktiviteter]
-    COMPONENTS --> CONCEPT[G_Koncept]
-    COMPONENTS --> FAQCOMP[H_Faq]
-    COMPONENTS --> FOOTER[I_Footer]
-    COMPONENTS --> GLOBAL[J_Global]
-
-    LIB --> SUPABASE[supabase.js]
+    DATA --> CONTENT["ophold, lejligheder, aktiviteter,<br/>booking, faq, forside, historie, kontakt"]
+    LIB --> LIBFILES["booking.js · bookingApi.js · supabase.js"]
     STYLES --> CSS[global.css]
 ```
+
+**Mapper:**
+
+- `src/pages/` – én fil pr. side/URL
+- `src/layouts/Layout.astro` – fælles `<head>` (titel, beskrivelse, fonte), header og footer
+- `src/components/` – alle komponenter, opdelt efter side (se nedenfor)
+- `src/data/` – alt indhold: tekster, priser, billeder, ophold, lejligheder, aktiviteter. Indhold rettes her, ikke i komponenterne
+- `src/lib/` – logik uden udseende: udregning af priser og datoer (`booking.js`) og forbindelsen til Supabase (`bookingApi.js`, `supabase.js`)
+- `src/styles/global.css` – farver, fonte, typografi og layout (`.container`, `.section`)
+- `public/` – billeder og andre filer, der vises, som de er
 
 **Komponentområder:**
 
@@ -97,6 +88,7 @@ flowchart TD
 - `H_Faq` – FAQ-siden
 - `I_Footer` – footer på alle sider
 - `J_Global` – genbrugelige sektioner, knapper, kort, tekst og billeder
+- `K_Booking` – de fire bookingtrin og deres fælles dele (kalender, sidebar, kvittering)
 
 ## Terminal installationer
 
@@ -107,16 +99,65 @@ npm run dev
 
 Åbn http://localhost:4321
 
+## Miljøvariabler
+
+Opret en `.env`-fil i roden med disse to navne (værdierne findes i Supabase under Project Settings → API):
+
+```
+PUBLIC_SUPABASE_URL=
+PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
+
+`.env` må **aldrig** committes. Brug kun den offentlige nøgle, aldrig `service_role`/secret-nøglen.
+
 ## Hvad er sat op
 
-- **Astro** med **React** slået til (`astro.config.mjs`)
-- **Supabase**-forbindelse klar i `src/lib/supabase.js` – nøglerne er i `.env`
-- **Netlify** bygger fra `netlify.toml`
-- Én side (`src/pages/index.astro`) og ét layout (`src/layouts/Layout.astro`)
-- Globale header- og footerkomponenter
-- Responsive breakpoints: mobil under 768 px, tablet 768–1023 px og desktop fra 1024 px
+- **Astro 7** bygger alle sider på forhånd til HTML
+- **React** bruges kun som "øer", hvor noget skal reagere på klik (booking, gallerier, filtre, opholdsvælger)
+- **Supabase** gemmer bookingerne (se "Sådan virker bookingen")
+- **Netlify** bygger fra `netlify.toml`. Siden sendes med `X-Robots-Tag: noindex`, så den ikke vises i søgemaskiner (skoleprojekt)
+- **Breakpoints:** primært 600 px (mobil), 800 px (typografi) og 1000 px (bookingens sidebar bliver til bjælke). Hele siden har en maks-bredde på 1920 px, indholdet 1240 px
 
-## Arbejdsgang i terminal 
+## Sådan virker bookingen
+
+1. **Trin 1–3** (ophold og datoer → lejlighed → tilkøb): valgene gemmes i `sessionStorage`, så de huskes mellem trinene og ved genindlæsning, men forsvinder, når fanen lukkes. Priserne udregnes i `src/lib/booking.js`.
+2. **Optagede datoer** hentes fra Supabase (`booked_periods`), så kalenderen kun viser ledige dage.
+3. **Trin 4** sender bookingen til Supabase via `src/lib/bookingApi.js`, den eneste fil, hvor en booking forlader browseren. Databasefunktionen `create_booking` tjekker selv, at lejligheden stadig er ledig (reglen `no_overlap`).
+4. Bagefter vises "Tak for din booking" med kvitteringen.
+
+**Begrænsning:** prisen regnes i browseren og gemmes, som den er. I et rigtigt produkt skulle databasen regne prisen igen.
+
+## Lighthouse og tilgængelighed
+
+Resultater fra Lighthouse-testen (12 sider): Performance 91–100 · Accessibility 96–100 · Best Practices 96–100 · SEO 54 (lav med vilje pga. `noindex`).
+
+Rettet efter testen:
+
+- **Kontrast:** kalenderdage, titler på det grønne bookingtrin og opholdslisten på forsiden har nu mindst 4,5:1 (eller 3:1 for stor/fed tekst)
+- **Overskriftsrækkefølge:** kvitteringen i trin 4 springer ikke længere et niveau over
+- **Fonte:** Google Fonts hentes i ét kald med `preconnect` i stedet for tre `@import`
+- **Billeder:** hero-billedet hentes først (`fetchpriority="high"`), billeder længere nede venter (`loading="lazy"`)
+- **Meta description** på alle sider
+- **404-fejl** i konsollen fjernet (gamle billedstier)
+
+## Arbejder videre med
+
+Den fulde liste med detaljer står i [docs/tjekliste.md](docs/tjekliste.md). Samt i dokumentaationsrapporten.
+
+**Prioriteret**
+
+- Aktiviteter: ændr rækkefølgen på "Ugen er afholdt – se billeder fra tidligere aktiviteter"
+- Aktiviteter: aktivitetsbillederne i et grid, så de flugter med aktiviteterne
+- Forside: "Find vej" ned i footeren med bølgede kanter + "Find vej"-link ved titlen på praktisk information
+- Booking: lejlighedsbilleder som galleri med zoom i trin 2 (idé: genbrug `ImageGallery.jsx` i en `<dialog>`)
+
+**Øvrigt**
+
+- Ophold: udvid "Inkluderet", så det også viser, hvad der er i lejlighederne
+- Aktiviteter: billede i "Følg os", billederne under ugetallet og en disclaimer om tilmelding
+- Lighthouse: konvertér de sidste JPEG/PNG-billeder til webp, og tjek "ens links med forskellige formål" på forsiden
+
+## Arbejdsgang i terminal
 
 ```bash
 git checkout main && git pull
@@ -136,4 +177,3 @@ main --> opret branch
 publish branch og merge på github
 main --> sync changes
 ```
-

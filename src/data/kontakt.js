@@ -16,7 +16,7 @@ export const socials = [
   {
     label: 'Instagram',
     icon: 'instagram',
-    href: 'https://www.instagram.com/nordgaardenferiepaalandet/?hl=da/',
+    href: 'https://www.instagram.com/nordgaardenferiepaalandet/',
   },
 ]
 

@@ -32,7 +32,7 @@ Samlet oversigt over alt, der er bygget. For hver side står der, hvad den indeh
 | `ophold.js` | **Alle** ophold. Bruges af forside, opholdssider og booking |
 | `lejligheder.js` | Lejligheder, filtre, inkluderet/tilkøb, opholdstyper |
 | `aktiviteter.js` | Aktivitetsplan pr. uge, collage, aktiviteter der kan tilkøbes |
-| `booking.js` | Optagede datoer, særlige datoer, tilkøb, gæstegrænser |
+| `booking.js` | Særlige datoer, tilkøb, gæstegrænser (optagede datoer hentes fra Supabase) |
 | `faq.js` | FAQ-kategorier og spørgsmål |
 | `historie.js` | Om os: "Konceptet bag" og tidslinjen |
 | `kontakt.js` | E-mail, telefon, adresse, sociale medier, genveje, partnere |
@@ -259,25 +259,23 @@ PageHero, aktivitetsplan med ugevælger ("‹ Uge 47 ›"), "Billeder fra tidlig
 - **"Tak for din booking"** med kvittering og bookingnummer. Fokus flyttes til overskriften, så skærmlæsere hører beskeden.
 - **Når bookingen er gennemført,** slettes kladden. Kvitteringen huskes ved genindlæsning.
 
-### Sådan håndteres data lige nu
+### Sådan håndteres data
 - **Valgene** ligger i `sessionStorage` (`nordgaarden-booking`):
   ```js
   { stayId, arrival, departure, guests, apartment, addons: { id: antal } }
   ```
   De huskes, mens fanen er åben, og starter forfra, når den lukkes.
-- **Optagede datoer** er eksempellister i `booking.js`: `bookedDates`, `apartmentBookings` og `specialDates`.
-- **Intet bliver gemt nogen steder, og datoerne bliver ikke optaget for andre.** `createBooking()` i `bookingApi.js` er en attrap.
-- **Datoer gemmes som tekst** `"2026-12-18"`. En booking går fra ankomst og op til, men ikke med, afrejsedagen. Det passer med en database (`daterange '[)'`).
+- **Optagede datoer** hentes fra Supabase med `useAvailability()` (databasefunktionen `booked_periods`). Den giver kun lejlighed og datoer – ingen persondata. Hooken laver dem om til `apartmentBookings` (nætter pr. lejlighed) og `bookedDates` (nætter, hvor alle lejligheder er optaget).
+- **Bookingen gemmes i Supabase** af `createBooking()` i `bookingApi.js`, som kalder databasefunktionen `create_booking`.
+- **Datoer gemmes som tekst** `"2026-12-18"`. En booking går fra ankomst og op til, men ikke med, afrejsedagen (`daterange '[)'` i databasen).
 
-### Når I kobler en database på (f.eks. Supabase)
-1. **Hent ledighed, mens siden kører** med en hook, f.eks. `useAvailability()`. Lav dataene om til de samme former som nu, så resten af koden ikke skal ændres.
-2. **Regn `bookedDates` ud** som de nætter, hvor alle lejligheder er optaget, i stedet for at have to lister.
-3. **Skift indholdet af `createBooking()` ud.** Serveren skal selv:
-   - tjekke ledighed igen, fordi to kan booke samtidig (en *exclusion constraint* i Postgres forhindrer dobbeltbooking)
-   - regne prisen ud igen, fordi prisen fra browseren kan ændres
-   - gemme bookingen som "afventer betaling"
-   - sende bekræftelsesmailen
-4. **Brug Row Level Security**, så gæster kun kan læse ledighed og oprette bookinger.
+### Supabase – sådan er det sat op
+- **Dobbeltbooking forhindres i databasen** med en *exclusion constraint* (`no_overlap`). Når to booker samtidig, får den sidste fejlkoden `23P01`, som vises som en pæn besked i trin 4.
+- **Row Level Security:** med den offentlige nøgle kan man ikke læse tabellen `bookings` (kundedata). Man kan kun hente ledighed (`booked_periods`) og oprette bookinger (`create_booking`).
+- **Kendte begrænsninger:**
+  - Prisen regnes i browseren og gemmes, som den er. I et rigtigt produkt skulle databasen regne den igen.
+  - Der sendes ingen bekræftelsesmail, og betalingen er ikke rigtig.
+  - Fejler hentningen af ledighed, vises det ikke i kalenderen (alt ser ledigt ud).
 
 **Eksamen:**
 - **Reglerne ligger i `lib/booking.js`, ikke i komponenterne.** Kalenderen spørger bare "kan man ankomme her?". Så kan reglerne testes og genbruges.
@@ -293,10 +291,9 @@ PageHero, aktivitetsplan med ugevælger ("‹ Uge 47 ›"), "Billeder fra tidlig
   - Det andet adressefelt er "By".
 - **Pladsholdere:**
   - Priser på tilkøb og aktiviteter.
-  - Optagede datoer.
   - "Prisen stiger ved flere gæster" er ikke regnet med.
   - Lejlighedernes pris er 0,-, fordi den er med i opholdets pris.
-- **Betaling og mail er ikke rigtige endnu.**
+- **Betaling og mail er ikke rigtige** (se "Kendte begrænsninger" ovenfor).
 
 ---
 
@@ -395,4 +392,3 @@ Søg efter `TODO` i `src/` for at finde dem alle (ca. 27).
 - **Priser:** Tilkøb, aktiviteter og ekstra gæster.
 - **Links:** Sociale medier, partnere, privatlivspolitik, cookies, købsbetingelser.
 - **Backend:** Database til bookinger, betaling og mail. Se afsnit 8.
-- **Oprydning:** Tomme pladsholderfiler fra komponentopsætningen, der ikke bruges. Det er f.eks. `C_Ophold/01_PageHero`, `D_Lejligheder/01_PageHero`, `E_Lejlighed/03_StatsSection`, `G_Koncept/01_PageHero/PageHero.astro` og `H_Faq/03_HostSection`.
