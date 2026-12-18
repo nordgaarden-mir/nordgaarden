@@ -21,7 +21,7 @@ const { title, text, image, imageAlt = '', link, back = false } = Astro.props
 ---
 
 <section class:list={['page-hero', { 'page-hero--plain': !image }]}>
-  {image && <img class="page-hero__image" src={image} alt={imageAlt} />}
+  {image && <img class="page-hero__image" src={image} alt={imageAlt}  fetchpriority="high"/>}
 
   <div class="container page-hero__content">
     {back && <BackArrow plain />}

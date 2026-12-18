@@ -20,8 +20,6 @@ const weekend = (
   { title: 'Søndag: Afrejse', text: sunday },
 ]
 
-const image = (name, alt) => ({ src: `/images/aktiviteter/${name}.jpg`, alt })
-
 export const weeks = [
   {
     year: 2026,

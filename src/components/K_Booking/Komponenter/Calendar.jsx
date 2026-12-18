@@ -2,7 +2,16 @@
 // Kalenderen bestemmer ikke selv reglerne – den spørger lib/booking.js,
 // om en dag kan vælges, og sender klikket videre med onPick.
 import { useState } from 'react'
-import { FREE_STAY, MONTHS, addDays, canArrive, canDepart, fromKey, longDate, toKey } from '@/lib/booking.js'
+import {
+  FREE_STAY,
+  MONTHS,
+  addDays,
+  canArrive,
+  canDepart,
+  fromKey,
+  longDate,
+  toKey,
+} from '@/lib/booking.js'
 import './Calendar.css'
 
 const WEEKDAYS = ['Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn']
@@ -89,13 +98,12 @@ export default function Calendar({ stay, dates, today, booked, special, onPick }
         ))}
 
         {days.map((key) => {
-          const dayNumber = key.slice(8) // "24"
+          const dayNumber = key.slice(8)
 
-          // Dage fra måneden før/efter vises bare svagt
           if (key.slice(0, 7) !== firstKey.slice(0, 7)) {
             return (
               <span key={key} className="cal__day cal__day--outside" aria-hidden="true">
-                {dayNumber}
+                {/* {dayNumber} */}
               </span>
             )
           }

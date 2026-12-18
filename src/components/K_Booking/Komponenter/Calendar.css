@@ -54,7 +54,7 @@
   aspect-ratio: 1;
   padding: 0;
   border: 0;
-  background: var(--color-grey);
+  background: var(--color-grey-dark);
   color: var(--color-main-sand);
   font-family: var(--font-serif);
   font-size: clamp(20px, 2.4vw, 30px);

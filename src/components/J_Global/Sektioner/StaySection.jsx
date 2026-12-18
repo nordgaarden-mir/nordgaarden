@@ -21,7 +21,7 @@ export default function StaySection({
 
   return (
     <div className="stay-picker">
-      <img className="stay-picker__image" src={active.image} alt={active.imageAlt} />
+      <img className="stay-picker__image" src={active.image} alt={active.imageAlt} loading="lazy" />
 
       {/* Dropdown (til mobil/tablet). Den bruger SAMME state som listen,
           så de to altid viser det samme valgte ophold. */}

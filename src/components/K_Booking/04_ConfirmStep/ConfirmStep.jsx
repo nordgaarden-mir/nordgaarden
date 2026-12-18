@@ -27,7 +27,14 @@ function Field({ label, name, type = 'text', autoComplete, required = true, ...r
   return (
     <label className="field">
       <span className="field__label">{label}</span>
-      <input className="field__input" name={name} type={type} autoComplete={autoComplete} required={required} {...rest} />
+      <input
+        className="field__input"
+        name={name}
+        type={type}
+        autoComplete={autoComplete}
+        required={required}
+        {...rest}
+      />
     </label>
   )
 }
@@ -90,16 +97,17 @@ export default function ConfirmStep({ stays, apartments, addons, activityWeeks, 
 
         <div className="confirm__text">
           <p>
-            Nordgården er en familiedrevet gård med seks hyggelige ferielejligheder, landlig charme og plads til mange
-            forskellige slags ophold.
+            Nordgården er en familiedrevet gård med seks hyggelige ferielejligheder, landlig charme
+            og plads til mange forskellige slags ophold.
           </p>
           <p>
-            Her bliver I budt velkommen af Bondekonen på Nordgården. Nogle gæster kommer for at opleve livet på gården med
-            dyr og aktiviteter, andre for at nyde roen, naturen og nogle hyggelige dage på landet.
+            Her bliver I budt velkommen af Bondekonen på Nordgården. Nogle gæster kommer for at
+            opleve livet på gården med dyr og aktiviteter, andre for at nyde roen, naturen og nogle
+            hyggelige dage på landet.
           </p>
           <p>
-            På Nordgården er stemningen uformel, værtskabet personligt, og der er plads til både fælles oplevelser og tid
-            til at være sig selv.
+            På Nordgården er stemningen uformel, værtskabet personligt, og der er plads til både
+            fælles oplevelser og tid til at være sig selv.
           </p>
         </div>
 
@@ -167,16 +175,23 @@ export default function ConfirmStep({ stays, apartments, addons, activityWeeks, 
         <span>Jeg accepterer købsbetingelserne og godkender købet.</span>
       </label>
 
-      <img className="confirm__illustration" src={illustration} alt="" />
+      <img className="confirm__illustration" src={illustration} alt="" loading="lazy" />
 
       <BookingReceipt
         title="Opsummering af booking"
+        // h2, fordi der ingen overskrift er mellem sidens h1 og kvitteringen
+        titleAs="h2"
         details={ready && complete ? bookingDetails(booking) : null}
         lines={lines}
         total={total}
       />
 
-      <button type="submit" className="confirm__submit" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+      <button
+        type="submit"
+        className="confirm__submit"
+        disabled={status === 'sending'}
+        aria-busy={status === 'sending'}
+      >
         {status === 'sending' ? 'Sender booking …' : 'Bekræft oplysninger og betal nu'}
       </button>
 

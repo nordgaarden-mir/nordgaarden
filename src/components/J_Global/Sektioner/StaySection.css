@@ -39,8 +39,8 @@
   padding: 0 0 0.25rem;
   background: none;
   border: 0;
-  border-bottom: 2px solid var(--color-main-sand);
-  color: var(--color-main-sand);
+  border-bottom: 2px solid var(--color-contrast-red);
+  color: var(--color-contrast-red);
   cursor: pointer;
   text-align: right;
 }
@@ -51,8 +51,8 @@
 
 .number-list__button:hover,
 .number-list__button.is-active {
-  color: var(--color-contrast-red);
-  border-color: var(--color-contrast-red);
+  color: var(--color-main-brown);
+  border-color: var(--color-main-brown);
 }
 
 .number-list__button:focus-visible {
