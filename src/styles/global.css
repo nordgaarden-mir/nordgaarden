@@ -177,7 +177,8 @@ body {
 }
 
 body {
-  margin: 0;
+  max-width: 1920px;
+  margin: 0 auto;
   background: var(--color-main-brown);
   color: var(--color-main-sand);
   line-height: 1.4;
@@ -185,6 +186,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-main-brown);
 }
 
 @media (prefers-reduced-motion: reduce) {
