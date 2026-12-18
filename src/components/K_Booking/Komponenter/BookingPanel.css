@@ -10,7 +10,7 @@
   display: grid;
   gap: 1.5rem;
   align-content: start;
-  align-self: stretch; /* mindst lige så høj som den røde boks */
+  align-self: stretch;
   padding: clamp(1.25rem, 3vw, 2.5rem);
   color: var(--color-main-brown);
 }
@@ -64,8 +64,6 @@
     grid-template-columns: 1fr;
   }
 
-  /* På mobil er den røde boks en bjælke OVER listen (order: -1 flytter den
-     først), som bliver hængende øverst på skærmen, når man scroller */
   .booking-panel .sidebar {
     order: -1;
     top: 0;
@@ -73,7 +71,6 @@
   }
 }
 
-/* På små skærme går de farvede bokse helt ud til kanten, som i designet */
 @media (max-width: 600px) {
   .booking-panel,
   .booking-missing {
@@ -89,8 +86,6 @@
   }
 }
 
-/* "Vælg ophold"/"Vælg lejlighed": understreget serif-tekst.
-   Når den er valgt (aria-pressed="true"), bliver den en rød "pille". */
 .booking-choice {
   justify-self: start;
   margin-top: 0.75rem;
@@ -126,4 +121,20 @@
   color: var(--color-grey);
   text-decoration: line-through;
   cursor: default;
+}
+
+.booking-step--green .booking-step__title,
+.booking-step--green .addon__title {
+  font-weight: 700;
+}
+
+.booking-step--green .addon__included {
+  color: var(--color-main-brown);
+}
+
+.booking-step__title {
+  font-family: var(--font-raleway);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--color-contrast-red);
 }

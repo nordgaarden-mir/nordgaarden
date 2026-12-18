@@ -5,16 +5,14 @@ import Footer from '@/components/I_Footer/Footer.astro'
 
 interface Props {
   title?: string
-  // true = headeren ligger gennemsigtig ovenpå et hero-billede
+  description?: string
+  
   headerOverlay?: boolean
-  // Tilbage-pil i headeren (se BackArrow.astro):
-  // back = ét trin op i stien, back={{ href, label }} = egen sti (booking)
   back?: boolean | { href?: string; label?: string; eyebrow?: boolean }
-  // Footerens farve: "green" (standard) eller "dark" (booking og om os)
   footerTone?: 'green' | 'dark'
 }
 
-const { title = 'Nordgården', headerOverlay = false, back, footerTone = 'green' } = Astro.props
+const { title = 'Nordgården', description = 'Ferielejligheder og ophold på Nordgården. En ferie på landet, omringet af natur, ro og nærværd', headerOverlay = false, back, footerTone = 'green' } = Astro.props
 ---
 
 <!doctype html>
@@ -23,6 +21,15 @@ const { title = 'Nordgården', headerOverlay = false, back, footerTone = 'green'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+        <meta name="description" content={description} />
+           
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+   
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300&family=Instrument+Serif:ital@0;1&family=Raleway:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap"
+    />
   </head>
   <body>
     <Header overlay={headerOverlay} back={back} />
@@ -30,7 +37,7 @@ const { title = 'Nordgården', headerOverlay = false, back, footerTone = 'green'
       <slot />
     </main>
     <Footer tone={footerTone} />
-        <script> // Her henter vi sidernes navne til tilbagepilene
+        <script> 
       const pageName = location.pathname === '/' ? 'forsiden' : document.title.split(' – ')[0]
       sessionStorage.setItem(`pageName:${location.pathname}`, pageName)
     </script>
