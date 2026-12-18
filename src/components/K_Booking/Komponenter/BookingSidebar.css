@@ -107,12 +107,33 @@
   outline-offset: 3px;
 }
 
+.sidebar__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.sidebar__toggle[aria-expanded='true'] .sidebar__chevron {
+  transform: rotate(180deg);
+}
+
+.sidebar__bar-value {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
 /* ================= MOBIL: bjælke med to skuffer ================= */
 @media (max-width: 1000px) {
   .sidebar {
     --bar-height: 3.5rem;
-    /* Boksen fylder kun de to bjælker i siden. En åben skuffe "flyder ud"
-       over indholdet nedenunder i stedet for at skubbe det ned */
+
     display: block;
     height: calc(2 * var(--bar-height));
     padding: 0;
@@ -136,28 +157,6 @@
     gap: 1rem;
     height: var(--bar-height);
     border-bottom: 1px solid rgb(227 220 205 / 0.2);
-  }
-
-  .sidebar__toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-    background: none;
-    border: 0;
-    font-size: 15px;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-  }
-
-  .sidebar__toggle[aria-expanded='true'] .sidebar__chevron {
-    transform: rotate(180deg);
-  }
-
-  .sidebar__bar-value {
-    font-size: 14px;
-    font-weight: 500;
-    text-align: right;
   }
 
   .sidebar__bar-value--price {
@@ -214,14 +213,28 @@
   .sidebar__lines {
     font-size: 15px;
   }
+}
 
-  .sidebar .continue__button {
-    font-size: 18px;
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar__chevron {
+    transition: transform 0.2s ease;
   }
 }
 
-@media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .sidebar__chevron {
-    transition: transform 0.2s ease;
+/* ================= COMPUTER: kalenderen kan foldes sammen ================= */
+@media (min-width: 1001px) {
+  /* Kalender-bjælken vises nu også på computer */
+  .sidebar__bar--calendar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgb(227 220 205 / 0.2);
+  }
+
+  /* Sammenfoldet: kalender, datoer og gæster skjules */
+  .sidebar__panel.is-collapsed {
+    display: none;
   }
 }

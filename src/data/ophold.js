@@ -24,7 +24,8 @@ const allStays = [
       'Her kan du helt selv styre og skræddersy det perfekte ophold for dig. Du skal blot vælge en dato, lejlighed og antal gæster – og så nyde roen ved naturen.',
     included: [coffee],
     pricePerNight: 1150,
-    priceNote: '*Prisen inkluderer 2 gæster. Ekstra gæster: 350,- pr. person.',
+    priceNote:
+      '*Prisen afhænger af den lejlighed, du vælger. Morgenmad, sengelinned og aktiviteter kan tilkøbes.',
     nights: null,
     arrivalDays: null,
     season: null,

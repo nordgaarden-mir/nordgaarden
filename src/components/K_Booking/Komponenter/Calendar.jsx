@@ -132,6 +132,12 @@ export default function Calendar({ stay, dates, today, booked, special, onPick }
         <li className="cal__legend-item cal__legend-item--booked">Ikke tilgængelig</li>
         <li className="cal__legend-item cal__legend-item--special">Særlige ophold</li>
       </ul>
+
+      {stay?.nights && (
+        <p className="cal__note">
+          {stay.title} er altid {stay.nights} nætter i weekenden. Kan ikke bookes på hverdage.
+        </p>
+      )}
     </div>
   )
 }
