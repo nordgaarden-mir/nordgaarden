@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react'
 import BookingReceipt from '@/components/K_Booking/Komponenter/BookingReceipt.jsx'
 import useBooking from '@/components/K_Booking/Komponenter/useBooking.js'
 import { createBooking } from '@/lib/bookingApi.js'
+import TextLink from '@/components/J_Global/Komponenter/Tekst/TextLink.jsx'
 import {
   bookingLines,
   clearBooking,
@@ -120,6 +121,10 @@ export default function ConfirmStep({ stays, apartments, addons, activityWeeks, 
           lines={receipt.lines}
           total={receipt.total}
         />
+
+        <TextLink href="/" color="dark">
+          Tilbage til forsiden
+        </TextLink>
       </div>
     )
   }
@@ -143,7 +148,26 @@ export default function ConfirmStep({ stays, apartments, addons, activityWeeks, 
           <Field label="Fornavn" name="firstName" autoComplete="given-name" />
           <Field label="Efternavn" name="lastName" autoComplete="family-name" />
         </div>
-        <Field label="Telefonnummer" name="phone" type="tel" autoComplete="tel" />
+        {/* Landekode + telefonnummer på én række */}
+        <div className="confirm__row confirm__row--phone">
+          <label className="field">
+            <span className="field__label">Landekode</span>
+            <select
+              className="field__input"
+              name="phoneCode"
+              autoComplete="tel-country-code"
+              defaultValue="+45"
+            >
+              <option value="+45">+45 DK</option>
+              <option value="+46">+46 SE</option>
+              <option value="+47">+47 NO</option>
+              <option value="+49">+49 DE</option>
+              <option value="+31">+31 NL</option>
+              <option value="+44">+44 UK</option>
+            </select>
+          </label>
+          <Field label="Telefonnummer" name="phone" type="tel" autoComplete="tel-national" />
+        </div>
         <Field label="E-mail" name="email" type="email" autoComplete="email" />
       </fieldset>
 

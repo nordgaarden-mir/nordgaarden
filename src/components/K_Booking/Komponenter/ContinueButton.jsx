@@ -5,12 +5,13 @@
 // Farven følger teksten omkring den (currentColor), så den er lys i den røde
 // boks og brun på de lyse baggrunde.
 import { useEffect, useRef } from 'react'
+import '@/components/J_Global/Komponenter/Tekst/TextLink.css'
 import './ContinueButton.css'
 
 export default function ContinueButton({ label = 'Fortsæt', hint, onContinue, className = '' }) {
   return (
     <div className={`continue ${className}`}>
-      <button type="button" className="continue__button" onClick={onContinue}>
+      <button type="button" className="continue__button text-link textlink" onClick={onContinue}>
         {label}
       </button>
       {/* Fortæller, hvad der mangler, hvis man trykker for tidligt */}

@@ -18,6 +18,10 @@
   border: 0;
 }
 
+.confirm__row--phone {
+  grid-template-columns: 8.5rem 1fr;
+}
+
 .confirm__legend {
   margin-bottom: 1rem;
   padding: 0;

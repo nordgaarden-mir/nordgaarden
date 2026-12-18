@@ -10,6 +10,7 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 - [x] Knapper og hover-effekter skal være ens overalt
 - [x] Ret farven på chevron-pilene
 - [x] Tjek mobilvisning på Netlify (rigtig telefon)
+- [x] 🟢 Fjern rammerne på billederne (HostImage + Skræddersyet ophold)
 
 ## Forside
 
@@ -100,7 +101,8 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 **Trin 1–3**
 
-- [ ] 🟢 Gør kalenderen lidt mindre, og ret kalenderknappen
+- [x] 🟢 Gør kalenderen lidt mindre, og ret kalenderknappen
+- [x] 🟢 "Fortsæt"-knappen i sidebaren (`ContinueButton`) skal have den rigtige CTA-knapstyling
 - [x] 🟡 Opdatér opholdene efter antal personer
 - [ ] 🟢 Gå direkte videre efter valgt ophold, eller skal man scrolle ned?
 - [x] 🟡 Man skal kunne fravælge det, man har valgt
@@ -117,12 +119,12 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 **Trin 4 – Bekræftelse**
 
-- [ ] 🟢 Landekode på telefonnummer
+- [x] 🟢 Landekode på telefonnummer
 - [ ] 🟢 Formularen kan godt være smallere
 - [x] 🟢 Logo mangler
-- [ ] 🟢 Byt rundt på tekst og kvittering
-- [ ] 🟢 Knap tilbage til forsiden nederst
-- [ ] 🟢 Knapperne skal matche resten af sitet
+- [x] ~~🟢 Byt rundt på tekst og kvittering~~ – droppet: tænke-højt-testene viste positiv respons på den nuværende rækkefølge
+- [x] 🟢 Knap tilbage til forsiden nederst
+- [x] 🟢 Knapperne skal matche resten af sitet
 
 ## Footer - Helt done
 
@@ -134,11 +136,11 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 
 ## Booking
 
-- [ ] 🟡 Desktop: kalenderen folder sig sammen, når man har valgt en dato, så man kan følge kvitteringen – men den kan foldes ud igen
+- [x] 🟡 Desktop: kalenderen folder sig sammen, når man har valgt en dato, så man kan følge kvitteringen – men den kan foldes ud igen
 - [x] 🟡 Vælger man "Book" på en opholdsside, skal opholdet allerede være valgt i bookingen (fx `/booking?ophold=venneophold`, som trin 1 læser)
 - [ ] 🔴 Lejlighedsbillederne i bookingen som karrusel, med mulighed for at zoome ind
 - [x] 🟢 Lejligheder i bookingen: ret knappen til "Læs mere info"
-- [ ] 🟢 Kalenderen: skriv ved specialophold, at de kun kan bookes en hel weekend, 2 nætter – ikke på hverdage
+- [x] 🟢 Kalenderen: skriv ved specialophold, at de kun kan bookes en hel weekend, 2 nætter – ikke på hverdage
 - [x] 🟡 Udregn priser for specialophold: grundpris for 2 personer og 2 nætter + pris for ekstra personer
 
 ## Forside
@@ -164,6 +166,8 @@ Kryds af med `[x]`, når et punkt er lavet og merget ind i `main`.
 ## Ophold
 
 - [x] 🟢 Ret titlen til "Opholdsoversigt" eller "Ophold"
+- [x] 🟢 Basisophold: ret pris-teksten (`priceNote`), så den siger, at prisen afhænger af lejligheden – ikke "inkluderer 2 gæster"
+- [ ] 🟢 Basisophold: skal "Kaffe og kage ved ankomst" stadig være inkluderet (`included: [coffee]`), når opholdet ikke skal indeholde noget?
 - [x] 🟢 Ret underteksten til: "Læs om dit valgte ophold her på siden, eller undersøg de andre ophold, vi tilbyder."
 - [x] 🟡 Venneophold: drop de to typer og gør det mere kønsneutralt med fokus på aktivitetssiden
 - [x] 🟢 Gør "Hvornår kan det bookes?" sektion mindre
@@ -206,15 +210,15 @@ Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger,
 
 | #   | Opgave                                                      | Side                  | Sværhed |
 | --- | ----------------------------------------------------------- | --------------------- | ------- |
-| 10  | Weekendtekst ved specialophold i kalenderen                 | Booking               | 🟢      |
+| 10  | ✅ Weekendtekst ved specialophold i kalenderen                 | Booking               | 🟢      |
 | 11  | ✅ "Læs mere info"-knap                                     | Booking               | 🟢      |
-| 12  | Gør kalenderen mindre, og ret kalenderknappen - dropdown    | Booking               | 🟢      |
+| 12  | ✅ Gør kalenderen mindre, og ret kalenderknappen - dropdown    | Booking               | 🟢      |
 | 13  | Gør bookingopsummeringen mindre                             | Booking               | 🟢      |
 | 15  | ✅ Billeder til tilkøb                                      | Booking               | 🟢      |
-| 16  | Trin 4: landekode på telefonnummer                          | Booking               | 🟢      |
+| 16  | ✅ Trin 4: landekode på telefonnummer                          | Booking               | 🟢      |
 | 17  | Trin 4: smallere formular og logo                           | Booking               | 🟢      |
-| 18  | Trin 4: byt tekst og kvittering + knap tilbage til forsiden | Booking               | 🟢      |
-| 19  | Trin 4: knapperne skal matche resten af sitet               | Booking               | 🟢      |
+| 18  | ✅ Trin 4: ~~byt tekst og kvittering~~ (droppet) + knap tilbage til forsiden | Booking               | 🟢      |
+| 19  | ✅ Trin 4: knapperne skal matche resten af sitet               | Booking               | 🟢      |
 | 20  | ✅ Titel og undertekst på opholdssiden                      | Ophold                | 🟢      |
 | 21  | ✅ Gør "Hvornår kan det bookes?" mindre                     | Ophold                | 🟢      |
 | 22  | Dyner/puder-tekst og sengetøj som tilkøb                    | Lejligheder           | 🟢      |
@@ -231,7 +235,7 @@ Rækkefølgen er: først det, der er i stykker eller giver forkerte oplysninger,
 | #   | Opgave                                              | Side        | Sværhed |
 | --- | --------------------------------------------------- | ----------- | ------- |
 | 30  | ✅ Beslut og omskriv venneophold                    | Ophold      | 🟡      |
-| 31  | Kalenderen folder sig sammen på desktop             | Booking     | 🟡      |
+| 31  | ✅ Kalenderen folder sig sammen på desktop             | Booking     | 🟡      |
 | 32  | ✅ Køb af slutrengøring                             | Booking     | 🟡      |
 | 33  | "Find vej" i footeren med bølgede kanter            | Forside     | 🟡      |
 | 34  | Aktivitetsbilleder i grid + flugt med aktiviteterne | Aktiviteter | 🟡      |
@@ -245,40 +249,36 @@ Fra Lighthouse-testen (12 sider). Scorer: Performance 91–100, Accessibility 96
 
 > **SEO 54 skal ikke rettes:** den skyldes `X-Robots-Tag: noindex` i `netlify.toml`, som vi bevidst har sat, fordi det er et skoleprojekt.
 
-| #   | Opgave | Hvor | Sværhed |
-| --- | ------ | ---- | ------- |
-| L1  | Nedskalér og komprimér store billeder (maks. ca. 2000 px bred, webp ca. 80 %). Mange er 1–2 MB og 5000+ px brede, men vises i ca. 700 px | Vognporten-galleri, forside, lejligheder, aktiviteter, booking, `sarah.webp` | 🟡 |
-| L2  | Konvertér de billeder, der ikke er webp, til webp (se listen nedenfor) og ret stien i koden | `public/` | 🟢 |
-| L3  | ✅ Ret 404-fejl i konsollen: `illustration-dyr.svg`, `om-familien.jpg`, `om-gaarden.jpg`, `hoeloftet_nord_living.webp`. De er allerede fjernet/rettet lokalt, så det kræver sandsynligvis bare et nyt deploy. Slet også de dobbelte `images: imageList(...)`-linjer i `lejligheder.js` | Bekræftelse, Om os, Lejligheder | 🟢 |
-| L4  | ✅ Tilføj `<meta name="description">` via en `description`-prop i `Layout.astro`, så hver side får sin egen tekst | Alle sider | 🟢 |
-| L5  | ✅ Google Fonts blokerer indlæsningen (ca. 0,5 sek.): tilføj `preconnect` til `fonts.googleapis.com` og `fonts.gstatic.com`, og saml de tre font-links til ét | `Layout.astro` | 🟢 |
-| L6  | ✅ Kontrast: kalenderdage (`.cal__day--outside`, `.cal__day--free`) | Booking trin 1–3 | 🟢 |
-| L7  | ✅ Kontrast på grønt trin: `#step-title`, `.addon__title`, `.addon__included` | Booking – tilkøb | 🟢 |
-| L8  | Kontrast og "ens links med forskellige formål" på forsiden: find dem i Lighthouse eller DevTools | Forside | 🟢 |
-| L9  | ✅ Overskriftsrækkefølge: `h3.receipt__title` springer et niveau over, så den skal være `h2` | Bekræftelse | 🟢 |
-| L10 | ✅ `fetchpriority="high"` på hero-billedet, `loading="lazy"` på billeder længere nede, og `width`/`height` på billeder for at undgå, at siden hopper (CLS) | `PageHero`, billedkomponenter | 🟢 |
+| #   | Opgave                                                                                                                                                                                                                                                                                 | Hvor                                                                         | Sværhed |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------- |
+| L1  | Nedskalér og komprimér store billeder (maks. ca. 2000 px bred, webp ca. 80 %). Mange er 1–2 MB og 5000+ px brede, men vises i ca. 700 px                                                                                                                                               | Vognporten-galleri, forside, lejligheder, aktiviteter, booking, `sarah.webp` | 🟡      |
+| L2  | Konvertér de billeder, der ikke er webp, til webp (se listen nedenfor) og ret stien i koden                                                                                                                                                                                            | `public/`                                                                    | 🟢      |
+| L3  | ✅ Ret 404-fejl i konsollen: `illustration-dyr.svg`, `om-familien.jpg`, `om-gaarden.jpg`, `hoeloftet_nord_living.webp`. De er allerede fjernet/rettet lokalt, så det kræver sandsynligvis bare et nyt deploy. Slet også de dobbelte `images: imageList(...)`-linjer i `lejligheder.js` | Bekræftelse, Om os, Lejligheder                                              | 🟢      |
+| L4  | ✅ Tilføj `<meta name="description">` via en `description`-prop i `Layout.astro`, så hver side får sin egen tekst                                                                                                                                                                      | Alle sider                                                                   | 🟢      |
+| L5  | ✅ Google Fonts blokerer indlæsningen (ca. 0,5 sek.): tilføj `preconnect` til `fonts.googleapis.com` og `fonts.gstatic.com`, og saml de tre font-links til ét                                                                                                                          | `Layout.astro`                                                               | 🟢      |
+| L6  | ✅ Kontrast: kalenderdage (`.cal__day--outside`, `.cal__day--free`)                                                                                                                                                                                                                    | Booking trin 1–3                                                             | 🟢      |
+| L7  | ✅ Kontrast på grønt trin: `#step-title`, `.addon__title`, `.addon__included`                                                                                                                                                                                                          | Booking – tilkøb                                                             | 🟢      |
+| L8  | ✅ Kontrast på forsiden: opholdslisten i "Skræddersyet ophold" var sand på blå (1,4) – nu rød (5,5). "Ens links med forskellige formål" mangler stadig at blive tjekket                                                                                                                | Forside                                                                      | 🟢      |
+| L9  | ✅ Overskriftsrækkefølge: `h3.receipt__title` springer et niveau over, så den skal være `h2`                                                                                                                                                                                           | Bekræftelse                                                                  | 🟢      |
+| L10 | ✅ `fetchpriority="high"` på hero-billedet, `loading="lazy"` på billeder længere nede, og `width`/`height` på billeder for at undgå, at siden hopper (CLS)                                                                                                                             | `PageHero`, billedkomponenter                                                | 🟢      |
 
 ### L2 – billeder i koden, der ikke er webp
 
 Husk at rette filendelsen i koden til `.webp`, når et billede er konverteret. Stierne er relative til `public/`.
 
-| ✓ | Fil (i `public/`) | Størrelse | Bruges i |
-| - | ----------------- | --------- | -------- |
-| [ ] | `Herobilleder/Hero_forside_croped.jpeg` | 1,4 MB | `B_Forside/01_Hero/Hero.astro` (linje 9) |
-| [ ] | `Herobilleder/Hero_omos_croped.jpeg` | 1,1 MB | `pages/om-nordgaarden.astro` (18), `data/ophold.js` (61) |
-| [ ] | `Bondegaard/Gaard/Hero_omos_croped_sorthvid.jpeg` | 1,1 MB | `pages/om-nordgaarden.astro` (41) |
-| [ ] | `Bondegaard/Gaard/Logo sort uden baggrund.png` | 1,6 MB | `pages/booking/bekraeftelse.astro` (24) – illustration på bekræftelsen |
-| [ ] | `Stemningsbilleder/Inde/Kaffekop på metalildsted med brænde 1.png` | 1,6 MB | `data/ophold.js` (329) |
-| [ ] | `Stemningsbilleder/Inde/nordgården-familie.png` | 1,3 MB | `data/historie.js` (3) |
-| [ ] | `Stemningsbilleder/Inde/bogpaabord.JPEG` | 1,1 MB | `data/aktiviteter.js` (48, 69, 91, 112, 133, 148, 165), `data/ophold.js` (448) |
-| [ ] | `Stemningsbilleder/Inde/sengudengejl.JPEG` | 0,6 MB | `data/ophold.js` (36) |
-| [ ] | `Stemningsbilleder/Inde/baggrundeffekt.png` | 0,3 MB | `J_Global/Sektioner/SplitSection.astro` (77) – baggrund bag "decor" |
-| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_7513.JPEG` | 1,0 MB | `data/lejligheder.js` (436) |
-| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_7515.JPEG` | 0,9 MB | `data/lejligheder.js` (420, 440) |
-| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_7516.JPEG` | 1,0 MB | `data/lejligheder.js` (424) |
-| [ ] | `Lejligheder/Hoeloftet_sydvest/kitchen_spiserbord_hoe_nord.JPEG` | 0,8 MB | `data/lejligheder.js` (428) |
-| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_5836.JPEG` | 0,5 MB | `data/lejligheder.js` (444) |
-
-**Oprydning i koden (stier, der ikke peger på noget rigtigt billede):**
-- `HostSection.astro` (linje 44) sender `src="/images/bondekonen.jpg"`, men filen findes ikke. `HostImage.astro` ignorerer alligevel `src` og bruger altid `sarah.webp`. Fjern `src` fra HostSection, eller lad HostImage bruge den.
-- `data/aktiviteter.js` (linje 23): hjælpefunktionen `image()` laver stier til `/images/aktiviteter/….jpg`, som ikke findes. Den bruges ikke og kan slettes.
+| ✓   | Fil (i `public/`)                                                  | Størrelse | Bruges i                                                                       |
+| --- | ------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------ |
+| [ ] | `Herobilleder/Hero_forside_croped.jpeg`                            | 1,4 MB    | `B_Forside/01_Hero/Hero.astro` (linje 9)                                       |
+| [ ] | `Herobilleder/Hero_omos_croped.jpeg`                               | 1,1 MB    | `pages/om-nordgaarden.astro` (18), `data/ophold.js` (61)                       |
+| [ ] | `Bondegaard/Gaard/Hero_omos_croped_sorthvid.jpeg`                  | 1,1 MB    | `pages/om-nordgaarden.astro` (41)                                              |
+| [ ] | `Bondegaard/Gaard/Logo sort uden baggrund.png`                     | 1,6 MB    | `pages/booking/bekraeftelse.astro` (24) – illustration på bekræftelsen         |
+| [ ] | `Stemningsbilleder/Inde/Kaffekop på metalildsted med brænde 1.png` | 1,6 MB    | `data/ophold.js` (329)                                                         |
+| [ ] | `Stemningsbilleder/Inde/nordgården-familie.png`                    | 1,3 MB    | `data/historie.js` (3)                                                         |
+| [ ] | `Stemningsbilleder/Inde/bogpaabord.JPEG`                           | 1,1 MB    | `data/aktiviteter.js` (48, 69, 91, 112, 133, 148, 165), `data/ophold.js` (448) |
+| [ ] | `Stemningsbilleder/Inde/sengudengejl.JPEG`                         | 0,6 MB    | `data/ophold.js` (36)                                                          |
+| [ ] | `Stemningsbilleder/Inde/baggrundeffekt.png`                        | 0,3 MB    | `J_Global/Sektioner/SplitSection.astro` (77) – baggrund bag "decor"            |
+| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_7513.JPEG`                      | 1,0 MB    | `data/lejligheder.js` (436)                                                    |
+| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_7515.JPEG`                      | 0,9 MB    | `data/lejligheder.js` (420, 440)                                               |
+| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_7516.JPEG`                      | 1,0 MB    | `data/lejligheder.js` (424)                                                    |
+| [ ] | `Lejligheder/Hoeloftet_sydvest/kitchen_spiserbord_hoe_nord.JPEG`   | 0,8 MB    | `data/lejligheder.js` (428)                                                    |
+| [ ] | `Lejligheder/Hoeloftet_sydvest/IMG_5836.JPEG`                      | 0,5 MB    | `data/lejligheder.js` (444)                                                    |

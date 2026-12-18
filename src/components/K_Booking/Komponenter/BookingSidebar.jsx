@@ -58,6 +58,26 @@ export default function BookingSidebar({
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  // Er vi på computer? Matcher grænsen i BookingSidebar.css (mobil = max 1000px)
+  const [isDesktop, setIsDesktop] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 1001px)')
+    const update = () => setIsDesktop(query.matches)
+    update()
+    query.addEventListener('change', update) // hvis vinduet ændrer størrelse
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  // Computer: kalenderen er foldet ud, indtil begge datoer er valgt
+  const [calendarCollapsed, setCalendarCollapsed] = useState(false)
+  useEffect(() => {
+    if (departure) setCalendarCollapsed(true)
+  }, [departure])
+
+  // Knappen styrer skuffen på mobil og sammenfoldningen på computer
+  const calendarExpanded = isDesktop ? !calendarCollapsed : open === 'calendar'
+  const toggleCalendar = () => (isDesktop ? setCalendarCollapsed((c) => !c) : toggle('calendar'))
+
   // Den lange tekst (i kalender-skuffen og på computer)
   const datesText = arrival
     ? departure
@@ -79,27 +99,41 @@ export default function BookingSidebar({
       </h2>
 
       {/* Mørk baggrund bag en åben skuffe – klik på den lukker skuffen */}
-      {open && <div className="sidebar__backdrop" aria-hidden="true" onClick={() => setOpen(null)} />}
+      {open && (
+        <div className="sidebar__backdrop" aria-hidden="true" onClick={() => setOpen(null)} />
+      )}
 
       <div className="sidebar__sheet">
         {/* ---------- Skuffe 1: kalender ---------- */}
-        <div className="sidebar__bar">
+        {/* --calendar: denne bjælke vises også på computer (se BookingSidebar.css) */}
+        <div className="sidebar__bar sidebar__bar--calendar">
           <button
             type="button"
             className="sidebar__toggle caps"
-            aria-expanded={open === 'calendar'}
+            aria-expanded={calendarExpanded}
             aria-controls="sidebar-calendar"
-            onClick={() => toggle('calendar')}
+            onClick={toggleCalendar}
           >
             Kalender <Chevron />
           </button>
           <span className="sidebar__bar-value">{barText}</span>
         </div>
 
-        <div id="sidebar-calendar" className={`sidebar__panel${open === 'calendar' ? ' is-open' : ''}`}>
+        {/* is-open = åben skuffe på mobil, is-collapsed = sammenfoldet på computer */}
+        <div
+          id="sidebar-calendar"
+          className={`sidebar__panel${open === 'calendar' ? ' is-open' : ''}${calendarCollapsed ? ' is-collapsed' : ''}`}
+        >
           {/* Kalenderen vises først, når vi kender dags dato i browseren */}
           {today ? (
-            <Calendar stay={stay} dates={booking} today={today} booked={booked} special={special} onPick={onPick} />
+            <Calendar
+              stay={stay}
+              dates={booking}
+              today={today}
+              booked={booked}
+              special={special}
+              onPick={onPick}
+            />
           ) : (
             <div className="sidebar__calendar-placeholder" />
           )}
@@ -169,7 +203,9 @@ export default function BookingSidebar({
                     <tr key={line.label}>
                       <td>x{line.qty}</td>
                       <td>{line.label}</td>
-                      <td className="sidebar__price">{line.price === null ? '–' : formatPrice(line.price)}</td>
+                      <td className="sidebar__price">
+                        {line.price === null ? '–' : formatPrice(line.price)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
